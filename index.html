@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soumit Sahu — Mobile App Builder</title>
+<meta name="description" content="Solo mobile app builder from Bhubaneswar, India — 50+ apps shipped. See ThinkTrace AI, MantraNaad, ResQGreen and DLaaS, real apps live on the Play Store and App Store.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0d10">
+<link rel="canonical" href="https://soumit-sahu.web.app/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://soumit-sahu.web.app/">
+<meta property="og:site_name" content="Soumit Sahu">
+<meta property="og:title" content="Soumit Sahu — Mobile App Builder">
+<meta property="og:description" content="Solo mobile app builder from Bhubaneswar, India — 50+ apps shipped. See ThinkTrace AI, MantraNaad, ResQGreen and DLaaS, real apps live on the Play Store and App Store.">
+<meta property="og:image" content="https://soumit-sahu.web.app/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Soumit Sahu — Mobile App Builder">
+<meta name="twitter:description" content="Solo mobile app builder from Bhubaneswar, India — 50+ apps shipped. See ThinkTrace AI, MantraNaad, ResQGreen and DLaaS, real apps live on the Play Store and App Store.">
+<meta name="twitter:image" content="https://soumit-sahu.web.app/assets/og-image.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://soumit-sahu.web.app/#person",
+      "name": "Soumit Sahu",
+      "url": "https://soumit-sahu.web.app/",
+      "image": "https://soumit-sahu.web.app/assets/og-image.jpg",
+      "jobTitle": "Mobile App Builder",
+      "email": "mailto:hello@soumitsahu.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bhubaneswar",
+        "addressCountry": "IN"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://soumit-sahu.web.app/#website",
+      "url": "https://soumit-sahu.web.app/",
+      "name": "Soumit Sahu — Mobile App Builder",
+      "publisher": { "@id": "https://soumit-sahu.web.app/#person" }
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "ThinkTrace AI",
+      "url": "https://soumit-sahu.web.app/#thinktrace",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Android, iOS",
+      "author": { "@id": "https://soumit-sahu.web.app/#person" },
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.mycompany.thinktraceapp"
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "MantraNaad",
+      "url": "https://soumit-sahu.web.app/#mantranaad",
+      "applicationCategory": "MusicApplication",
+      "operatingSystem": "Android, iOS",
+      "author": { "@id": "https://soumit-sahu.web.app/#person" },
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.nexogreentechltd.mantranaad"
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "ResQGreen",
+      "url": "https://soumit-sahu.web.app/#resqgreen",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android, iOS",
+      "author": { "@id": "https://soumit-sahu.web.app/#person" },
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.mycompany.resqgreen"
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "DLaaS",
+      "url": "https://soumit-sahu.web.app/#dlaas",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Android, iOS",
+      "author": { "@id": "https://soumit-sahu.web.app/#person" },
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.nexogreentech.dlaas"
+    }
+  ]
+}
+</script>
+<script>document.documentElement.classList.remove('no-js');if(!/[?&]motion=off/.test(location.search))document.documentElement.classList.add('motion-ok');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Design tokens ----------
+     Palette built around "phone home screen," not abstract gradient blobs:
+     ink = screen off, surface = matte app tile, lime = the one neon signal
+     color — every button, dot and badge on the page runs through it, so it
+     carries the brand — signal = coral used sparingly for "live/urgent"
+     moments only, mint = the single "shipped/available" status color. */
+  :root{
+    --bg-0:#0a0d10;
+    --bg-1:#14181d;
+    --surface:rgba(255,255,255,0.045);
+    --surface-strong:rgba(255,255,255,0.08);
+    --line:rgba(255,255,255,0.12);
+    --glass:var(--surface);
+    --glass-border:var(--line);
+    --glass-strong:var(--surface-strong);
+    --ink:#f3f1ea;
+    --muted:#8d96a3;
+    --accent-1:#5b8cff;
+    --accent-2:#ff5a36;
+    --accent-3:#34d399;
+    --accent-4:#ffb84d;
+    --accent-5:#34d399;
+    --lime:#ddff6b;
+    --radius:28px;
+    --font-head:'Bricolage Grotesque', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+    --ease-out:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{ overflow-x:hidden; max-width:100%; }
+  body{
+    background:var(--bg-0);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+    max-width:100%;
+    line-height:1.5;
+    cursor:default;
+  }
+  h1,h2,h3,.serif{ font-family:var(--font-head); }
+  a{color:inherit; text-decoration:none;}
+  ::selection{ background:var(--lime); color:#0b0d17; }
+  img{ max-width:100%; display:block; }
+
+  /* ---------- Loader curtain ---------- */
+  .loader{
+    position:fixed; inset:0; z-index:200; background:var(--bg-0);
+    display:flex; align-items:center; justify-content:center;
+    transition:transform 0.6s var(--ease-out), visibility 0s linear 0.6s;
+  }
+  .loader-name{
+    font-family:var(--font-head); font-weight:800; letter-spacing:0.06em;
+    font-size:clamp(1.8rem,5vw,3.2rem); display:flex; overflow:hidden;
+  }
+  .loader-name span{
+    display:inline-block; transform:translateY(120%);
+    animation:loaderUp 0.7s var(--ease-out) forwards;
+    animation-delay:calc(var(--i) * 0.055s);
+  }
+  .loader-name .accent{ color:var(--lime); }
+  @keyframes loaderUp{ to{ transform:translateY(0); } }
+  body.loaded .loader{ transform:translateY(-100%); visibility:hidden; }
+  html.no-js .loader{ display:none; }
+
+  /* ---------- Background scene ---------- */
+  .scene{ position:fixed; inset:0; z-index:0; overflow:hidden; }
+  .scene-bg{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse at 20% 10%, #16211c 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 20%, #1a1712 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 90%, #191315 0%, transparent 60%),
+      var(--bg-0);
+  }
+  .blob-parallax{ position:absolute; inset:0; will-change:transform; }
+  .blob{ position:absolute; border-radius:50%; filter:blur(110px); opacity:0.22; will-change:transform; }
+  .b1{ width:520px; height:520px; background:var(--accent-1); top:-10%; left:-10%; animation:float1 22s ease-in-out infinite; }
+  .b2{ width:460px; height:460px; background:var(--accent-3); top:30%; right:-12%; animation:float2 26s ease-in-out infinite; }
+  .b3{ width:420px; height:420px; background:var(--accent-1); bottom:-8%; left:20%; opacity:0.16; animation:float3 20s ease-in-out infinite; }
+  @media (max-width:600px){
+    .blob{ filter:blur(70px); opacity:0.38; }
+    .b3{ opacity:0.26; }
+    .b1{ width:340px; height:340px; top:-6%; left:-16%; }
+    .b2{ width:320px; height:320px; top:22%; right:-18%; }
+    .b3{ width:300px; height:300px; bottom:6%; left:8%; }
+  }
+  @keyframes float1{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(60px,80px) scale(1.15);} }
+  @keyframes float2{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-70px,50px) scale(0.9);} }
+  @keyframes float3{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(40px,-60px) scale(1.1);} }
+  .grain{
+    position:absolute; inset:0; opacity:0.035; mix-blend-mode:overlay; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Layout helpers ---------- */
+  main{ position:relative; z-index:1; }
+  section{ padding:min(14vh,140px) 6vw; position:relative; }
+  @media (max-width:760px){ section{ padding:64px 6vw; } }
+  .wrap{ max-width:1100px; margin:0 auto; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--muted); font-weight:500; margin-bottom:18px;
+  }
+  .eyebrow::before{ content:""; width:7px; height:7px; border-radius:2px; background:var(--accent-3); box-shadow:0 0 12px var(--accent-3); }
+
+  /* Matte "app tile" surface, not frosted glass — solid fill + hairline edge +
+     a soft drop shadow, the way a real home-screen icon or card sits on a
+     phone rather than a translucent glassmorphism panel. */
+  .glass{
+    background:var(--bg-1);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:0 1px 0 rgba(255,255,255,0.05) inset, 0 14px 34px rgba(0,0,0,0.4);
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal{ opacity:0; transform:translateY(50px); transition:opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal.d1{ transition-delay:0.08s; }
+  .reveal.d2{ transition-delay:0.18s; }
+  .reveal.d3{ transition-delay:0.28s; }
+  .pop{ transform:translateY(50px) scale(0.92); }
+  .pop.in{ transform:translateY(0) scale(1); }
+  .from-left{ transform:translateX(-60px); }
+  .from-left.in{ transform:translateX(0); }
+  .from-right{ transform:translateX(60px); }
+  .from-right.in{ transform:translateX(0); }
+  html.no-js .reveal{ opacity:1; transform:none; }
+
+  /* ---------- Letter-split headings ---------- */
+  .chars span.ch{
+    display:inline-block; opacity:0;
+    transform:translateY(0.9em) rotate(8deg);
+    transition:transform 0.7s var(--ease-out), opacity 0.35s ease;
+    transition-delay:calc(var(--i) * 0.04s);
+  }
+  .chars.in span.ch{ transform:translateY(0) rotate(0deg); opacity:1; }
+  html.no-js .chars span.ch{ opacity:1; transform:none; }
+
+  /* ---------- Line reveal (hero headline) ---------- */
+  .lr{ display:block; overflow:hidden; }
+  .lr-in{ display:block; transform:translateY(112%); }
+  body.loaded .lr-in{ animation:lineUp 1s var(--ease-out) forwards; }
+  body.loaded .lr-in.ld1{ animation-delay:0.1s; }
+  body.loaded .lr-in.ld2{ animation-delay:0.2s; }
+  @keyframes lineUp{ to{ transform:translateY(0); } }
+  html.no-js .lr-in{ transform:none; }
+
+  /* ---------- Top nav ---------- */
+  .topnav{
+    position:fixed; top:22px; left:50%; transform:translateX(-50%); z-index:55;
+    width:min(1180px, 92vw); display:flex; align-items:center; justify-content:space-between;
+    padding:12px 12px; border-radius:999px;
+    transition:transform 0.45s var(--ease-out), opacity 0.45s ease;
+  }
+  .topnav.hidden{ transform:translateX(-50%) translateY(-160%); opacity:0; }
+  .topnav .logo{ font-family:var(--font-mono); font-weight:600; letter-spacing:0.02em; display:flex; align-items:center; gap:9px; font-size:0.92rem; padding-left:10px; }
+  .topnav .logo .dot{ width:9px; height:9px; border-radius:3px; background:var(--lime); box-shadow:0 0 10px var(--lime); }
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:999px;
+    background:var(--lime); color:#10130a; font-weight:700; font-size:0.9rem;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .nav-cta:hover{ transform:translateY(-2px) scale(1.03); box-shadow:0 10px 24px rgba(221,255,107,0.35); }
+  @media (max-width:760px){ .topnav{ padding:10px 10px; } .topnav .logo{ padding-left:8px; font-size:0.94rem; } }
+
+  .progress{
+    position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,var(--accent-1),var(--accent-2),var(--accent-3));
+    z-index:60; width:0%;
+  }
+
+  /* ---------- Dot nav ---------- */
+  .dotnav{
+    position:fixed; right:26px; top:50%; transform:translateY(-50%); z-index:50;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .dotnav a{
+    width:11px; height:11px; border-radius:50%;
+    background:rgba(255,255,255,0.22); border:1px solid rgba(255,255,255,0.3);
+    transition:all 0.3s ease; position:relative;
+  }
+  .dotnav a::after{
+    content:attr(data-label); position:absolute; right:22px; top:50%; transform:translateY(-50%);
+    font-size:0.72rem; white-space:nowrap; background:rgba(20,15,35,0.9); padding:4px 10px;
+    border-radius:8px; opacity:0; pointer-events:none; transition:opacity 0.2s ease;
+    border:1px solid var(--glass-border);
+  }
+  .dotnav a:hover::after{ opacity:1; }
+  .dotnav a.active{ background:var(--accent-1); box-shadow:0 0 0 4px rgba(124,92,255,0.25); transform:scale(1.2); }
+  @media (max-width:860px){ .dotnav{ display:none; } }
+
+  /* ---------- Horizontal bands ---------- */
+  .hband{ position:relative; }
+  .h-track{ position:relative; will-change:transform; }
+  .panel{
+    position:relative; min-height:100svh; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    padding:120px 6vw 70px;
+  }
+  @media (max-width:900px){ .panel{ min-height:0; padding:88px 6vw 52px; } }
+  @media (max-width:900px){ #hero.panel{ min-height:100svh; padding:118px 6vw 44px; } }
+  @media (max-width:560px){ #hero.panel{ padding:100px 6vw 16px; } }
+  body.h-on .hband{ overflow:hidden; }
+  body.h-on .h-track{ display:flex; height:100svh; width:max-content; }
+  body.h-on .panel{
+    width:100vw; height:100svh; min-height:0; flex:0 0 auto;
+    padding:96px 6vw 40px;
+  }
+  .panel-grid{
+    display:grid; grid-template-columns:1fr; gap:36px; align-items:center;
+    width:min(1180px,100%); position:relative; z-index:2;
+  }
+  /* Grid items default to min-width:auto, which refuses to shrink below the content's
+     natural size even inside a 1fr track — on some mobile browsers this silently makes
+     the item (and anything relying on it, like flex-wrap in the CTA buttons) wider than
+     the viewport instead of actually wrapping/shrinking. min-width:0 removes that floor. */
+  .panel-grid > *{ min-width:0; }
+  @media (min-width:901px){
+    .panel-grid{ grid-template-columns:1.05fr 1fr; gap:4vw; }
+    .panel-grid.photo-left{ grid-template-columns:1fr 1.05fr; }
+    /* title-block / body-block let mobile insert the photo between them while desktop keeps the original 2-column stack */
+    .panel-grid .title-block{ grid-column:1; grid-row:1; }
+    .panel-grid .body-block{ grid-column:1; grid-row:2; }
+    .panel-grid .photo-wrap{ grid-column:2; grid-row:1 / span 2; }
+    .panel-grid.photo-left .photo-wrap{ grid-column:1; }
+    .panel-grid.photo-left .title-block, .panel-grid.photo-left .body-block{ grid-column:2; }
+    /* Hero has a 3rd text piece (description, split out so mobile can lay the
+       buttons over the photo without dragging the paragraph up with them) —
+       give it its own row and push the buttons + photo down/out to match. */
+    #hero .panel-grid .hero-desc{ grid-column:1; grid-row:2; }
+    #hero .panel-grid .body-block{ grid-row:3; }
+    #hero .panel-grid .photo-wrap{ grid-row:1 / span 3; }
+  }
+  @media (max-width:900px){
+    .panel-grid .title-block{ order:1; }
+    .panel-grid .photo-wrap{ order:2; }
+    .panel-grid .body-block{ order:3; }
+    #hero .panel-grid .hero-desc{ order:2; }
+    #hero .panel-grid .photo-wrap{ order:3; }
+    #hero .panel-grid .body-block{ order:4; }
+  }
+  .side-copy{ text-align:center; }
+  @media (min-width:901px){
+    .side-copy{ text-align:left; }
+    .side-copy .eyebrow{ justify-content:flex-start; }
+  }
+  .giant-word{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    font-family:var(--font-head); font-weight:800; line-height:1;
+    font-size:clamp(6rem, 24vw, 22rem); letter-spacing:0.02em;
+    color:transparent; -webkit-text-stroke:1.5px rgba(255,255,255,0.07);
+    pointer-events:none; user-select:none; white-space:nowrap; z-index:0;
+  }
+
+  /* ---------- Hero panel ---------- */
+  .hero-headline h1{
+    font-size:clamp(2.1rem, 4.4vw, 3.9rem); font-weight:800; line-height:1.1; letter-spacing:-0.02em;
+  }
+  .hero-headline .accent-italic{ font-style:italic; font-weight:600; color:var(--lime); }
+  .boxed{ display:inline-block; border:2px solid var(--ink); border-radius:16px; padding:2px 18px; margin:0 4px; }
+  .hero-sub{ color:var(--muted); font-size:1.06rem; max-width:46ch; margin:20px auto 0; }
+  @media (min-width:901px){ .hero-sub{ margin:20px 0 0; } }
+  .hero-ctas{ display:flex; gap:16px; margin-top:34px; flex-wrap:wrap; justify-content:center; }
+  @media (min-width:901px){ .hero-ctas{ justify-content:flex-start; } }
+  /* Mobile hero: the photo runs full size with the same fade-to-background
+     treatment as desktop (no forced crop), and the CTA buttons sit layered
+     inside that fade — the same trick desktop uses for its floating cards —
+     so a big photo and visible buttons stop being a trade-off. */
+  @media (max-width:560px){
+    #hero .panel-grid{ gap:6px; }
+    #hero .title-block .eyebrow{ margin-bottom:8px; }
+    #hero .hero-headline h1{ font-size:clamp(1.6rem, 8vw, 2.1rem); }
+    #hero .hero-desc{ font-size:0.92rem; margin-top:10px; }
+    #hero .body-block{ position:relative; z-index:3; margin-top:-104px; }
+    /* The hero panel now hugs its content tightly (buttons overlap the photo
+       instead of adding their own row), so the glow's old size — tuned for a
+       much taller panel — overshoots the panel's own overflow:hidden edge and
+       gets hard-clipped, showing as a seam against the section below. Shrink
+       and re-center it so it fades out before it ever reaches that edge. */
+    #hero .photo-glow{
+      top:30%; width:100%; height:70%; opacity:0.4;
+      -webkit-mask-image:radial-gradient(circle, black 45%, transparent 75%);
+      mask-image:radial-gradient(circle, black 45%, transparent 75%);
+    }
+    #hero .hero-ctas{ margin-top:0; gap:9px; }
+    #hero .btn{ padding:13px 22px; font-size:0.9rem; }
+    #hero .scrollcue{ display:none; }
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; padding:15px 28px; border-radius:999px;
+    font-weight:600; font-size:0.98rem; cursor:pointer; border:1px solid var(--glass-border);
+    transition:transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+  .btn-lime{ background:var(--lime); color:#10130a; border:none; box-shadow:0 10px 30px rgba(221,255,107,0.3); }
+  .btn-lime:hover{ transform:translateY(-3px) scale(1.02); box-shadow:0 16px 40px rgba(221,255,107,0.45); }
+  .btn-ghost{ background:var(--glass); color:var(--ink); }
+  .btn-ghost:hover{ background:var(--glass-strong); transform:translateY(-3px); }
+  .scrollcue{
+    margin-top:44px; font-size:0.8rem; color:var(--muted); max-width:100%;
+    display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center; animation:cueSlide 2.4s ease-in-out infinite;
+  }
+  .scrollcue .line-h{ width:44px; height:1px; background:linear-gradient(90deg,var(--muted),transparent); }
+  @keyframes cueSlide{ 0%,100%{transform:translateX(0);} 50%{transform:translateX(10px);} }
+
+  /* ---------- Portrait + floating cards ---------- */
+  .photo-wrap{ position:relative; width:min(480px, 88vw); margin:0 auto; }
+  body.h-on .photo-wrap{ width:min(420px, 33vw, calc(60svh * 0.78)); }
+  @media (max-width:900px){ #hero .photo-wrap{ width:min(520px, 100%); } }
+  .photo-glow{
+    position:absolute; left:50%; top:46%; transform:translate(-50%,-50%);
+    width:125%; height:105%; border-radius:50%;
+    background:radial-gradient(circle, var(--accent-3) 0%, var(--accent-1) 45%, transparent 72%);
+    filter:blur(70px); opacity:0.55; z-index:0;
+  }
+  .portrait{
+    position:relative; z-index:1; width:100%; margin:0 auto; display:block;
+    -webkit-mask-image:linear-gradient(to bottom, black 80%, transparent 99%);
+    mask-image:linear-gradient(to bottom, black 80%, transparent 99%);
+  }
+  .portrait-fallback{
+    position:relative; z-index:1; aspect-ratio:3/4; border-radius:32px;
+    display:flex; align-items:center; justify-content:center; font-size:5rem;
+  }
+  .float-card{ position:absolute; width:215px; z-index:2; animation:bobFloat 6s ease-in-out infinite; }
+  body.h-on .float-card{ width:200px; }
+  .float-card.pos-tl{ left:-16%; top:3%; animation-delay:0.1s; }
+  .float-card.pos-tr{ right:-18%; top:8%; animation-delay:0.9s; }
+  .float-card.pos-bl{ left:-13%; bottom:16%; animation-delay:0.5s; }
+  .float-card.pos-br{ right:-12%; bottom:4%; animation-delay:1.4s; }
+  @keyframes bobFloat{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);} }
+  /* Notification-toast treatment: an app-icon-style squircle + label, the way
+     a real OS notification looks — this is the signature motif, echoed by the
+     nav dot and stat icons, so the whole page reads as UI from his own world. */
+  .float-inner{ padding:14px 16px; will-change:transform; text-align:left; display:flex; align-items:flex-start; gap:11px; }
+  .toast-icon{
+    width:32px; height:32px; border-radius:10px; flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center; font-size:1rem;
+    background:var(--surface-strong);
+  }
+  .toast-body{ min-width:0; }
+  .float-inner .ft-title{ font-size:0.86rem; font-weight:700; white-space:nowrap; }
+  .float-inner .ft-sub{ font-size:0.74rem; color:var(--muted); margin-top:4px; line-height:1.4; }
+  .skill-row{ margin-top:11px; }
+  .skill-row .sr-top{ display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.68rem; color:var(--muted); margin-bottom:5px; }
+  .sr-bar{ height:5px; border-radius:4px; background:rgba(255,255,255,0.12); overflow:hidden; }
+  .sr-fill{ height:100%; border-radius:4px; background:linear-gradient(90deg,var(--accent-3),var(--lime)); }
+  @media (max-width:760px){
+    .float-card{ width:150px; }
+    .float-inner{ padding:11px 13px; gap:9px; }
+    .toast-icon{ width:26px; height:26px; border-radius:8px; font-size:0.85rem; }
+    .float-inner .ft-title{ font-size:0.76rem; white-space:normal; }
+    .float-inner .ft-sub{ font-size:0.66rem; }
+    .float-card.pos-tl{ left:-4%; top:0%; }
+    .float-card.pos-tr{ right:-4%; top:2%; }
+    .float-card.pos-bl{ left:-4%; bottom:14%; }
+    .float-card.pos-br{ right:-3%; bottom:2%; }
+  }
+  @media (max-width:560px){ .float-card{ display:none; } }
+
+  .big-title{
+    font-size:clamp(2.4rem,5.4vw,3.8rem); text-transform:uppercase;
+    color:var(--lime); font-weight:800; letter-spacing:-0.01em; line-height:1.05;
+  }
+  .side-desc{ color:var(--muted); font-size:1.06rem; max-width:50ch; margin:22px auto 0; }
+  @media (min-width:901px){ .side-desc{ margin:22px 0 0; } }
+
+  .why-list{ display:flex; flex-direction:column; gap:12px; margin-top:26px; text-align:left; }
+  .why-list .wl-item{
+    display:flex; align-items:center; gap:14px; padding:14px 18px; border-radius:18px;
+  }
+  .why-list .wl-icon{ font-size:1.3rem; line-height:1; }
+  .why-list .wl-text b{ display:block; font-size:0.95rem; }
+  .why-list .wl-text span{ font-size:0.8rem; color:var(--muted); }
+
+  /* ---------- Numbers panel ---------- */
+  .stat-grid{
+    display:grid; grid-template-columns:repeat(2, minmax(150px,1fr)); gap:18px; margin-top:36px;
+    width:min(860px,100%);
+  }
+  @media (min-width:901px){ .stat-grid{ grid-template-columns:repeat(4,1fr); gap:22px; } }
+  .stat-card{
+    padding:28px 20px; text-align:center; position:relative; overflow:hidden;
+    display:flex; flex-direction:column; align-items:center;
+    transition:transform 0.3s var(--ease-out), box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .stat-card:hover{
+    transform:translateY(-8px); border-color:rgba(255,255,255,0.3);
+    box-shadow:0 22px 46px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.14);
+  }
+  .stat-icon{
+    font-size:1.3rem; line-height:1; margin-bottom:14px; width:44px; height:44px;
+    border-radius:13px; background:var(--surface-strong);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .stat-num{
+    font-family:var(--font-head); font-weight:800; line-height:1;
+    font-size:clamp(2.2rem,4.4vw,3.4rem);
+    background:linear-gradient(120deg,var(--accent-3),var(--lime));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .stat-label{ font-weight:700; font-size:0.92rem; margin-top:10px; }
+  .stat-sub{ font-size:0.76rem; color:var(--muted); margin-top:4px; }
+
+  /* ---------- Tech stack: pill marquee ---------- */
+  .stack{ text-align:center; }
+  .stack h2{ font-size:clamp(2rem,5vw,3.2rem); }
+  .stack .lead{ color:var(--muted); font-size:1.08rem; max-width:52ch; margin:16px auto 0; }
+
+  .tools-rows{ margin-top:52px; display:flex; flex-direction:column; gap:22px; }
+  @media (max-width:760px){ .tools-rows{ margin-top:34px; gap:16px; } }
+  .tools-row-mask{
+    overflow:hidden; padding:14px 0;
+    -webkit-mask-image:linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+    mask-image:linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  }
+  .tools-row{ display:flex; width:max-content; animation:toolsmarq 34s linear infinite; will-change:transform; }
+  .tools-row.rev-dir{ animation:toolsmarq 40s linear infinite reverse; }
+  .tools-row:hover{ animation-play-state:paused; }
+  .tools-set{ display:flex; gap:14px; padding-right:14px; flex:0 0 auto; }
+  @keyframes toolsmarq{ to{ transform:translateX(-50%); } }
+
+  .tool-pill{
+    display:inline-flex; align-items:center; gap:11px; flex:0 0 auto; white-space:nowrap;
+    padding:9px 22px 9px 9px; border-radius:999px;
+    transition:transform 0.3s var(--ease-out), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .tool-pill:hover{
+    transform:translateY(-5px) scale(1.06) !important;
+    background:var(--glass-strong); border-color:rgba(255,255,255,0.3);
+    box-shadow:0 16px 36px rgba(0,0,0,0.4);
+  }
+  .tool-pill.featured{ background:rgba(221,255,107,0.09); border-color:rgba(221,255,107,0.4); }
+  .tool-pill.featured:hover{ background:rgba(221,255,107,0.16); }
+  .tp-icon{
+    width:36px; height:36px; border-radius:50%; flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+    background:rgba(255,255,255,0.09);
+  }
+  .tool-pill.featured .tp-icon{ background:rgba(221,255,107,0.18); }
+  .tp-name{ font-weight:700; font-size:0.94rem; }
+  /* ---------- Word-by-word scrub headline ---------- */
+  .apps-intro h2 .w{ display:inline-block; }
+
+  /* ---------- Marquee strips ---------- */
+  /* .marquee-clip is the real edge-to-edge boundary (never wider than the viewport);
+     .marquee itself is intentionally wider (104vw) for the rotated bleed effect, so it
+     must NOT be the element that clips — a box can't clip its own overflow of itself,
+     only its children's. Without this split, .marquee's own 104vw box was inflating the
+     document's real horizontal scroll extent on mobile, which left position:fixed
+     elements (like .scene's full-bleed background) not quite reaching the true right
+     edge of the screen. */
+  .marquee-clip{ overflow:hidden; width:100%; }
+  .marquee{
+    position:relative; z-index:1; padding:34px 0;
+    transform:rotate(-2deg); width:104vw; margin-left:-2vw;
+    border-top:1px solid rgba(255,255,255,0.07); border-bottom:1px solid rgba(255,255,255,0.07);
+  }
+  .marquee-inner{ display:flex; width:max-content; will-change:transform; animation:marq 30s linear infinite; }
+  .mq-set{ display:flex; align-items:center; flex:0 0 auto; }
+  .mq-set span{
+    font-family:var(--font-head); font-weight:800; white-space:nowrap;
+    font-size:clamp(2.2rem,5.5vw,4.4rem); padding-right:28px; line-height:1.1;
+    color:transparent; -webkit-text-stroke:1.5px rgba(255,255,255,0.35);
+  }
+  .mq-set span.solid{ color:var(--lime); -webkit-text-stroke:0; padding-right:34px; }
+  @keyframes marq{ to{ transform:translateX(-50%); } }
+
+  /* ---------- Apps intro ---------- */
+  .apps-intro{ text-align:center; }
+  .apps-intro h2{ font-size:clamp(2rem,5vw,3.2rem); max-width:20ch; margin:0 auto; }
+  .apps-intro p{ color:var(--muted); margin-top:18px; font-size:1.1rem; }
+
+  /* ---------- App story sections ---------- */
+  .app-grid{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .app-grid.rev .visual{ order:2; }
+  @media (max-width:900px){
+    .app-grid{ grid-template-columns:1fr; }
+    .app-grid .visual, .app-grid.rev .visual{ order:-1; }
+  }
+  .visual{
+    aspect-ratio:4/5; border-radius:32px; position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .visual .glow{ position:absolute; inset:-30%; filter:blur(60px); opacity:0.6; }
+  .visual .app-logo{
+    width:44%; aspect-ratio:1; border-radius:24%; object-fit:cover;
+    position:relative; z-index:1; box-shadow:0 24px 50px rgba(0,0,0,0.45);
+  }
+  .app-number{ font-size:5.5rem; font-weight:700; opacity:0.14; position:absolute; top:14px; left:24px; line-height:1; font-family:var(--font-head); }
+  /* Secondary CTA that opens the store-style screenshot gallery — quiet
+     text-button so it doesn't compete with the store badges. */
+  .shots-link{
+    display:inline-flex; align-items:center; gap:8px; margin-top:18px;
+    font:inherit; font-size:0.92rem; font-weight:600; color:var(--ink);
+    background:none; border:none; padding:0; cursor:pointer;
+  }
+  .shots-link .ic{ width:18px; height:18px; display:flex; color:var(--muted); transition:color 0.2s ease; }
+  .shots-link .ic svg{ width:100%; height:100%; }
+  .shots-link:hover{ color:var(--lime); }
+  .shots-link:hover .ic{ color:var(--lime); }
+
+  /* ---------- Screenshot gallery modal (Play Store / App Store style strip) ---------- */
+  .shot-modal{
+    position:fixed; inset:0; z-index:300; display:flex; align-items:center; justify-content:center;
+    opacity:0; visibility:hidden; transition:opacity 0.3s ease, visibility 0s linear 0.3s;
+  }
+  .shot-modal.is-open{ opacity:1; visibility:visible; transition:opacity 0.3s ease; }
+  body.modal-open{ overflow:hidden; }
+  .shot-modal-scrim{ position:absolute; inset:0; background:rgba(6,8,10,0.88); backdrop-filter:blur(8px); }
+  .shot-modal-panel{
+    position:relative; z-index:1; width:min(96vw, 1200px); max-height:90vh;
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .shot-modal-head{ display:flex; align-items:baseline; justify-content:space-between; padding:0 4px; gap:16px; }
+  .shot-modal-title{ font-family:var(--font-head); font-weight:700; font-size:1.3rem; color:var(--ink); }
+  .shot-modal-count{ font-family:var(--font-mono); font-size:0.8rem; color:var(--muted); flex:1 0 auto; }
+  .shot-modal-close{
+    width:40px; height:40px; border-radius:50%; background:var(--surface-strong); border:1px solid var(--line);
+    color:var(--ink); font-size:1.3rem; line-height:1; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; transition:background 0.2s ease, transform 0.2s ease; flex:0 0 auto;
+  }
+  .shot-modal-close:hover{ background:rgba(255,255,255,0.14); transform:rotate(90deg); }
+  .shot-modal-track{
+    display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory;
+    padding:4px 16vw 20px; -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin; scrollbar-color:rgba(255,255,255,0.25) transparent;
+    cursor:grab;
+  }
+  .shot-modal-track.is-dragging{ cursor:grabbing; user-select:none; }
+  .shot-modal-track.no-snap{ scroll-snap-type:none; }
+  .shot-modal-track::-webkit-scrollbar{ height:6px; }
+  .shot-modal-track::-webkit-scrollbar-thumb{ background:rgba(255,255,255,0.22); border-radius:99px; }
+  .shot-modal-track img{
+    height:min(72vh, 680px); width:auto; flex:0 0 auto; border-radius:24px; scroll-snap-align:center;
+    box-shadow:0 30px 70px -20px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.08);
+    display:block; background:var(--bg-1);
+    -webkit-user-drag:none; user-select:none;
+  }
+  .shot-nav{
+    position:absolute; top:50%; translate:0 -50%; width:52px; height:52px; border-radius:50%;
+    background:var(--surface-strong); border:1px solid var(--line); color:var(--ink);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:1.5rem;
+    transition:background 0.2s ease; z-index:2;
+  }
+  .shot-nav:hover{ background:rgba(255,255,255,0.16); }
+  .shot-nav.prev{ left:-10px; }
+  .shot-nav.next{ right:-10px; }
+  @media (max-width:760px){
+    .shot-nav{ display:none; }
+    .shot-modal-track{ padding:4px 8vw 20px; gap:14px; }
+    .shot-modal-track img{ height:64vh; }
+  }
+  .chip{
+    display:inline-block; padding:6px 14px; border-radius:999px; font-size:0.8rem; font-weight:600;
+    background:var(--glass-strong); border:1px solid var(--glass-border); margin-bottom:18px;
+  }
+  .app-card h3{ font-size:clamp(1.7rem,3.6vw,2.5rem); margin-bottom:16px; line-height:1.15; }
+  .app-card .punch{ font-size:1.14rem; color:var(--ink); margin-bottom:14px; }
+  .app-card .desc{ color:var(--muted); font-size:1.02rem; margin-bottom:22px; }
+  .feature-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px; }
+  .feature-row span{
+    font-size:0.82rem; padding:7px 13px; border-radius:10px; background:var(--glass); border:1px solid var(--glass-border); color:var(--muted);
+  }
+  .store-row{ display:flex; gap:12px; flex-wrap:wrap; }
+  .store-btn{
+    display:inline-flex; align-items:center; gap:10px; padding:10px 18px 10px 14px; border-radius:14px;
+    background:rgba(255,255,255,0.06); border:1px solid var(--glass-border);
+    transition:transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+  }
+  .store-btn:hover{ transform:translateY(-3px); background:rgba(255,255,255,0.11); box-shadow:0 12px 26px rgba(0,0,0,0.35); }
+  .store-btn.disabled{ opacity:0.4; pointer-events:none; }
+  .store-btn.disabled:hover{ transform:none; box-shadow:none; }
+  /* Height-locked, not a forced square — each mark keeps its own natural
+     proportions (Apple's glyph is roughly square, Android's head is wider
+     than tall) instead of one getting squashed to match the other. */
+  .store-btn .store-icon{ height:22px; width:auto; flex:0 0 auto; color:var(--ink); display:flex; align-items:center; }
+  .store-btn .store-icon svg{ height:100%; width:auto; display:block; }
+  .store-btn .store-text{ display:flex; flex-direction:column; line-height:1.15; text-align:left; }
+  .store-btn .store-text .small{ font-size:0.6rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+  .store-btn .store-text .big{ font-size:0.92rem; font-weight:700; color:var(--ink); }
+
+  /* ---------- How I Work: scroll-driven flow ---------- */
+  .how-work{ overflow:hidden; }
+  .how-work .lead{ text-align:center; color:var(--muted); font-size:1.08rem; max-width:56ch; margin:16px auto 0; }
+
+  .flow{ position:relative; max-width:920px; margin:76px auto 0; }
+  @media (max-width:760px){ .flow{ margin:44px auto 0; } }
+  .flow-line{
+    position:absolute; left:50%; top:8px; bottom:8px; width:2px; transform:translateX(-50%);
+    background-image:repeating-linear-gradient(to bottom, rgba(255,255,255,0.18) 0 6px, transparent 6px 16px);
+    z-index:0;
+  }
+  .flow-line-fill{
+    position:absolute; left:50%; top:8px; bottom:8px; width:3px; transform:translateX(-50%) scaleY(0); transform-origin:top center;
+    background:linear-gradient(to bottom, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-4), var(--accent-5));
+    border-radius:4px; z-index:1;
+  }
+  .flow-pulse{
+    position:absolute; left:50%; top:8px; width:14px; height:14px; margin-left:-7px; border-radius:50%;
+    background:var(--lime); box-shadow:0 0 18px 4px rgba(221,255,107,0.55); z-index:2;
+  }
+  .flow-step{
+    position:relative; z-index:3; display:grid; grid-template-columns:1fr 78px 1fr;
+    align-items:center; column-gap:34px; margin-bottom:70px;
+  }
+  .flow-step:last-child{ margin-bottom:0; }
+  .flow-num{
+    grid-column:1; justify-self:end; text-align:right; min-width:0;
+    font-family:var(--font-head); font-weight:800; line-height:1;
+    font-size:clamp(3.4rem,7vw,5.6rem); color:transparent; -webkit-text-stroke:1.5px rgba(255,255,255,0.12);
+    user-select:none;
+  }
+  .flow-step.flow-r .flow-num{ grid-column:3; justify-self:start; text-align:left; }
+  .flow-badge{
+    grid-column:2; justify-self:center; width:78px; height:78px; border-radius:50%; position:relative;
+    display:flex; align-items:center; justify-content:center; border-width:2px; border-style:solid;
+    background:var(--bg-0);
+  }
+  .flow-badge .fb-icon{ font-size:1.9rem; line-height:1; }
+  .flow-card{ grid-column:3; padding:26px 30px; text-align:left; min-width:0; }
+  .flow-step.flow-r .flow-card{ grid-column:1; text-align:right; }
+  .flow-tag{ font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; display:block; margin-bottom:8px; }
+  .flow-card h3{ font-size:1.4rem; margin-bottom:8px; }
+  .flow-card p{ color:var(--muted); font-size:0.95rem; line-height:1.55; }
+  @media (max-width:820px){
+    .flow-line, .flow-line-fill, .flow-pulse{ left:29px; }
+    .flow-step{ grid-template-columns:58px 1fr; column-gap:18px; margin-bottom:44px; }
+    .flow-num{ display:none; }
+    .flow-badge{ grid-column:1; width:58px; height:58px; }
+    .flow-badge .fb-icon{ font-size:1.4rem; }
+    .flow-card, .flow-step.flow-r .flow-card{ grid-column:2; text-align:left; }
+  }
+
+  /* ---------- Testimonials ---------- */
+  .testimonials{ padding-left:0; padding-right:0; }
+  .testimonials .t-head{ text-align:center; padding:0 6vw; }
+  .testimonials .t-head h2{ font-size:clamp(2.2rem,5.4vw,3.6rem); text-transform:uppercase; color:var(--lime); font-weight:800; }
+  .testimonials .t-head p{ color:var(--muted); margin-top:14px; font-size:1.05rem; }
+  /* Static grid, not a marquee loop — a handful of real, checkable
+     testimonials reads as more honest than a small set padded out with
+     an infinite scroll that implies there are more than there are. */
+  .t-grid{
+    margin-top:56px; padding:0 6vw; max-width:1100px; margin-left:auto; margin-right:auto;
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:22px;
+  }
+  /* Under 760px the stacked grid makes this section very tall — a
+     one-card-at-a-time swipe strip keeps it compact and echoes the
+     screenshot gallery's peek-card feel, so the site has one consistent
+     "swipe to see more" language instead of two different patterns. */
+  @media (max-width:760px){
+    .t-grid{
+      margin-top:32px; display:flex; grid-template-columns:none; gap:16px;
+      overflow-x:auto; scroll-snap-type:x mandatory; padding:0 7vw 6px;
+      -webkit-overflow-scrolling:touch; scrollbar-width:none;
+    }
+    .t-grid::-webkit-scrollbar{ display:none; }
+    .t-grid .t-card{ flex:0 0 85%; scroll-snap-align:center; }
+  }
+  .t-dots{ display:none; justify-content:center; gap:8px; margin-top:20px; }
+  @media (max-width:760px){ .t-dots{ display:flex; } }
+  .t-dot{
+    width:7px; height:7px; border-radius:50%; padding:0; border:none;
+    background:var(--muted); opacity:0.4; transition:opacity 0.25s ease, background 0.25s ease, width 0.25s ease;
+  }
+  .t-dot.is-active{ opacity:1; background:var(--lime); width:20px; border-radius:4px; }
+  .t-card{ display:block; padding:24px 26px; text-decoration:none; color:inherit; transition:transform 0.3s ease, box-shadow 0.3s ease; }
+  .t-card:hover{ transform:translateY(-6px) rotate(-1deg); box-shadow:0 22px 50px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.14); }
+  .t-stars{ color:var(--accent-4); letter-spacing:3px; font-size:0.85rem; }
+  .t-quote{ margin:13px 0 18px; font-size:0.96rem; line-height:1.55; color:var(--ink); }
+  .t-person{ display:flex; align-items:center; gap:12px; }
+  .t-ava{
+    width:42px; height:42px; border-radius:50%; flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:0.85rem; color:#0b0d17; font-family:var(--font-head);
+    background:linear-gradient(135deg,var(--accent-3),var(--lime));
+  }
+  .t-name{ font-weight:700; font-size:0.9rem; display:flex; align-items:center; gap:5px; }
+  .t-name .t-link-ic{ width:14px; height:14px; display:inline-flex; flex:0 0 auto; opacity:0.5; color:var(--muted); transition:opacity 0.2s ease, color 0.2s ease; }
+  .t-name .t-link-ic svg{ width:100%; height:100%; display:block; }
+  .t-card:hover .t-name .t-link-ic{ opacity:1; color:var(--lime); }
+  .t-role{ color:var(--muted); font-size:0.76rem; }
+
+  /* ---------- CTA / contact ---------- */
+  .cta{ padding-bottom:16vh; overflow:hidden; }
+  @media (max-width:760px){ .cta{ padding-bottom:64px; } }
+  .cta .wrap{ position:relative; }
+  .cta-ghost{
+    position:absolute; top:-4%; left:50%; transform:translate(-50%,0);
+    font-family:var(--font-head); font-weight:800; line-height:1; white-space:nowrap;
+    font-size:clamp(2.8rem,10vw,7rem); color:transparent; -webkit-text-stroke:1.5px rgba(255,255,255,0.07);
+    pointer-events:none; user-select:none; z-index:0;
+  }
+  .cta-aura{
+    position:absolute; inset:6% 10%; z-index:0; border-radius:44px;
+    background:conic-gradient(from 0deg, var(--accent-1), var(--accent-3), var(--lime), var(--accent-1));
+    filter:blur(64px); opacity:0.18; animation:ctaAura 11s linear infinite;
+  }
+  @keyframes ctaAura{ to{ transform:rotate(360deg); } }
+
+  .cta-grid{
+    display:grid; grid-template-columns:1fr; justify-items:center;
+    position:relative; z-index:1; text-align:center;
+  }
+
+  .cta-copy{ max-width:640px; }
+  .cta-copy .eyebrow{ justify-content:center; }
+  .cta-copy h2{ font-size:clamp(2rem,4.6vw,3.2rem); max-width:16ch; margin:0 auto 18px; }
+  .cta-copy p{ color:var(--muted); font-size:1.06rem; max-width:46ch; margin:0 auto 26px; }
+  .cta-chips{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+  .cta-chips span{
+    font-size:0.8rem; padding:8px 16px; border-radius:999px;
+    background:var(--glass); border:1px solid var(--glass-border); color:var(--muted);
+  }
+
+  /* ---------- Availability widget ---------- */
+  .cta-action{
+    display:flex; flex-direction:column; align-items:center; gap:24px;
+    margin-top:32px;
+  }
+  .avail-widget{
+    display:flex; flex-direction:column; align-items:center; gap:12px;
+    padding:18px 28px; border-radius:20px;
+    background:rgba(126,231,135,0.06); border:1px solid rgba(126,231,135,0.28);
+  }
+  .avail-head{
+    display:flex; align-items:center; gap:9px; font-size:0.74rem; font-weight:700;
+    letter-spacing:0.08em; text-transform:uppercase; color:var(--muted);
+  }
+  .dot-live{
+    width:7px; height:7px; border-radius:50%; background:var(--accent-5);
+    box-shadow:0 0 8px var(--accent-5); animation:dotPulse 1.6s ease-in-out infinite;
+  }
+  @keyframes dotPulse{ 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:0.45; transform:scale(0.7); } }
+  .avail-meter{ display:flex; gap:7px; }
+  .avail-slot{ width:38px; height:10px; border-radius:6px; background:rgba(255,255,255,0.12); transition:transform 0.2s ease; }
+  .avail-slot.is-open{
+    background:linear-gradient(90deg,var(--accent-5),var(--lime));
+    box-shadow:0 0 14px rgba(126,231,135,0.45); animation:slotGlow 2.4s ease-in-out infinite;
+  }
+  .avail-slot.is-open:nth-child(3){ animation-delay:0.5s; }
+  @keyframes slotGlow{ 0%,100%{ opacity:1; } 50%{ opacity:0.5; } }
+  .avail-text{ font-size:0.92rem; color:var(--ink); }
+  .avail-text b{ color:var(--accent-5); font-family:var(--font-head); }
+  .avail-updated{ font-size:0.68rem; color:var(--muted); opacity:0.75; }
+  footer{ text-align:center; color:var(--muted); font-size:0.85rem; padding:30px 6vw 50px; position:relative; z-index:1; }
+  footer a{ text-decoration:underline; text-underline-offset:3px; }
+
+  /* ---------- Custom cursor ---------- */
+  .cursor-dot, .cursor-ring{
+    position:fixed; top:0; left:0; z-index:300; pointer-events:none;
+    border-radius:50%; opacity:0; transform:translate(-50%,-50%);
+  }
+  .cursor-dot{ width:8px; height:8px; background:var(--lime); }
+  .cursor-ring{
+    width:38px; height:38px; border:1.5px solid rgba(221,255,107,0.5);
+    transition:width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  }
+  body.cursor-on .cursor-dot, body.cursor-on .cursor-ring{ opacity:1; }
+  body.cursor-big .cursor-ring{ width:62px; height:62px; border-color:rgba(221,255,107,0.9); background:rgba(221,255,107,0.08); }
+  @media (hover:none), (pointer:coarse){ .cursor-dot, .cursor-ring{ display:none; } }
+
+  /* ---------- Reduced motion ---------- */
+  /* Motion kill-switch: active when JS is unavailable or ?motion=off */
+  html:not(.motion-ok) *, html:not(.motion-ok) *::before, html:not(.motion-ok) *::after{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  html:not(.motion-ok) .reveal, html:not(.motion-ok) .chars span.ch, html:not(.motion-ok) .lr-in{ opacity:1 !important; transform:none !important; }
+  html:not(.motion-ok) .marquee-inner{ animation:none !important; }
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-name">
+    <span style="--i:0">S</span><span style="--i:1">O</span><span style="--i:2">U</span><span style="--i:3">M</span><span style="--i:4">I</span><span style="--i:5">T</span><span class="accent" style="--i:6">.</span>
+  </div>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<div class="scene">
+  <div class="scene-bg"></div>
+  <div class="blob-parallax" data-parallax="0.03"><div class="blob b1"></div></div>
+  <div class="blob-parallax" data-parallax="0.05"><div class="blob b2"></div></div>
+  <div class="blob-parallax" data-parallax="0.02"><div class="blob b3"></div></div>
+  <div class="grain"></div>
+</div>
+
+<nav class="topnav glass" id="topnav">
+  <div class="logo"><span class="dot"></span>SOUMIT</div>
+  <a href="#contact" class="nav-cta">Contact ↗</a>
+</nav>
+
+<nav class="dotnav" id="dotnav">
+  <a href="#hero" data-label="Intro" class="active"></a>
+  <a href="#origin" data-label="Who am I"></a>
+  <a href="#stack" data-label="Tech Stack"></a>
+  <a href="#thinktrace" data-label="ThinkTrace AI"></a>
+  <a href="#mantranaad" data-label="MantraNaad"></a>
+  <a href="#resqgreen" data-label="ResQGreen"></a>
+  <a href="#dlaas" data-label="DLaaS"></a>
+  <a href="#stats" data-label="Why me"></a>
+  <a href="#process" data-label="How I Work"></a>
+  <a href="#testimonials" data-label="Kind words"></a>
+  <a href="#contact" data-label="Let's talk"></a>
+</nav>
+
+<main>
+
+  <!-- ============ HORIZONTAL BAND 1 : HERO → WHO AM I ============ -->
+  <div class="hband" id="band-intro">
+    <div class="h-track">
+
+      <!-- PANEL: HERO -->
+      <section class="panel" id="hero">
+        <div class="giant-word" data-hpar="140">HELLO</div>
+        <div class="panel-grid">
+          <div class="side-copy hero-headline title-block">
+            <div class="eyebrow">Bhubaneswar, India</div>
+            <h1>
+              <span class="lr"><span class="lr-in">I'm <span class="accent-italic">Soumit Sahu</span></span></span>
+              <span class="lr"><span class="lr-in ld1"><span class="boxed">Mobile App</span> Builder</span></span>
+            </h1>
+          </div>
+
+          <p class="hero-sub hero-desc side-copy reveal in d1">I turn "wait, why doesn't this app exist" into things people actually download — 50+ times so far, still counting.</p>
+
+          <div class="photo-wrap reveal in d1">
+            <div class="photo-glow" data-parallax="0.015"></div>
+
+            <div class="float-card pos-tl">
+              <div class="glass float-inner" data-parallax="0.05">
+                <span class="toast-icon">🚀</span>
+                <div class="toast-body">
+                <div class="ft-title">50+ Apps Built</div>
+                <div class="ft-sub">Built solo, end-to-end, still smiling</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="float-card pos-tr">
+              <div class="glass float-inner" data-parallax="0.05">
+                <span class="toast-icon">📊</span>
+                <div class="toast-body">
+                <div class="ft-title">My Expertise</div>
+                <div class="skill-row">
+                  <div class="sr-top"><span>Mobile Dev</span><span>95%</span></div>
+                  <div class="sr-bar"><div class="sr-fill" style="width:95%"></div></div>
+                </div>
+                <div class="skill-row">
+                  <div class="sr-top"><span>AI Integration</span><span>88%</span></div>
+                  <div class="sr-bar"><div class="sr-fill" style="width:88%"></div></div>
+                </div>
+                <div class="skill-row">
+                  <div class="sr-top"><span>UI / UX</span><span>90%</span></div>
+                  <div class="sr-bar"><div class="sr-fill" style="width:90%"></div></div>
+                </div>
+                </div>
+              </div>
+            </div>
+
+            <img src="assets/hero-cutout.webp" alt="Soumit Sahu" class="portrait" data-fallback-emoji="🙂" data-fallback-class="glass portrait-fallback" fetchpriority="high">
+
+            <div class="float-card pos-bl">
+              <div class="glass float-inner" data-parallax="0.05">
+                <span class="toast-icon">⚡</span>
+                <div class="toast-body">
+                <div class="ft-title">Turnaround</div>
+                <div class="ft-sub">Idea to MVP in 2–4 weeks</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="float-card pos-br">
+              <div class="glass float-inner" data-parallax="0.05">
+                <span class="toast-icon">🟢</span>
+                <div class="toast-body">
+                <div class="ft-title">Available</div>
+                <div class="ft-sub">Currently accepting new projects</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="side-copy hero-headline body-block">
+            <div class="hero-ctas reveal in d2">
+              <a href="#contact" class="btn btn-lime">Let's build your app →</a>
+              <a href="#thinktrace" class="btn btn-ghost">See the work first</a>
+            </div>
+            <div class="scrollcue reveal in d3"><span>Keep scrolling to see the work</span><span class="line-h"></span>→</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: WHO AM I -->
+      <section class="panel" id="origin">
+        <div class="giant-word" data-hpar="140">ABOUT</div>
+        <div class="panel-grid photo-left">
+          <div class="side-copy title-block">
+            <div class="eyebrow">Get to know me</div>
+            <h2 class="big-title chars">Who Am I?</h2>
+          </div>
+
+          <div class="photo-wrap reveal d1">
+            <div class="photo-glow warm" data-parallax="0.015"></div>
+
+            <div class="float-card pos-tl">
+              <div class="glass float-inner" data-parallax="0.05">
+                <span class="toast-icon">📍</span>
+                <div class="toast-body">
+                <div class="ft-title">Location</div>
+                <div class="ft-sub">Bhubaneswar, India</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="float-card pos-tr">
+              <div class="glass float-inner" data-parallax="0.05">
+                <span class="toast-icon">🎓</span>
+                <div class="toast-body">
+                <div class="ft-title">Education</div>
+                <div class="ft-sub">Masters in Computer Application</div>
+                </div>
+              </div>
+            </div>
+
+            <img src="assets/whoami-cutout.webp" alt="Soumit Sahu, smiling, hand behind his head" class="portrait" data-fallback-emoji="🤷" data-fallback-class="glass portrait-fallback" loading="lazy">
+
+            <div class="float-card pos-bl">
+              <div class="glass float-inner" data-parallax="0.05">
+                <span class="toast-icon">☕</span>
+                <div class="toast-body">
+                <div class="ft-title">Coffee Status</div>
+                <div class="ft-sub">Concerningly high</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="float-card pos-br">
+              <div class="glass float-inner" data-parallax="0.05">
+                <span class="toast-icon">🎸</span>
+                <div class="toast-body">
+                <div class="ft-title">Off Duty</div>
+                <div class="ft-sub">Playing guitar, badly on purpose</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="side-copy body-block">
+            <p class="side-desc reveal d1">Mobile app builder, 23, based in Bhubaneswar. I turn caffeine and curiosity into shipped products — fueled by bad sleep schedules and a mild allergy to boring UI.</p>
+            <p class="side-desc reveal d2">50+ apps shipped solo over the years. Four of them are the ones I actually put my name on.</p>
+            <div class="hero-ctas reveal d2">
+              <a href="#thinktrace" class="btn btn-ghost">Meet the apps →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ============ TECH STACK ============ -->
+  <section class="stack" id="stack">
+    <div class="wrap">
+      <div class="eyebrow" style="justify-content:center;">The toolbox</div>
+      <h2 class="chars">Tech Stack</h2>
+      <p class="lead reveal">Every tool here has shipped at least one real app. No résumé padding.</p>
+      <div class="tools-rows skewable">
+        <div class="tools-row-mask">
+          <div class="tools-row">
+            <div class="tools-set">
+              <div class="glass tool-pill featured"><span class="tp-icon">💙</span><span class="tp-name">Flutter</span></div>
+              <div class="glass tool-pill"><span class="tp-icon">⚛️</span><span class="tp-name">React Native</span></div>
+              <div class="glass tool-pill"><span class="tp-icon">🔥</span><span class="tp-name">Firebase</span></div>
+              <div class="glass tool-pill featured"><span class="tp-icon">🤖</span><span class="tp-name">AI APIs</span></div>
+              <div class="glass tool-pill"><span class="tp-icon">🟢</span><span class="tp-name">Node.js</span></div>
+              <div class="glass tool-pill"><span class="tp-icon">🎨</span><span class="tp-name">Figma</span></div>
+            </div>
+            <div class="tools-set" aria-hidden="true">
+              <div class="glass tool-pill featured"><span class="tp-icon">💙</span><span class="tp-name">Flutter</span></div>
+              <div class="glass tool-pill"><span class="tp-icon">⚛️</span><span class="tp-name">React Native</span></div>
+              <div class="glass tool-pill"><span class="tp-icon">🔥</span><span class="tp-name">Firebase</span></div>
+              <div class="glass tool-pill featured"><span class="tp-icon">🤖</span><span class="tp-name">AI APIs</span></div>
+              <div class="glass tool-pill"><span class="tp-icon">🟢</span><span class="tp-name">Node.js</span></div>
+              <div class="glass tool-pill"><span class="tp-icon">🎨</span><span class="tp-name">Figma</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tools-row-mask">
+          <div class="tools-row rev-dir">
+            <div class="tools-set">
+              <div class="glass tool-pill"><span class="tp-icon">🎯</span><span class="tp-name">Dart</span></div>
+              <div class="glass tool-pill"><span class="tp-icon">🐍</span><span class="tp-name">Python</span></div>
+              <div class="glass tool-pill"><span class="tp-icon">🗄️</span><span class="tp-name">REST APIs</span></div>
+              <div class="glass tool-pill"><span class="tp-icon">🐙</span><span class="tp-name">GitHub</span></div>
+              <div class="glass tool-pill"><span class="tp-icon">🧪</span><span class="tp-name">Testing</span></div>
+              <div class="glass tool-pill featured"><span class="tp-icon">🚀</span><span class="tp-name">CI / CD</span></div>
+            </div>
+            <div class="tools-set" aria-hidden="true">
+              <div class="glass tool-pill"><span class="tp-icon">🎯</span><span class="tp-name">Dart</span></div>
+              <div class="glass tool-pill"><span class="tp-icon">🐍</span><span class="tp-name">Python</span></div>
+              <div class="glass tool-pill"><span class="tp-icon">🗄️</span><span class="tp-name">REST APIs</span></div>
+              <div class="glass tool-pill"><span class="tp-icon">🐙</span><span class="tp-name">GitHub</span></div>
+              <div class="glass tool-pill"><span class="tp-icon">🧪</span><span class="tp-name">Testing</span></div>
+              <div class="glass tool-pill featured"><span class="tp-icon">🚀</span><span class="tp-name">CI / CD</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE STRIP ============ -->
+  <div class="marquee-clip">
+  <div class="marquee skewable" aria-hidden="true">
+    <div class="marquee-inner">
+      <div class="mq-set">
+        <span>THINKTRACE AI</span><span class="solid">✦</span>
+        <span>MANTRANAAD</span><span class="solid">✦</span>
+        <span>RESQGREEN</span><span class="solid">✦</span>
+        <span>DLAAS</span><span class="solid">✦</span>
+        <span>THINKTRACE AI</span><span class="solid">✦</span>
+        <span>MANTRANAAD</span><span class="solid">✦</span>
+        <span>RESQGREEN</span><span class="solid">✦</span>
+        <span>DLAAS</span><span class="solid">✦</span>
+      </div>
+      <div class="mq-set">
+        <span>THINKTRACE AI</span><span class="solid">✦</span>
+        <span>MANTRANAAD</span><span class="solid">✦</span>
+        <span>RESQGREEN</span><span class="solid">✦</span>
+        <span>DLAAS</span><span class="solid">✦</span>
+        <span>THINKTRACE AI</span><span class="solid">✦</span>
+        <span>MANTRANAAD</span><span class="solid">✦</span>
+        <span>RESQGREEN</span><span class="solid">✦</span>
+        <span>DLAAS</span><span class="solid">✦</span>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ============ APPS INTRO ============ -->
+  <section class="apps-intro">
+    <div class="wrap reveal pop">
+      <div class="eyebrow" style="justify-content:center;">The lineup</div>
+      <h2>Four flagship builds. Pulled from 50+ apps shipped.</h2>
+      <p>These are the ones I'd stake my name on — each started as "wait, why doesn't this exist yet" and ended up on someone's home screen.</p>
+    </div>
+  </section>
+
+  <!-- APP 1: THINKTRACE AI -->
+  <section class="app-section" id="thinktrace">
+    <div class="wrap app-grid">
+      <div class="visual glass">
+        <div class="glow" style="background:var(--accent-1);"></div>
+        <div class="app-number">01</div>
+        <img src="assets/logo-thinktrace.webp" alt="ThinkTrace AI app icon" class="app-logo" loading="lazy">
+      </div>
+      <div class="app-card reveal from-right d1">
+        <span class="chip" style="color:var(--accent-1);">AI Psychology Test App</span>
+        <h3>ThinkTrace AI</h3>
+        <p class="punch">You've overthought a text message for three hours. This app finally puts that talent to good use.</p>
+        <p class="desc">ThinkTrace AI turns proper psychology frameworks into quick, addictive, brutally accurate self-tests — powered by AI, not a BuzzFeed quiz template. Find out why you are the way you are, minus the judgment (mostly).</p>
+        <div class="feature-row">
+          <span>AI-driven insights</span><span>Bite-sized tests</span><span>Actually finishable</span>
+        </div>
+        <div class="store-row">
+          <a href="https://play.google.com/store/apps/details?id=com.mycompany.thinktraceapp" target="_blank" rel="noopener" class="store-btn glass"><span class="store-icon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg></span><span class="store-text"><span class="small">Get it on</span><span class="big">Google Play</span></span></a>
+          <a href="https://apps.apple.com/in/app/think-trace-ai-psychology-test/id6747565961" target="_blank" rel="noopener" class="store-btn glass"><span class="store-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span><span class="store-text"><span class="small">Download on the</span><span class="big">App Store</span></span></a>
+        </div>
+        <button type="button" class="shots-link" data-shots="thinktrace"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="13" height="13" rx="3"/><path d="M8.5 21h10a2 2 0 0 0 2-2V8.5"/></svg></span>See screenshots</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP 2: MANTRANAAD -->
+  <section class="app-section" id="mantranaad">
+    <div class="wrap app-grid rev">
+      <div class="app-card reveal from-left d1">
+        <span class="chip" style="color:var(--accent-2);">Bhajan Streaming App</span>
+        <h3>MantraNaad</h3>
+        <p class="punch">Devotional music deserves better than a 2009 UI and seventeen pop-up ads.</p>
+        <p class="desc">MantraNaad streams bhajans and mantras with an interface smooth enough that your grandmother uses it unsupervised — and calm enough that you don't skip it for a podcast about serial killers instead.</p>
+        <div class="feature-row">
+          <span>Curated bhajans</span><span>Offline-friendly</span><span>Zero clutter</span>
+        </div>
+        <div class="store-row">
+          <a href="https://play.google.com/store/apps/details?id=com.nexogreentechltd.mantranaad" target="_blank" rel="noopener" class="store-btn glass"><span class="store-icon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg></span><span class="store-text"><span class="small">Get it on</span><span class="big">Google Play</span></span></a>
+          <a href="https://apps.apple.com/us/app/mantra-naad-devotional-music/id6755150568" target="_blank" rel="noopener" class="store-btn glass"><span class="store-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span><span class="store-text"><span class="small">Download on the</span><span class="big">App Store</span></span></a>
+        </div>
+        <button type="button" class="shots-link" data-shots="mantranaad"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="13" height="13" rx="3"/><path d="M8.5 21h10a2 2 0 0 0 2-2V8.5"/></svg></span>See screenshots</button>
+      </div>
+      <div class="visual glass">
+        <div class="glow" style="background:var(--accent-2);"></div>
+        <div class="app-number">02</div>
+        <img src="assets/logo-mantranaad.webp" alt="MantraNaad app icon" class="app-logo" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- APP 3: RESQGREEN -->
+  <section class="app-section" id="resqgreen">
+    <div class="wrap app-grid">
+      <div class="visual glass">
+        <div class="glow" style="background:var(--accent-3);"></div>
+        <div class="app-number">03</div>
+        <img src="assets/logo-resqgreen.webp" alt="ResQGreen app icon" class="app-logo" loading="lazy">
+      </div>
+      <div class="app-card reveal from-right d1">
+        <span class="chip" style="color:var(--accent-3);">Emergency Assistant App</span>
+        <h3>ResQGreen</h3>
+        <p class="punch">Emergencies never wait for you to unlock your phone and scroll past 40 apps you forgot you installed.</p>
+        <p class="desc">ResQGreen is the one app you actually keep on your home screen — built to get you help fast, when panic isn't exactly helping your typing speed. No fluff. Just the button you need, when you need it.</p>
+        <div class="feature-row">
+          <span>Rapid response</span><span>Simple by design</span><span>Built for panic mode</span>
+        </div>
+        <div class="store-row">
+          <a href="https://play.google.com/store/apps/details?id=com.mycompany.resqgreen" target="_blank" rel="noopener" class="store-btn glass"><span class="store-icon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg></span><span class="store-text"><span class="small">Get it on</span><span class="big">Google Play</span></span></a>
+          <a href="https://apps.apple.com/in/app/resqgreen/id6749433721" target="_blank" rel="noopener" class="store-btn glass"><span class="store-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span><span class="store-text"><span class="small">Download on the</span><span class="big">App Store</span></span></a>
+        </div>
+        <button type="button" class="shots-link" data-shots="resqgreen"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="13" height="13" rx="3"/><path d="M8.5 21h10a2 2 0 0 0 2-2V8.5"/></svg></span>See screenshots</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP 4: DLAAS -->
+  <section class="app-section" id="dlaas">
+    <div class="wrap app-grid rev">
+      <div class="app-card reveal from-left d1">
+        <span class="chip" style="color:var(--accent-4);">AI Legal Document Generator</span>
+        <h3>DLaaS</h3>
+        <p class="punch">Legal documents: important enough to need a lawyer, boring enough that nobody actually reads them.</p>
+        <p class="desc">DLaaS — Document Legal as a Service — uses AI to draft solid legal paperwork without requiring a law degree, a translator, or three espressos just to understand clause 4(b). Legal-sounding, human-readable.</p>
+        <div class="feature-row">
+          <span>AI drafting</span><span>Plain-language output</span><span>No law degree required</span>
+        </div>
+        <div class="store-row">
+          <a href="https://play.google.com/store/apps/details?id=com.nexogreentech.dlaas" target="_blank" rel="noopener" class="store-btn glass"><span class="store-icon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/></svg></span><span class="store-text"><span class="small">Get it on</span><span class="big">Google Play</span></span></a>
+          <a href="https://apps.apple.com/us/app/dlaas-ai-powered-legal-bot/id6755972719" target="_blank" rel="noopener" class="store-btn glass"><span class="store-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span><span class="store-text"><span class="small">Download on the</span><span class="big">App Store</span></span></a>
+        </div>
+        <button type="button" class="shots-link" data-shots="dlaas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="13" height="13" rx="3"/><path d="M8.5 21h10a2 2 0 0 0 2-2V8.5"/></svg></span>See screenshots</button>
+      </div>
+      <div class="visual glass">
+        <div class="glow" style="background:var(--accent-4);"></div>
+        <div class="app-number">04</div>
+        <img src="assets/logo-dlaas.webp" alt="DLaaS app icon" class="app-logo" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HORIZONTAL BAND 2 : WHY ME → NUMBERS ============ -->
+  <div class="hband" id="band-why">
+    <div class="h-track">
+
+      <!-- PANEL: WHY ME -->
+      <section class="panel" id="stats">
+        <div class="giant-word" data-hpar="140">WHY</div>
+        <div class="panel-grid">
+          <div class="side-copy title-block">
+            <div class="eyebrow">Why work with me</div>
+            <h2 class="big-title chars">Why Me?</h2>
+          </div>
+
+          <div class="photo-wrap reveal d1">
+            <div class="photo-glow" data-parallax="0.015"></div>
+
+            <div class="float-card pos-tl">
+              <div class="glass float-inner" data-parallax="0.05">
+                <span class="toast-icon">⚡</span>
+                <div class="toast-body">
+                <div class="ft-title">Fast Turnaround</div>
+                <div class="ft-sub">MVP in weeks, not months</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="float-card pos-tr">
+              <div class="glass float-inner" data-parallax="0.05">
+                <span class="toast-icon">🚀</span>
+                <div class="toast-body">
+                <div class="ft-title">50+ Apps Built</div>
+                <div class="ft-sub">Proven, not just promised</div>
+                </div>
+              </div>
+            </div>
+
+            <img src="assets/whyme-cutout.webp" alt="Soumit Sahu giving a thumbs up" class="portrait" data-fallback-emoji="😎" data-fallback-class="glass portrait-fallback" loading="lazy">
+
+            <div class="float-card pos-bl">
+              <div class="glass float-inner" data-parallax="0.05">
+                <span class="toast-icon">☕</span>
+                <div class="toast-body">
+                <div class="ft-title">Deadline Driven</div>
+                <div class="ft-sub">Powered by caffeine and accountability</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="float-card pos-br">
+              <div class="glass float-inner" data-parallax="0.05">
+                <span class="toast-icon">🟢</span>
+                <div class="toast-body">
+                <div class="ft-title">Available</div>
+                <div class="ft-sub">Slots open for new projects</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="side-copy body-block">
+            <p class="side-desc reveal d1">I'm not an agency with account managers and hidden costs — just one developer who ships fast, talks straight, and actually answers your messages.</p>
+            <div class="why-list">
+              <div class="glass wl-item reveal d1">
+                <span class="wl-icon">🎯</span>
+                <span class="wl-text"><b>Solo full-stack</b><span>No middlemen, no handoffs, no telephone game</span></span>
+              </div>
+              <div class="glass wl-item reveal d2">
+                <span class="wl-icon">🤖</span>
+                <span class="wl-text"><b>Real AI features</b><span>Actual intelligence, not just buzzwords on a slide</span></span>
+              </div>
+              <div class="glass wl-item reveal d3">
+                <span class="wl-icon">💬</span>
+                <span class="wl-text"><b>Direct line to me</b><span>You message, I answer. Revolutionary, I know</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: BY THE NUMBERS -->
+      <section class="panel" id="numbers">
+        <div class="giant-word" data-hpar="140">PROOF</div>
+        <div class="panel-grid" style="grid-template-columns:1fr; text-align:center; justify-items:center;">
+          <div>
+            <div class="eyebrow" style="justify-content:center;">Receipts attached</div>
+            <h2 class="big-title chars">By The Numbers</h2>
+            <div class="stat-grid">
+              <div class="glass stat-card reveal d1">
+                <div class="stat-icon">🚀</div>
+                <div class="stat-num"><span data-count="50">0</span>+</div>
+                <div class="stat-label">Apps Built</div>
+                <div class="stat-sub">Across freelance &amp; client work</div>
+              </div>
+              <div class="glass stat-card reveal d2">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-num">2–4</div>
+                <div class="stat-label">Weeks to MVP</div>
+                <div class="stat-sub">Idea to installable</div>
+              </div>
+              <div class="glass stat-card reveal d3">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-num"><span data-count="100">0</span>%</div>
+                <div class="stat-label">Solo Built</div>
+                <div class="stat-sub">Design, code, ship</div>
+              </div>
+              <div class="glass stat-card reveal d3">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-num"><span data-count="5" data-decimals="1">0</span></div>
+                <div class="stat-label">Client Rating</div>
+                <div class="stat-sub">Every project, every time</div>
+              </div>
+            </div>
+            <p class="side-desc reveal d3" style="margin:34px auto 0;">Scroll on — the internet has opinions about me.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ============ HOW I WORK ============ -->
+  <section class="how-work" id="process">
+    <div class="wrap" style="text-align:center;">
+      <div class="eyebrow" style="justify-content:center;">The process</div>
+      <h2>How I Work</h2>
+      <p class="lead">From your idea to the app store — five steps, no mystery in between.</p>
+
+      <div class="flow">
+        <div class="flow-line"></div>
+        <div class="flow-line-fill"></div>
+        <div class="flow-pulse"></div>
+
+        <div class="flow-step reveal from-left">
+          <div class="flow-num" style="color:var(--accent-1);">01</div>
+          <div class="flow-badge glass" style="border-color:var(--accent-1); box-shadow:0 0 26px rgba(124,92,255,0.35);">
+            <span class="fb-icon">🔍</span>
+          </div>
+          <div class="flow-card glass">
+            <span class="flow-tag" style="color:var(--accent-1);">Step 01</span>
+            <h3>Discovery</h3>
+            <p>We talk through your idea, your goals, and what "done" actually looks like.</p>
+          </div>
+        </div>
+
+        <div class="flow-step flow-r reveal from-right">
+          <div class="flow-num" style="color:var(--accent-2);">02</div>
+          <div class="flow-badge glass" style="border-color:var(--accent-2); box-shadow:0 0 26px rgba(255,92,158,0.35);">
+            <span class="fb-icon">🎨</span>
+          </div>
+          <div class="flow-card glass">
+            <span class="flow-tag" style="color:var(--accent-2);">Step 02</span>
+            <h3>Design</h3>
+            <p>Wireframes and UI first, so we agree on the look before a single line of code exists.</p>
+          </div>
+        </div>
+
+        <div class="flow-step reveal from-left">
+          <div class="flow-num" style="color:var(--accent-3);">03</div>
+          <div class="flow-badge glass" style="border-color:var(--accent-3); box-shadow:0 0 26px rgba(51,224,201,0.35);">
+            <span class="fb-icon">💻</span>
+          </div>
+          <div class="flow-card glass">
+            <span class="flow-tag" style="color:var(--accent-3);">Step 03</span>
+            <h3>Development</h3>
+            <p>Flutter + Firebase + AI integration — built properly, not duct-taped together.</p>
+          </div>
+        </div>
+
+        <div class="flow-step flow-r reveal from-right">
+          <div class="flow-num" style="color:var(--accent-4);">04</div>
+          <div class="flow-badge glass" style="border-color:var(--accent-4); box-shadow:0 0 26px rgba(255,184,77,0.35);">
+            <span class="fb-icon">🐞</span>
+          </div>
+          <div class="flow-card glass">
+            <span class="flow-tag" style="color:var(--accent-4);">Step 04</span>
+            <h3>Testing</h3>
+            <p>Bug fixing and performance passes, so it doesn't break the first time someone taps too fast.</p>
+          </div>
+        </div>
+
+        <div class="flow-step reveal from-left">
+          <div class="flow-num" style="color:var(--accent-5);">05</div>
+          <div class="flow-badge glass" style="border-color:var(--accent-5); box-shadow:0 0 26px rgba(126,231,135,0.35);">
+            <span class="fb-icon">🚀</span>
+          </div>
+          <div class="flow-card glass">
+            <span class="flow-tag" style="color:var(--accent-5);">Step 05</span>
+            <h3>Launch</h3>
+            <p>Play Store, App Store, and support after — I don't disappear the moment it ships.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testimonials" id="testimonials">
+    <div class="t-head">
+      <div class="eyebrow" style="justify-content:center;">Kind words</div>
+      <h2 class="chars">People Said Nice Things</h2>
+      <p class="reveal d1">Real clients, real projects — click a card to check the profile yourself.</p>
+    </div>
+
+    <div class="t-grid skewable">
+      <a class="glass t-card" href="https://www.linkedin.com/in/roshan191/" target="_blank" rel="noopener">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"I asked Soumit to help build out my cloud project expecting to do a lot of hand-holding. Didn't need to — he picked up the architecture fast and shipped clean. That's rarer than it should be."</p>
+        <div class="t-person">
+          <div class="t-ava">R</div>
+          <div><div class="t-name">Roshan<span class="t-link-ic"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg></span></div><div class="t-role">Developer, Claude/AI Engineering</div></div>
+        </div>
+      </a>
+      <a class="glass t-card" href="https://www.linkedin.com/company/vzual-edge/" target="_blank" rel="noopener">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"We needed a straightforward way to track customers and memberships without paying for bloated software we'd only use 10% of. Soumit built exactly that — nothing extra, nothing missing."</p>
+        <div class="t-person">
+          <div class="t-ava">VE</div>
+          <div><div class="t-name">Vzual Edge<span class="t-link-ic"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg></span></div><div class="t-role">Business app client</div></div>
+        </div>
+      </a>
+      <a class="glass t-card" href="https://www.linkedin.com/company/nexogreen-tech-private-limted/" target="_blank" rel="noopener">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"We've had Soumit build multiple apps for us now — DLaaS, MantraNaad, ResQGreen — and the reason we keep coming back isn't just the code, it's that he's genuinely easy to work with. Clear updates, no chasing him for status."</p>
+        <div class="t-person">
+          <div class="t-ava">NT</div>
+          <div><div class="t-name">NexoGreen Tech<span class="t-link-ic"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg></span></div><div class="t-role">Client · 3 apps shipped</div></div>
+        </div>
+      </a>
+      <a class="glass t-card" href="https://www.linkedin.com/in/jeet-jyala-737358145" target="_blank" rel="noopener">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"I came to Soumit with a handful of half-formed B2B ideas, not a spec. He didn't just build what I asked for — he pushed back on the ones that wouldn't work and helped me figure out which ones actually would."</p>
+        <div class="t-person">
+          <div class="t-ava">JJ</div>
+          <div><div class="t-name">Jeet Jyala<span class="t-link-ic"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg></span></div><div class="t-role">B2B Client</div></div>
+        </div>
+      </a>
+      <a class="glass t-card" href="https://www.linkedin.com/in/nexogreentechpvtltd/" target="_blank" rel="noopener">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"What I appreciate about Soumit isn't just that he delivers — it's that he's genuinely helpful even outside the exact ask. He'll flag a better approach, or just be available when we need a quick answer. That reliability is hard to find."</p>
+        <div class="t-person">
+          <div class="t-ava">VS</div>
+          <div><div class="t-name">Vibha Srivastava<span class="t-link-ic"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg></span></div><div class="t-role">CEO, NexoGreen Tech Pvt. Ltd.</div></div>
+        </div>
+      </a>
+      <a class="glass t-card" href="https://www.linkedin.com/in/pabitra-kumar-panda-4a3a7b213/" target="_blank" rel="noopener">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"I was stuck trying to finish my college project on a deadline, and Soumit stepped in and actually got it done with me — not just advice from the sidelines. Saved my semester, honestly."</p>
+        <div class="t-person">
+          <div class="t-ava">PP</div>
+          <div><div class="t-name">Pabitra Kumar Panda<span class="t-link-ic"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg></span></div><div class="t-role">College Project</div></div>
+        </div>
+      </a>
+    </div>
+    <div class="t-dots" role="tablist" aria-label="Testimonial navigation"></div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <div class="cta-ghost" aria-hidden="true">LET'S TALK</div>
+      <div class="cta-aura" aria-hidden="true"></div>
+
+      <div class="cta-grid">
+        <div class="cta-copy reveal from-left">
+          <div class="eyebrow">Got an idea?</div>
+          <h2>Let's build it before it becomes just another note in your phone.</h2>
+          <p>I turn "wouldn't it be cool if there was an app that..." into something people actually download. Tell me your idea — I'll tell you if it's brilliant or just 2 AM thinking (it's usually both).</p>
+          <div class="cta-chips">
+            <span>⚡ Replies within 24h</span>
+            <span>📞 Free intro call</span>
+            <span>🚫 No pressure, no spam</span>
+          </div>
+
+          <div class="cta-action">
+            <div class="glass avail-widget reveal d2">
+              <div class="avail-head"><span class="dot-live"></span> Project availability</div>
+              <div class="avail-meter">
+                <span class="avail-slot is-booked" title="Booked"></span>
+                <span class="avail-slot is-open" title="Open"></span>
+                <span class="avail-slot is-open" title="Open"></span>
+              </div>
+              <div class="avail-text"><b>2</b> of <b>3</b> slots open this month</div>
+              <div class="avail-updated" id="availUpdated"></div>
+            </div>
+
+            <a href="mailto:hello@soumitsahu.com?subject=Let's%20build%20an%20app" class="btn btn-lime">Start the conversation →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Designed &amp; built by Soumit Sahu, Bhubaneswar, India · <a href="mailto:hello@soumitsahu.com">hello@soumitsahu.com</a> · © <span id="year"></span> · Powered by coffee and questionable sleep schedules
+</footer>
+
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<div class="shot-modal" id="shotModal" aria-hidden="true">
+  <div class="shot-modal-scrim" data-close></div>
+  <div class="shot-modal-panel" role="dialog" aria-modal="true" aria-label="App screenshots">
+    <div class="shot-modal-head">
+      <span class="shot-modal-title"></span>
+      <span class="shot-modal-count"></span>
+      <button type="button" class="shot-modal-close" data-close aria-label="Close screenshots">&times;</button>
+    </div>
+    <div class="shot-modal-track"></div>
+    <button type="button" class="shot-nav prev" aria-label="Previous screenshot">&lsaquo;</button>
+    <button type="button" class="shot-nav next" aria-label="Next screenshot">&rsaquo;</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  const prefersReduced = /[?&]motion=off/.test(location.search);
+  const hasGsap = !!(window.gsap && window.ScrollTrigger);
+
+  /* ---------- Loader ----------
+     Previously gated on window.load (waits for every image/font/script on
+     the page) plus an extra 350ms, with a 2.6s fallback — so the reveal
+     timing rode on whatever the network was doing that second, and the
+     background gradient (which is pure CSS, ready instantly) sat hidden
+     behind the opaque curtain far longer than it needed to. The curtain is
+     a cosmetic intro, not a content-readiness gate, so it now reveals on a
+     fixed short timer tied to its own letter animation instead — fast and
+     identical every load, regardless of connection speed. */
+  function finishLoad(){ document.body.classList.add('loaded'); }
+  if (prefersReduced){ finishLoad(); }
+  else { setTimeout(finishLoad, 950); }
+
+  /* ---------- Letter split for .chars headings ---------- */
+  document.querySelectorAll('.chars').forEach(el=>{
+    const text = el.textContent;
+    el.textContent = '';
+    let i = 0;
+    text.split(' ').forEach((word, wi, arr)=>{
+      const wordWrap = document.createElement('span');
+      wordWrap.style.display = 'inline-block';
+      wordWrap.style.whiteSpace = 'nowrap';
+      for (const ch of word){
+        const s = document.createElement('span');
+        s.className = 'ch';
+        s.style.setProperty('--i', i++);
+        s.textContent = ch;
+        wordWrap.appendChild(s);
+      }
+      el.appendChild(wordWrap);
+      if (wi < arr.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+  });
+
+  /* ---------- Reveal on scroll (works for horizontal panels too) ---------- */
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold:0.15, rootMargin:'0px 0px -6% 0px' });
+  document.querySelectorAll('.reveal, .chars').forEach(el=> io.observe(el));
+
+  /* ---------- Counters ---------- */
+  function animateCount(el){
+    const target = parseFloat(el.dataset.count) || 0;
+    const decimals = parseInt(el.dataset.decimals, 10) || 0;
+    const dur = 1500, t0 = performance.now();
+    function tick(t){
+      const p = Math.min(1, (t - t0) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * e).toFixed(decimals);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  const cio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if (e.isIntersecting){ animateCount(e.target); cio.unobserve(e.target); }
+    });
+  }, { threshold:0.5 });
+  document.querySelectorAll('[data-count]').forEach(el=> cio.observe(el));
+
+  /* ---------- Progress bar + topnav hide ---------- */
+  const progress = document.getElementById('progress');
+  const topnav = document.getElementById('topnav');
+  let lastY = 0;
+  function onScroll(){
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    const y = h.scrollTop;
+    if (y > 220 && y > lastY + 4) topnav.classList.add('hidden');
+    else if (y < lastY - 4 || y < 220) topnav.classList.remove('hidden');
+    lastY = y;
+  }
+  document.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  /* ---------- Active dot nav ---------- */
+  const dots = document.querySelectorAll('.dotnav a');
+  const navIo = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if (!entry.isIntersecting) return;
+      const dot = document.querySelector('.dotnav a[href="#' + entry.target.id + '"]');
+      if (!dot) return;
+      dots.forEach(d=> d.classList.remove('active'));
+      dot.classList.add('active');
+    });
+  }, { threshold:0.5 });
+  document.querySelectorAll('main section[id]').forEach(s=> navIo.observe(s));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- Availability widget: real "updated" stamp ---------- */
+  const availUpdated = document.getElementById('availUpdated');
+  if (availUpdated){
+    availUpdated.textContent = 'Updated ' + new Date().toLocaleDateString(undefined, { month:'short', day:'numeric' });
+  }
+
+  /* ---------- Resilient image fallback ---------- */
+  document.querySelectorAll('img[data-fallback-emoji]').forEach(img=>{
+    let attempts = 0;
+    img.addEventListener('error', function handler(){
+      attempts++;
+      if (attempts === 1){
+        const url = img.src.split('?')[0];
+        setTimeout(()=>{ img.src = url + '?retry=' + Date.now(); }, 500);
+      } else {
+        img.removeEventListener('error', handler);
+        const fallback = document.createElement('div');
+        fallback.className = img.dataset.fallbackClass || 'glass';
+        fallback.textContent = img.dataset.fallbackEmoji || '🙂';
+        img.replaceWith(fallback);
+      }
+    });
+  });
+
+  /* ---------- Global mouse parallax (blobs, glows, card inners) ---------- */
+  const parallaxEls = document.querySelectorAll('[data-parallax]');
+  if (!prefersReduced && parallaxEls.length){
+    let mouseX = 0, mouseY = 0, curX = 0, curY = 0;
+    window.addEventListener('mousemove', (e)=>{
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+    (function loop(){
+      curX += (mouseX - curX) * 0.06;
+      curY += (mouseY - curY) * 0.06;
+      parallaxEls.forEach(el=>{
+        const depth = (parseFloat(el.dataset.parallax) || 0.02) * 400;
+        el.style.transform = 'translate(' + (curX * depth) + 'px,' + (curY * depth) + 'px)';
+      });
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------- Hover tilt on floating cards ---------- */
+  document.querySelectorAll('.float-card').forEach(card=>{
+    card.style.perspective = '600px';
+    card.addEventListener('mousemove', (e)=>{
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.animation = 'none';
+      card.style.transform = 'translateY(-6px) rotateX(' + (-py * 16) + 'deg) rotateY(' + (px * 16) + 'deg)';
+    });
+    card.addEventListener('mouseleave', ()=>{
+      card.style.animation = '';
+      card.style.transform = '';
+    });
+  });
+
+  /* ---------- Custom cursor ---------- */
+  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches && !prefersReduced){
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mx = -100, my = -100, rx = -100, ry = -100, started = false;
+    window.addEventListener('mousemove', (e)=>{
+      mx = e.clientX; my = e.clientY;
+      if (!started){ started = true; rx = mx; ry = my; document.body.classList.add('cursor-on'); }
+    });
+    (function cloop(){
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      dot.style.transform = 'translate(' + (mx - 4) + 'px,' + (my - 4) + 'px)';
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
+      requestAnimationFrame(cloop);
+    })();
+    document.querySelectorAll('a, button, .float-card, .t-card, .store-btn, .tool-pill').forEach(el=>{
+      el.addEventListener('mouseenter', ()=> document.body.classList.add('cursor-big'));
+      el.addEventListener('mouseleave', ()=> document.body.classList.remove('cursor-big'));
+    });
+  }
+
+  /* ================= GSAP: smooth scroll + horizontal bands ================= */
+  const bandST = {};
+  let lenis = null;
+
+  if (hasGsap && !prefersReduced){
+    gsap.registerPlugin(ScrollTrigger);
+
+    if (window.Lenis){
+      lenis = new Lenis({ lerp:0.09, wheelMultiplier:1 });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time)=> lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 901px)', ()=>{
+      document.body.classList.add('h-on');
+
+      document.querySelectorAll('.hband').forEach(band=>{
+        const track = band.querySelector('.h-track');
+        const getDist = ()=> Math.max(0, track.scrollWidth - window.innerWidth);
+
+        const tween = gsap.to(track, {
+          x: ()=> -getDist(),
+          ease:'none',
+          scrollTrigger:{
+            trigger:band,
+            start:'top top',
+            end: ()=> '+=' + getDist(),
+            pin:true,
+            scrub:1,
+            anticipatePin:1,
+            invalidateOnRefresh:true
+          }
+        });
+        bandST[band.id] = { st: tween.scrollTrigger, band: band };
+
+        // giant background words drift at their own speed inside the band
+        band.querySelectorAll('[data-hpar]').forEach(el=>{
+          const amt = parseFloat(el.dataset.hpar) || 100;
+          gsap.fromTo(el, { x:amt }, {
+            x:-amt, ease:'none',
+            scrollTrigger:{
+              containerAnimation:tween,
+              trigger:el.closest('.panel'),
+              start:'left right',
+              end:'right left',
+              scrub:0.5
+            }
+          });
+        });
+      });
+
+      ScrollTrigger.refresh();
+      return ()=>{
+        document.body.classList.remove('h-on');
+        Object.keys(bandST).forEach(k=> delete bandST[k]);
+      };
+    });
+
+    // App visuals: swing in with the scrollbar, then depth parallax
+    gsap.utils.toArray('.app-section').forEach(sec=>{
+      const vis = sec.querySelector('.visual');
+      const emoji = sec.querySelector('.app-logo');
+      const num = sec.querySelector('.app-number');
+      if (vis){
+        const fromLeft = !vis.closest('.app-grid').classList.contains('rev');
+        gsap.fromTo(vis, { y:130, scale:0.82, rotate: fromLeft ? -8 : 8, opacity:0.25 }, {
+          y:0, scale:1, rotate:0, opacity:1, ease:'none',
+          scrollTrigger:{ trigger:sec, start:'top 95%', end:'top 38%', scrub:0.6 }
+        });
+      }
+      if (emoji){
+        gsap.fromTo(emoji, { y:50, rotate:-6 }, {
+          y:-50, rotate:6, ease:'none',
+          scrollTrigger:{ trigger:sec, start:'top bottom', end:'bottom top', scrub:0.5 }
+        });
+      }
+      if (num){
+        gsap.fromTo(num, { y:-20 }, {
+          y:40, ease:'none',
+          scrollTrigger:{ trigger:sec, start:'top bottom', end:'bottom top', scrub:0.5 }
+        });
+      }
+    });
+
+    // Apps intro headline: words light up one by one as you scroll
+    const introH = document.querySelector('.apps-intro h2');
+    if (introH){
+      introH.innerHTML = introH.textContent.trim().split(/\s+/).map(w=>'<span class="w">' + w + '</span>').join(' ');
+      gsap.fromTo(introH.querySelectorAll('.w'), { opacity:0.12 }, {
+        opacity:1, ease:'none', stagger:0.06,
+        scrollTrigger:{ trigger:introH, start:'top 90%', end:'top 40%', scrub:0.5 }
+      });
+    }
+
+    // Tech stack: the whole block fades up together (no per-pill stagger/scale —
+    // that used to leave some pills mid-tween and others settled, looking broken
+    // if you scrolled in and glanced at it before the stagger finished), then
+    // each row drifts opposite ways while scrolling (targets the row-mask
+    // wrapper, not .tools-row itself, since .tools-row already owns its
+    // transform via the CSS marquee keyframes)
+    if (document.querySelector('.tools-rows')){
+      gsap.from('.tools-rows', {
+        opacity:0, y:24, duration:0.7, ease:'power2.out',
+        scrollTrigger:{ trigger:'.tools-rows', start:'top 88%' }
+      });
+    }
+    gsap.utils.toArray('.tools-row-mask').forEach((mask, i)=>{
+      const dir = i % 2 ? 1 : -1;
+      gsap.fromTo(mask, { y:22 * dir }, {
+        y:-22 * dir, ease:'none',
+        scrollTrigger:{ trigger:'.tools-rows', start:'top bottom', end:'bottom top', scrub:0.5 }
+      });
+    });
+
+    // Flow badges spin into place with the scrollbar
+    gsap.utils.toArray('.flow-badge').forEach(badge=>{
+      gsap.fromTo(badge, { scale:0.2, rotate:-150 }, {
+        scale:1, rotate:0, ease:'none',
+        scrollTrigger:{ trigger:badge.closest('.flow-step'), start:'top 92%', end:'top 55%', scrub:0.5 }
+      });
+    });
+
+    // Flow connector line draws itself, and a glowing pulse travels down it as you scroll
+    gsap.fromTo('.flow-line-fill', { scaleY:0 }, {
+      scaleY:1, ease:'none',
+      scrollTrigger:{ trigger:'.flow', start:'top 75%', end:'bottom 60%', scrub:0.5 }
+    });
+    const flowPulse = document.querySelector('.flow-pulse');
+    if (flowPulse){
+      gsap.to(flowPulse, {
+        top:'100%', ease:'none',
+        scrollTrigger:{ trigger:'.flow', start:'top 75%', end:'bottom 60%', scrub:0.5 }
+      });
+    }
+
+    // Scroll-velocity skew on marquee + testimonial rows
+    const skewTargets = gsap.utils.toArray('.skewable');
+    if (skewTargets.length){
+      const proxy = { skew:0 };
+      const clampSkew = gsap.utils.clamp(-5, 5);
+      const setters = skewTargets.map(el=> gsap.quickSetter(el, 'skewY', 'deg'));
+      ScrollTrigger.create({
+        onUpdate:(self)=>{
+          const skew = clampSkew(self.getVelocity() / -450);
+          if (Math.abs(skew) > Math.abs(proxy.skew)){
+            proxy.skew = skew;
+            gsap.to(proxy, {
+              skew:0, duration:0.8, ease:'power3', overwrite:true,
+              onUpdate:()=> setters.forEach(set=> set(proxy.skew))
+            });
+          }
+        }
+      });
+    }
+
+    window.addEventListener('load', ()=> ScrollTrigger.refresh());
+  } else {
+    // No GSAP / reduced motion: keep the fill line visible
+    const fill = document.querySelector('.flow-line-fill');
+    if (fill) fill.style.transform = 'translateX(-50%) scaleY(1)';
+  }
+
+  /* ---------- Anchor navigation (knows how to land inside pinned bands) ---------- */
+  function scrollToY(y){
+    if (lenis) lenis.scrollTo(y, { duration:1.2 });
+    else window.scrollTo({ top:y, behavior: prefersReduced ? 'auto' : 'smooth' });
+  }
+  function scrollToId(id){
+    const el = document.getElementById(id);
+    if (!el) return;
+    const band = el.closest('.hband');
+    if (band && document.body.classList.contains('h-on') && bandST[band.id]){
+      const st = bandST[band.id].st;
+      const panels = Array.from(band.querySelectorAll('.panel'));
+      const panel = el.classList.contains('panel') ? el : el.closest('.panel');
+      const i = Math.max(0, panels.indexOf(panel));
+      const frac = panels.length > 1 ? i / (panels.length - 1) : 0;
+      scrollToY(st.start + (st.end - st.start) * frac);
+    } else {
+      const y = el.getBoundingClientRect().top + window.scrollY;
+      scrollToY(y);
+    }
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', (e)=>{
+      const id = a.getAttribute('href').slice(1);
+      if (!id){ e.preventDefault(); return; }
+      if (!document.getElementById(id)) return;
+      e.preventDefault();
+      scrollToId(id);
+    });
+  });
+
+  /* ---------- Screenshot gallery modal (Play Store style swipe strip) ---------- */
+  const shotModal = document.getElementById('shotModal');
+  if (shotModal){
+    const SHOT_SETS = {
+      thinktrace: { title:'ThinkTrace AI', count:7, prefix:'assets/shots/thinktrace-' },
+      mantranaad: { title:'MantraNaad', count:5, prefix:'assets/shots/mantranaad-' },
+      resqgreen: { title:'ResQGreen', count:5, prefix:'assets/shots/resqgreen-' },
+      dlaas: { title:'DLaaS', count:5, prefix:'assets/shots/dlaas-' }
+    };
+    const track = shotModal.querySelector('.shot-modal-track');
+    const titleEl = shotModal.querySelector('.shot-modal-title');
+    const countEl = shotModal.querySelector('.shot-modal-count');
+    const closeBtn = shotModal.querySelector('.shot-modal-close');
+    const prevBtn = shotModal.querySelector('.shot-nav.prev');
+    const nextBtn = shotModal.querySelector('.shot-nav.next');
+    let lastFocused = null;
+    let clearTimer = null;
+
+    function onKey(e){
+      if (e.key === 'Escape') closeGallery();
+      else if (e.key === 'ArrowRight') nudge(1);
+      else if (e.key === 'ArrowLeft') nudge(-1);
+    }
+    function nudge(dir){
+      const first = track.querySelector('img');
+      if (!first) return;
+      const step = first.getBoundingClientRect().width + 20;
+      track.scrollBy({ left: step * dir, behavior:'smooth' });
+    }
+    function openGallery(id, trigger){
+      const set = SHOT_SETS[id];
+      if (!set) return;
+      if (clearTimer){ clearTimeout(clearTimer); clearTimer = null; }
+      lastFocused = trigger || document.activeElement;
+      titleEl.textContent = set.title;
+      countEl.textContent = set.count + ' screenshots';
+      let html = '';
+      for (let i = 1; i <= set.count; i++){
+        html += '<img src="' + set.prefix + i + '.webp" alt="' + set.title + ' — Play Store screenshot ' + i + ' of ' + set.count + '" loading="lazy">';
+      }
+      track.innerHTML = html;
+      track.scrollLeft = 0;
+      shotModal.classList.add('is-open');
+      shotModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      if (lenis) lenis.stop();
+      document.addEventListener('keydown', onKey);
+      closeBtn.focus();
+    }
+    function closeGallery(){
+      shotModal.classList.remove('is-open');
+      shotModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      if (lenis) lenis.start();
+      document.removeEventListener('keydown', onKey);
+      if (lastFocused) lastFocused.focus();
+      clearTimer = setTimeout(()=>{ track.innerHTML = ''; clearTimer = null; }, 300);
+    }
+    document.querySelectorAll('[data-shots]').forEach(btn=>{
+      btn.addEventListener('click', ()=> openGallery(btn.dataset.shots, btn));
+    });
+    shotModal.querySelectorAll('[data-close]').forEach(el=>{
+      el.addEventListener('click', closeGallery);
+    });
+    prevBtn.addEventListener('click', ()=> nudge(-1));
+    nextBtn.addEventListener('click', ()=> nudge(1));
+
+    /* Eased scroll engine shared by wheel and drag-release, matching the
+       lerp feel Lenis gives the rest of the page — a naive scrollLeft +=
+       per wheel tick (or dropping the strip dead the instant the mouse
+       is released) reads as janky next to that. CSS scroll-snap is
+       disabled (.no-snap) while this engine drives the track, since
+       mandatory snap fighting a scripted scrollLeft write mid-frame is
+       what caused the stutter; touch swipe never sets .no-snap, so
+       native snap still handles that path untouched. */
+    function clampScroll(x){
+      const max = track.scrollWidth - track.clientWidth;
+      return Math.max(0, Math.min(max, x));
+    }
+    function cardStep(){
+      const first = track.querySelector('img');
+      return first ? first.getBoundingClientRect().width + 20 : track.clientWidth;
+    }
+    function nearestSnapX(x){
+      const step = cardStep();
+      return clampScroll(Math.round(x / step) * step);
+    }
+    let easeTarget = null, easeRaf = null;
+    function easeTick(){
+      const cur = track.scrollLeft;
+      const diff = easeTarget - cur;
+      if (Math.abs(diff) < 0.6){
+        track.scrollLeft = easeTarget;
+        easeRaf = null;
+        track.classList.remove('no-snap');
+        return;
+      }
+      track.scrollLeft = cur + diff * 0.22;
+      easeRaf = requestAnimationFrame(easeTick);
+    }
+    function easeTo(x){
+      easeTarget = clampScroll(x);
+      track.classList.add('no-snap');
+      if (!easeRaf) easeRaf = requestAnimationFrame(easeTick);
+    }
+
+    /* Plain mouse-wheel / trackpad scroll moves the strip horizontally,
+       since the track only scrolls on its own axis and a vertical wheel
+       gesture would otherwise do nothing (body scroll is locked while
+       the modal is open). Settles on the nearest card once the wheel
+       goes quiet. */
+    let wheelIdleTimer = null;
+    track.addEventListener('wheel', (e)=>{
+      const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      const base = easeTarget !== null && easeRaf ? easeTarget : track.scrollLeft;
+      easeTo(base + delta);
+      e.preventDefault();
+      clearTimeout(wheelIdleTimer);
+      wheelIdleTimer = setTimeout(()=> easeTo(nearestSnapX(easeTarget)), 140);
+    }, { passive:false });
+
+    /* Click-and-drag with the mouse (touch already gets native swipe via
+       overflow-x:auto, so this only engages for pointerType 'mouse').
+       Tracks 1:1 while the mouse is down (expected drag feel), then
+       eases to the nearest card on release instead of stopping dead. */
+    let dragging = false, dragMoved = false, dragStartX = 0, dragStartScroll = 0;
+    track.addEventListener('pointerdown', (e)=>{
+      if (e.pointerType !== 'mouse') return;
+      dragging = true; dragMoved = false;
+      dragStartX = e.clientX; dragStartScroll = track.scrollLeft;
+      easeTarget = null; if (easeRaf){ cancelAnimationFrame(easeRaf); easeRaf = null; }
+      track.classList.add('is-dragging', 'no-snap');
+      try { track.setPointerCapture(e.pointerId); } catch(err){}
+    });
+    track.addEventListener('pointermove', (e)=>{
+      if (!dragging) return;
+      const dx = e.clientX - dragStartX;
+      if (Math.abs(dx) > 4) dragMoved = true;
+      track.scrollLeft = dragStartScroll - dx;
+    });
+    function endDrag(){
+      if (!dragging) return;
+      dragging = false;
+      track.classList.remove('is-dragging');
+      easeTo(nearestSnapX(track.scrollLeft));
+    }
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('pointerleave', endDrag);
+    track.addEventListener('click', (e)=>{
+      if (dragMoved){ e.preventDefault(); e.stopPropagation(); dragMoved = false; }
+    }, true);
+  }
+
+  /* ---------- Testimonials: dot indicator for the mobile swipe strip ---------- */
+  const tGrid = document.querySelector('.t-grid');
+  const tDots = document.querySelector('.t-dots');
+  if (tGrid && tDots){
+    const tCards = Array.from(tGrid.querySelectorAll('.t-card'));
+    tCards.forEach((card, i)=>{
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 't-dot';
+      dot.setAttribute('aria-label', 'Go to testimonial ' + (i + 1));
+      dot.addEventListener('click', ()=> card.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' }));
+      tDots.appendChild(dot);
+    });
+    const dotEls = Array.from(tDots.children);
+    function syncDots(){
+      if (!dotEls.length) return;
+      const center = tGrid.scrollLeft + tGrid.clientWidth / 2;
+      let closest = 0, min = Infinity;
+      tCards.forEach((card, i)=>{
+        const dist = Math.abs((card.offsetLeft + card.offsetWidth / 2) - center);
+        if (dist < min){ min = dist; closest = i; }
+      });
+      dotEls.forEach((d, i)=> d.classList.toggle('is-active', i === closest));
+    }
+    let dotTick = null;
+    tGrid.addEventListener('scroll', ()=>{
+      if (dotTick) return;
+      dotTick = requestAnimationFrame(()=>{ syncDots(); dotTick = null; });
+    });
+    syncDots();
+  }
+})();
+</script>
+
+</body>
+</html>
