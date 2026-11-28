@@ -149,7 +149,7 @@ button{font:inherit;color:inherit}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:fixed;left:12px;top:-60px;z-index:99;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none}
 .skip:focus{top:12px}
-.motion .hero,.motion .nav-wrap{visibility:hidden}
+.motion .hero,.motion .nav-wrap,.motion .svc{visibility:hidden}
 
 /* ---------- shared ---------- */
 .h2{font:700 clamp(34px,5.4vw,78px)/1.02 var(--display);letter-spacing:-.035em;margin:0}
@@ -399,10 +399,13 @@ button{font:inherit;color:inherit}
 .contact-lead{max-width:34em;margin:22px 0 0;font-size:clamp(17px,1.4vw,20px);color:rgba(255,255,255,.84)}
 .promises{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:24px 0 0;padding:0}
 .promises li{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);font-size:14px;font-weight:600}
-.contact-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin-top:34px}
-.mail-copy{display:inline-flex;align-items:center;gap:14px;padding:12px 12px 12px 22px;border-radius:20px;border:0;background:#fff;color:var(--ink);font:600 clamp(16px,1.35vw,19px)/1 var(--body);cursor:pointer;transition:translate .2s}
-.mail-copy:hover{translate:0 -3px}
-.mail-copy span{min-width:72px;padding:10px 12px;border-radius:12px;background:var(--volt);color:#fff;font-size:13px;text-align:center}
+.contact-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:34px}
+.mail-copy{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff}
+.mc-addr{margin-right:8px;font:600 16px/1 var(--body)}
+.mc-copy{min-width:70px;padding:11px 14px;border:0;border-radius:11px;background:#fff;color:var(--volt);font:600 13px/1 var(--body);cursor:pointer}
+.mc-open{width:38px;height:38px;flex:none;border-radius:11px;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;transition:background .2s}
+.mc-open:hover{background:rgba(255,255,255,.3)}
+.mc-open svg{width:18px;height:18px}
 .avail{display:grid;align-content:center;gap:8px;padding:12px 18px;border-radius:20px;background:rgba(255,255,255,.14);font-size:14px}
 .avail-head{display:flex;align-items:center;gap:8px;font-weight:600}
 .avail-head::before{content:"";width:8px;height:8px;border-radius:50%;background:#3BE38A;animation:ping 2s infinite}
@@ -502,7 +505,8 @@ footer{padding:var(--pad) var(--gutter) 28px}
   .stat{min-height:150px;padding:18px;border-radius:22px}
   .step{grid-template-columns:1fr;gap:10px;top:calc(80px + var(--i) * 14px)}
   .chatbox{height:580px}
-  .mail-copy{width:100%;justify-content:space-between}
+  .mail-copy{width:100%}
+  .mc-addr{flex:1}
   .avail{width:100%}
   .g-nav{display:none}
   .gallery{padding:14px}
@@ -880,7 +884,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
         <p class="contact-lead">Ask my chat about pricing, timelines or the tech I use, or book a free intro call right there. No email needed.</p>
         <ul class="promises"><li>⚡ Replies within 24h</li><li>📞 Free intro call</li><li>🚫 No pressure, no spam</li></ul>
         <div class="contact-row">
-          <button type="button" class="mail-copy" data-email="hello@soumitsahu.com" aria-label="Copy email address hello@soumitsahu.com">hello@soumitsahu.com <span>Copy</span></button>
+          <div class="mail-copy"><span class="mc-addr">hello@soumitsahu.com</span><button type="button" class="mc-copy" data-email="hello@soumitsahu.com" aria-label="Copy email address">Copy</button><a class="mc-open" href="mailto:hello@soumitsahu.com" aria-label="Write an email"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></g></svg></a></div>
           <div class="avail">
             <span class="avail-head">Project availability</span>
             <span class="slots" aria-hidden="true"><span class="slot booked"></span><span class="slot"></span><span class="slot"></span></span>
@@ -960,11 +964,11 @@ footer{padding:var(--pad) var(--gutter) 28px}
     track.scrollBy({ left: (b.classList.contains('next') ? 1 : -1) * track.clientWidth * 0.6, behavior: 'smooth' })));
 
   /* ---------- copy email ---------- */
-  $('.mail-copy').addEventListener('click', async e => {
-    const btn = e.currentTarget, label = $('span', btn);
+  $('.mc-copy').addEventListener('click', async e => {
+    const btn = e.currentTarget;
     try { await navigator.clipboard.writeText(btn.dataset.email); } catch { location.href = 'mailto:' + btn.dataset.email; return; }
-    label.textContent = 'Copied';
-    setTimeout(() => { label.textContent = 'Copy'; }, 1800);
+    btn.textContent = 'Copied';
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
   });
 
   /* ---------- contact chat: Claude answers typed questions (via /api/chat); buttons and booking run locally ---------- */
@@ -1179,11 +1183,15 @@ footer{padding:var(--pad) var(--gutter) 28px}
   if (pinAbout) about.from('.sticker', { scale: 1.8, autoAlpha: 0, rotation: i => [-30, 25, -20, 30][i], duration: 0.4, ease: 'back.out(1.6)', stagger: words.length * 0.1 / 5 }, 0.3);
 
   /* ---------- services: cards deal out of one stack ---------- */
-  gsap.from('.svc', {
+  // fromTo with explicit end values: a from() re-measured mid-scroll (fonts/images loading) records the
+  // half-dealt position as "final" and the cards jump and replay.
+  gsap.fromTo('.svc', {
     x: (i, el) => el.parentElement.clientWidth / 2 - (el.offsetLeft + el.offsetWidth / 2),
     y: (i, el) => el.parentElement.clientHeight / 2 - (el.offsetTop + el.offsetHeight / 2) + 120,
     rotation: i => [-18, 9, -6, 14][i],
-    scale: 0.85, ease: 'power2.out', stagger: 0.04,
+    scale: 0.85, autoAlpha: 0,
+  }, {
+    x: 0, y: 0, rotation: 0, scale: 1, autoAlpha: 1, ease: 'power2.out', stagger: 0.04,
     scrollTrigger: { trigger: '.svc-cards', start: 'top 92%', end: 'center 58%', scrub: 0.8, invalidateOnRefresh: true }
   });
 
