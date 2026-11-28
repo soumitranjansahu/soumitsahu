@@ -361,9 +361,10 @@ button{font:inherit;color:inherit}
 
 /* ---------- archive ---------- */
 .archive{position:relative;isolation:isolate;display:grid;place-items:center;height:clamp(560px,92vh,860px);overflow:hidden;background:var(--paper)}
-.wall{position:absolute;inset:-25% -15%;z-index:-2;perspective:1600px;-webkit-mask-image:radial-gradient(70% 62% at 50% 50%,#000 35%,transparent 78%);mask-image:radial-gradient(70% 62% at 50% 50%,#000 35%,transparent 78%)}
-.wall-in{display:flex;justify-content:center;gap:clamp(12px,1.4vw,22px);height:100%;transform:rotateX(26deg) rotateZ(-13deg) scale(1.05);transform-style:preserve-3d}
-.wc{flex:none;width:clamp(108px,11.5vw,196px)}
+.wall{position:absolute;inset:0;z-index:-2;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+.wall-in{display:flex;justify-content:center;gap:clamp(12px,1.4vw,22px);height:100%}
+.wc{flex:none;width:clamp(118px,12.5vw,200px)}
+.wc:nth-child(even){margin-top:-140px}
 .wc-track{display:flex;flex-direction:column;gap:clamp(12px,1.4vw,22px);animation:wall-up 60s linear infinite}
 .wc:nth-child(even) .wc-track{animation-name:wall-down;animation-duration:70s}
 .wc:nth-child(3n) .wc-track{animation-duration:52s}
@@ -622,7 +623,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
 }
 @media (max-width:700px){
   .archive{height:clamp(520px,82vh,700px)}
-  .wall{inset:-20% -40%}
+  .wall-in{width:200%;margin-left:-50%}
   .wc{width:112px}
   .wall{opacity:.8}
   .archive::before{background:radial-gradient(95% 34% at 50% 50%,var(--paper) 58%,color-mix(in srgb,var(--paper) 75%,transparent) 76%,transparent 96%)}
