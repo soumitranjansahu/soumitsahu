@@ -1,0 +1,23 @@
+# Soumit Sahu
+
+> Freelance Flutter and mobile app developer in Bhubaneswar, India. Builds Android, iOS and web apps solo, from design to store launch. 50+ apps shipped. MVPs in 2–4 weeks, projects from $700 (₹45,000 in India).
+
+## Services
+- New mobile apps, start to finish: Figma design, Flutter app for Android and iOS, backend, Play Store and App Store launch
+- AI features: AI chat and assistants, personalised results, document generation (Gemini, Vertex AI)
+- Marketplaces and payments: wallets, subscriptions, Stripe and Razorpay, video calls, bookings, live tracking
+- Web apps and dashboards: installable web apps, admin panels, partner dashboards
+
+## Live apps
+- ThinkTrace AI: AI psychology and IQ tests, Android and iOS, 2K+ downloads
+- MantraNaad: bhajan and mantra streaming, Android and iOS
+- ResQGreen: emergency SOS and roadside help, Android and iOS
+- DLaaS: AI legal help and lawyer consultations, Android and iOS
+- DLaaS Partner: app for lawyers, Android and web
+- Nirva Astro: Vedic astrology platform, web
+- Fretmetric: guitar practice tracker, web (https://fretmetric.com/)
+
+## Contact
+- Website: https://soumitsahu.com/
+- Email: hello@soumitsahu.com
+- GitHub: https://github.com/soumitranjansahu
