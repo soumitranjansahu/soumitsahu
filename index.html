@@ -307,9 +307,14 @@ button{font:inherit;color:inherit}
 .feats li{padding:5px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fg) 32%,transparent)}
 .built{margin:14px 0 0;max-width:46ch;font-size:13.5px;line-height:1.5;opacity:.9}
 .built b{font-weight:700}
-.proof{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
-.proof span{padding:6px 11px;border-radius:99px;background:color-mix(in srgb,var(--fg) 12%,transparent);font-size:13px;font-weight:700}
-.proof i{font-style:normal;color:#E8A100}
+.score{display:flex;gap:0;width:100%;max-width:440px;margin:2px 0 18px;padding:14px 18px;list-style:none;border-radius:20px;background:color-mix(in srgb,var(--fg) 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 14%,transparent)}
+#thinktrace .score{background:color-mix(in srgb,#fff 62%,transparent);box-shadow:0 18px 40px -22px rgba(27,19,64,.35),inset 0 0 0 1px rgba(255,255,255,.7)}
+.score li{flex:1 1 0;max-width:150px;padding:0 14px}
+.score li:first-child{padding-left:0}
+.score li+li{border-left:1px solid color-mix(in srgb,var(--fg) 12%,transparent)}
+.score b{display:block;font:800 clamp(24px,2.4vw,32px)/1 var(--display);letter-spacing:-.03em}
+.score i{font-style:normal;font-size:.6em;margin-left:3px;color:#E8A100;vertical-align:.25em}
+.score span{display:block;margin-top:6px;font-size:12.5px;line-height:1.35;opacity:.75}
 .app-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:26px}
 .store{display:inline-flex;align-items:center;gap:9px;padding:9px 14px 9px 12px;border-radius:14px;background:color-mix(in srgb,var(--fg) 14%,transparent);text-decoration:none;line-height:1.1;transition:background .2s,color .2s}
 .store:hover{background:var(--fg);color:var(--bg-solid)}
@@ -512,6 +517,10 @@ footer{padding:var(--pad) var(--gutter) 28px}
   .pill{--ph:40px;gap:7px;padding:0 13px 0 5px;font-size:13px}
   .app,.app.wide{min-height:0;padding-bottom:0}
   .app-copy,.app.wide .app-copy{max-width:none}
+  .score{padding:12px 14px}
+  .score li{padding:0 10px}
+  .score b{font-size:22px}
+  .score span{font-size:11.5px}
   .app-phones,.app.wide .app-phones{position:relative;right:auto;bottom:auto;width:100%;height:300px;margin-top:28px;margin-bottom:-60px}
   .app-phones img,.app.wide .app-phones img{width:46%}
   .app-phones img:nth-child(1),.app.wide .app-phones img:nth-child(1){right:44%}
@@ -730,6 +739,11 @@ footer{padding:var(--pad) var(--gutter) 28px}
           <div class="app-copy">
             <div class="app-top"><img class="app-logo" src="assets/logo-fretmetric.webp" alt="Fretmetric app icon" loading="lazy" width="512" height="512"><span class="chip">Guitar Practice Tracker</span></div>
             <h3>Fretmetric</h3>
+            <ul class="score" aria-label="Key numbers">
+              <li><b>63</b><span>Guided practice exercises</span></li>
+              <li><b>100%</b><span>Audio analysed in your browser</span></li>
+              <li><b>Free</b><span>Tuner &amp; metronome for everyone</span></li>
+            </ul>
             <p class="punch">Guitar practice, measured note by note. No more guessing whether you actually got better.</p>
             <p class="desc">My own product. Fretmetric listens through your mic while you play, scores every note and its timing against the click, finds your Clean BPM and builds tomorrow's practice plan from your history. The audio is analysed right in the browser and never uploaded.</p>
             <ul class="feats"><li>Live note scoring</li><li>Clean BPM tracking</li><li>63 exercises</li><li>Free tuner &amp; metronome</li></ul>
@@ -746,7 +760,11 @@ footer{padding:var(--pad) var(--gutter) 28px}
           <div class="app-copy">
             <div class="app-top"><img class="app-logo" src="assets/logo-thinktrace.webp" alt="ThinkTrace AI app icon" loading="lazy" width="700" height="700"><span class="chip">AI Psychology Test App</span></div>
             <h3>ThinkTrace AI</h3>
-            <div class="proof"><span><i>★</i> 4.7 on Google Play · 52 reviews</span><span>1K+ downloads</span></div>
+            <ul class="score" aria-label="Store numbers">
+              <li><b>2K+</b><span>Downloads across Play &amp; App Store</span></li>
+              <li><b>4.8<i>★</i></b><span>Average rating on both stores</span></li>
+              <li><b>56</b><span>Ratings on Play &amp; App Store</span></li>
+            </ul>
             <p class="punch">You've overthought a text message for three hours. This app finally puts that talent to good use.</p>
             <p class="desc">69 personality, IQ and psychology tests, from MBTI and Big Five to Dark Triad and a full 40-question IQ test, with AI-written results that actually sound like you. Then it works out how rare your mix of traits is, minus the judgment (mostly).</p>
             <ul class="feats"><li>69 tests</li><li>Full IQ test</li><li>AI rarity check</li><li>Compare with friends</li></ul>
@@ -764,6 +782,9 @@ footer{padding:var(--pad) var(--gutter) 28px}
           <div class="app-copy">
             <div class="app-top"><img class="app-logo" src="assets/logo-mantranaad.webp" alt="MantraNaad app icon" loading="lazy" width="568" height="569"><span class="chip">Bhajan Streaming App</span></div>
             <h3>MantraNaad</h3>
+            <ul class="score" aria-label="Key numbers">
+              <li><b>1000+</b><span>Bhajans &amp; mantras to stream</span></li>
+            </ul>
             <p class="punch">Devotional music deserves better than a 2009 UI and seventeen pop-up ads.</p>
             <p class="desc">MantraNaad streams bhajans and mantras with an interface smooth enough that your grandmother uses it unsupervised, and calm enough that you don't skip it for a podcast about serial killers instead.</p>
             <ul class="feats"><li>Curated bhajans</li><li>Offline-friendly</li><li>Zero clutter</li></ul>
@@ -814,6 +835,11 @@ footer{padding:var(--pad) var(--gutter) 28px}
           <div class="app-copy">
             <div class="app-top"><img class="app-logo" src="assets/logo-dlaas.webp" alt="DLaaS app icon" loading="lazy" width="512" height="512"><span class="chip">AI Legal Help App</span></div>
             <h3>DLaaS</h3>
+            <ul class="score" aria-label="Key numbers">
+              <li><b>100+</b><span>Verified lawyers</span></li>
+              <li><b>1000+</b><span>Customers helped</span></li>
+              <li><b>50+</b><span>Legal templates</span></li>
+            </ul>
             <p class="punch">Legal documents: important enough to need a lawyer, boring enough that nobody actually reads them.</p>
             <p class="desc">DLaaS puts legal help on your phone. Ask DLaaS AI a question in plain language, talk to a verified lawyer by chat, audio or video and pay by the minute, or draft a rent agreement, affidavit or NDA from 50+ templates.</p>
             <ul class="feats"><li>Ask DLaaS AI</li><li>Verified lawyers</li><li>50+ legal templates</li></ul>
