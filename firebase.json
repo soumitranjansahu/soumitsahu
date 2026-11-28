@@ -5,10 +5,17 @@
       "firebase.json",
       "**/.*",
       "**/node_modules/**",
-      "functions/**"
+      "functions/**",
+      "README.md"
     ],
     "rewrites": [
-      { "source": "/api/chat", "function": { "functionId": "chat", "region": "asia-south1" } }
+      {
+        "source": "/api/chat",
+        "function": {
+          "functionId": "chat",
+          "region": "asia-south1"
+        }
+      }
     ]
   },
   "functions": {
