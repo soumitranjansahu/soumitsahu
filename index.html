@@ -195,6 +195,8 @@ button{font:inherit;color:inherit}
 .hero-sub{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
 .hero-side{position:absolute;right:var(--gutter);bottom:clamp(28px,7vh,72px);display:flex;flex-direction:column;align-items:flex-end;gap:12px;z-index:3;text-align:right}
 .hero-mvp{margin:0;font-size:14px;color:var(--muted)}
+.hero-trust{margin:-4px 0 0;max-width:30ch;font-size:13px;font-weight:600;line-height:1.4}
+.hero-trust .stars{color:#E8A100;letter-spacing:1px}
 .hero-ctas{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 
 /* ---------- about ---------- */
@@ -362,7 +364,7 @@ button{font:inherit;color:inherit}
 .stat-num{font:800 clamp(36px,3.8vw,56px)/1 var(--display);letter-spacing:-.045em}
 .stat b{display:block;font-weight:600}
 .stat-cap span{font-size:14px;opacity:.7}
-.reasons{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none;margin:0;padding:0}
+.reasons{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;list-style:none;margin:0;padding:0}
 .reasons li{display:flex;align-items:flex-start;gap:14px;padding:20px 22px;border-radius:24px;background:var(--card);box-shadow:0 18px 40px -24px rgba(21,20,27,.35)}
 .r-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--paper);font-size:22px}
 .reasons b{display:block;font-weight:600;margin-top:2px}
@@ -483,12 +485,13 @@ footer{padding:var(--pad) var(--gutter) 28px}
   .stickers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:36px}
   .bento{grid-template-columns:1fr 1fr}
   .b-intro{grid-column:1 / -1;grid-row:auto}
-  .reasons{grid-template-columns:1fr}
+  .reasons{grid-template-columns:1fr 1fr}
   .contact-grid{grid-template-columns:1fr}
   .foot{grid-template-columns:1fr 1fr}
   .foot-big{grid-column:1 / -1}
 }
 @media (max-width:700px){
+  .reasons{grid-template-columns:1fr}
   .flow{grid-template-columns:1fr;row-gap:26px;padding-left:62px}
   .flow::before,.flow::after{display:block;top:22px;bottom:22px;left:21px;right:auto;width:2px;height:auto}
   .flow::after{height:120px;bottom:auto;background:linear-gradient(180deg,transparent,#fff 50%,transparent);animation-name:pulse-y}
@@ -589,6 +592,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
     <div class="hero-side">
       <span class="status">Accepting new projects</span>
       <p class="hero-mvp">Idea to MVP in 2–4 weeks</p>
+      <p class="hero-trust"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 6 client reviews · one client hired me for 3 apps</p>
       <div class="hero-ctas">
         <a href="#work" class="btn btn-ghost">See the work first</a>
         <a href="#contact" class="btn btn-volt magnet">Let's build your app <span class="btn-ic"><svg><use href="#i-arrow"/></svg></span></a>
@@ -707,7 +711,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
           <span class="fs-node" aria-hidden="true">05</span>
           <h3>Payments</h3>
           <p>Subscriptions, wallets, calls.</p>
-          <ul><li><img src="assets/tools/razorpay.svg" alt="" loading="lazy">Razorpay</li><li><i aria-hidden="true">$</i>RevenueCat</li><li><img src="assets/tools/googleadmob.svg" alt="" loading="lazy">AdMob</li><li><img src="assets/tools/agora.svg" alt="" loading="lazy">Agora</li></ul>
+          <ul><li><img src="assets/tools/stripe.svg" alt="" loading="lazy">Stripe</li><li><img src="assets/tools/razorpay.svg" alt="" loading="lazy">Razorpay</li><li><i aria-hidden="true">$</i>RevenueCat</li><li><img src="assets/tools/googleadmob.svg" alt="" loading="lazy">AdMob</li><li><img src="assets/tools/agora.svg" alt="" loading="lazy">Agora</li></ul>
         </li>
         <li class="fs" data-cat="ship" style="--i:5">
           <span class="fs-node" aria-hidden="true">06</span>
@@ -716,7 +720,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
           <ul><li><img src="assets/tools/googleplay.svg" alt="" loading="lazy">Google Play</li><li><img src="assets/tools/appstore.svg" alt="" loading="lazy">App Store</li><li><img src="assets/tools/codemagic.svg" alt="" loading="lazy">Codemagic</li><li><img src="assets/tools/githubactions.svg" alt="" loading="lazy">CI / CD</li><li><img src="assets/tools/github.svg" alt="" loading="lazy">GitHub</li><li><img src="assets/tools/git.svg" alt="" loading="lazy">Git</li><li><i aria-hidden="true">✓</i>Testing</li></ul>
         </li>
       </ol>
-      <p class="stack-hint">29 tools, one pipeline. Every one has shipped a real app.</p>
+      <p class="stack-hint">30 tools, one pipeline. Every one has shipped a real app.</p>
     </section>
 
     <!-- ============ WORK ============ -->
@@ -863,11 +867,12 @@ footer{padding:var(--pad) var(--gutter) 28px}
       <div class="stat s-volt"><div class="stat-num"><span data-count="50">50</span>+</div><div class="stat-cap"><b>Apps built</b><span>Across freelance &amp; client work</span></div></div>
       <div class="stat"><div class="stat-num">2–4</div><div class="stat-cap"><b>Weeks to MVP</b><span>Idea to installable</span></div></div>
       <div class="stat"><div class="stat-num"><span data-count="100">100</span>%</div><div class="stat-cap"><b>Solo built</b><span>Design, code, ship</span></div></div>
-      <div class="stat s-ink"><div class="stat-num"><span data-count="5" data-dec="1">5.0</span></div><div class="stat-cap"><b>Client rating</b><span>Every project, every time</span></div></div>
+      <div class="stat s-ink"><div class="stat-num"><span data-count="5" data-dec="1">5.0</span></div><div class="stat-cap"><b>Client rating</b><span>From 6 client reviews, linked below</span></div></div>
       <ul class="reasons">
-        <li><span class="r-ic" aria-hidden="true">🎯</span><div><b>Solo full-stack</b><span>No middlemen, no handoffs, no telephone game</span></div></li>
-        <li><span class="r-ic" aria-hidden="true">🤖</span><div><b>Real AI features</b><span>Actual intelligence, not just buzzwords on a slide</span></div></li>
-        <li><span class="r-ic" aria-hidden="true">💬</span><div><b>Direct line to me</b><span>You message, I answer. Revolutionary, I know</span></div></li>
+        <li><span class="r-ic" aria-hidden="true">🧾</span><div><b>Fixed quote upfront</b><span>You know the full price before work starts. No surprise invoices</span></div></li>
+        <li><span class="r-ic" aria-hidden="true">📱</span><div><b>Progress you can tap</b><span>A test build on your phone every week, not a big reveal at the end</span></div></li>
+        <li><span class="r-ic" aria-hidden="true">🔑</span><div><b>You own everything</b><span>Code, designs and store listings are handed over to you</span></div></li>
+        <li><span class="r-ic" aria-hidden="true">💬</span><div><b>Direct line to me</b><span>You message, I answer. No middlemen, no account managers</span></div></li>
       </ul>
     </div>
   </section>
@@ -879,11 +884,11 @@ footer{padding:var(--pad) var(--gutter) 28px}
       <p class="lead">From your idea to the app store. Five steps, no mystery in between.</p>
     </div>
     <ol class="steps">
-      <li class="step" style="--i:0"><span class="step-n" aria-hidden="true">01</span><div><h3>Discovery</h3><p>We talk through your idea, your goals, and what "done" actually looks like.</p></div></li>
+      <li class="step" style="--i:0"><span class="step-n" aria-hidden="true">01</span><div><h3>Discovery</h3><p>We talk through your idea, your goals, and what "done" actually looks like. You get a written scope and a fixed quote before anything starts.</p></div></li>
       <li class="step" style="--i:1"><span class="step-n" aria-hidden="true">02</span><div><h3>Design</h3><p>Wireframes and UI first, so we agree on the look before a single line of code exists.</p></div></li>
-      <li class="step" style="--i:2"><span class="step-n" aria-hidden="true">03</span><div><h3>Development</h3><p>Flutter + Firebase + AI integration, built properly, not duct-taped together.</p></div></li>
+      <li class="step" style="--i:2"><span class="step-n" aria-hidden="true">03</span><div><h3>Development</h3><p>Flutter + Firebase + AI integration, built properly, not duct-taped together. A fresh test build lands on your phone every week.</p></div></li>
       <li class="step" style="--i:3"><span class="step-n" aria-hidden="true">04</span><div><h3>Testing</h3><p>Bug fixing and performance passes, so it doesn't break the first time someone taps too fast.</p></div></li>
-      <li class="step" style="--i:4"><span class="step-n" aria-hidden="true">05</span><div><h3>Launch</h3><p>Play Store, App Store, and support after. I don't disappear the moment it ships.</p></div></li>
+      <li class="step" style="--i:4"><span class="step-n" aria-hidden="true">05</span><div><h3>Launch</h3><p>I publish it to the Play Store and App Store, then fix any bugs free for 30 days. I don't disappear the moment it ships.</p></div></li>
     </ol>
   </section>
 
@@ -891,7 +896,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   <section class="voices" id="testimonials">
     <div class="voices-head">
       <h2 class="h2">People said nice things</h2>
-      <p class="lead">Real clients, real projects. Click a card to check the profile yourself.</p>
+      <p class="lead">Real clients, real projects. Every card links to the person's LinkedIn, so you can check them yourself.</p>
     </div>
     <div class="rows">
       <div class="row"><div class="row-track"><div class="set">
@@ -913,7 +918,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
       <div class="contact-copy">
         <h2 class="h2">Got an idea? Let's make it an app.</h2>
         <p class="contact-lead">Ask my chat about pricing, timelines or the tech I use, or book a free intro call right there. No email needed.</p>
-        <ul class="promises"><li>⚡ Replies within 24h</li><li>📞 Free intro call</li><li>🚫 No pressure, no spam</li></ul>
+        <ul class="promises"><li>⚡ Replies within 24h</li><li>📞 Free intro call</li><li>🧾 Fixed quote upfront</li><li>🔒 NDA on request</li><li>🚫 No pressure, no spam</li></ul>
         <div class="contact-row">
           <div class="mail-card"><span class="avail-head">Email Soumit</span><div class="mail-copy"><span class="mc-addr">hello@soumitsahu.com</span><button type="button" class="mc-copy" data-email="hello@soumitsahu.com" aria-label="Copy email address">Copy</button><a class="mc-open" href="mailto:hello@soumitsahu.com" aria-label="Write an email"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></g></svg></a></div><small id="localTime"></small></div>
           <div class="avail">
@@ -1046,7 +1051,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
     queue.then(() => chips([['📅 Book a free call', book], ['More questions', menu]]));
   };
   const timeline = () => { say('Most apps go from idea to MVP in 2–4 weeks.', 'Bigger builds take longer, and you get a clear timeline before any work starts.'); menu(); };
-  const tech = () => { say('Soumit mostly builds with Flutter on Firebase or Supabase, so one codebase ships to Android and iOS.', 'Plus AI (Gemini, Vertex AI), payments (Razorpay, RevenueCat) and calls (Agora) when the app needs them.'); menu(); };
+  const tech = () => { say('Soumit mostly builds with Flutter on Firebase or Supabase, so one codebase ships to Android and iOS.', 'Plus AI (Gemini, Vertex AI), payments (Stripe, Razorpay, RevenueCat) and calls (Agora) when the app needs them.'); menu(); };
   const ai = () => { say('Real AI features, not buzzwords on a slide. ThinkTrace AI and DLaaS both run on AI he built in.', 'Happy to talk through what AI could do for your app.'); menu(); };
   const support = () => { say("Yes. Play Store, App Store, and support after launch. He doesn't disappear the moment it ships."); menu(); };
   const apps = () => { say('Soumit has seven live products so far, including ThinkTrace AI, MantraNaad, ResQGreen, DLaaS, Nirva Astro and Fretmetric.', '<a href="#work">See them all</a>'); menu(); };

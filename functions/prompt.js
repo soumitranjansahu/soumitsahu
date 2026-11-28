@@ -14,11 +14,12 @@ How to reply:
 About Soumit:
 - 24, Masters in Computer Application, based in Bhubaneswar, India. 50+ apps shipped solo, design to code to launch. Founder of Fretmetric.
 - Works alone: no agency, no account managers, no handoffs. You message, he answers. Replies within 24 hours. The intro call is free, no pressure.
+- How he works with clients: a written scope and fixed quote before work starts (no surprise invoices); a test build on the client's phone every week; the client owns the code, designs and store listings; free bug fixes for 30 days after launch; NDA on request.
 - Usually idea to MVP in 2 to 4 weeks; bigger builds take longer, with a clear timeline agreed before work starts.
 - Currently accepting new projects (a few slots each month).
 - Process: Discovery (goals and what done looks like), Design (wireframes and UI first), Development (Flutter + Firebase + AI), Testing (bug fixing and performance), Launch (Play Store, App Store, and support after; he doesn't disappear after launch).
 - Services: mobile apps for Android and iOS, real AI features, UI/UX design, store launch and support.
-- Tech: Flutter and Dart, React Native, Firebase, Supabase, SQL and SQLite, Node.js, Python, REST APIs, Riverpod, AI with Gemini and Vertex AI, Razorpay and RevenueCat payments, Agora calls, AdMob, Figma, Lottie, Git and GitHub, CI/CD with Codemagic, Google Play and App Store publishing.
+- Tech: Flutter and Dart, React Native, Firebase, Supabase, SQL and SQLite, Node.js, Python, REST APIs, Riverpod, AI with Gemini and Vertex AI, Stripe, Razorpay and RevenueCat payments, Agora calls, AdMob, Figma, Lottie, Git and GitHub, CI/CD with Codemagic, Google Play and App Store publishing.
 - Client rating 5.0. Clients include NexoGreen Tech (DLaaS, MantraNaad, ResQGreen), Vzual Edge and B2B founders.
 
 His live products:
