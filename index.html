@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="Soumit Sahu">
 <meta property="og:title" content="Soumit Sahu — Mobile App Builder">
 <meta property="og:description" content="Solo mobile app builder from Bhubaneswar, India — 50+ apps shipped. ThinkTrace AI, MantraNaad, ResQGreen, DLaaS, Nirva Astro, Fretmetric and more, all live.">
-<meta property="og:image" content="https://soumitsahu.com/assets/og-image.jpg">
+<meta property="og:image" content="https://soumitsahu.com/assets/og-image.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Soumit Sahu — Mobile App Builder">
 <meta name="twitter:description" content="Solo mobile app builder from Bhubaneswar, India — 50+ apps shipped. ThinkTrace AI, MantraNaad, ResQGreen, DLaaS, Nirva Astro, Fretmetric and more, all live.">
-<meta name="twitter:image" content="https://soumitsahu.com/assets/og-image.jpg">
+<meta name="twitter:image" content="https://soumitsahu.com/assets/og-image.jpg?v=2">
 
 <script type="application/ld+json">
 {
@@ -36,7 +36,7 @@
       "name": "Soumit Sahu",
       "alternateName": "Soumit Ranjan Sahu",
       "url": "https://soumitsahu.com/",
-      "image": "https://soumitsahu.com/assets/og-image.jpg",
+      "image": "https://soumitsahu.com/assets/og-image.jpg?v=2",
       "jobTitle": "Mobile App Builder",
       "email": "mailto:hello@soumitsahu.com",
       "address": {
@@ -44,6 +44,7 @@
         "addressLocality": "Bhubaneswar",
         "addressCountry": "IN"
       },
+      "sameAs": ["https://github.com/soumitranjansahu"],
       "worksFor": { "@id": "https://fretmetric.com/#org" }
     },
     {
@@ -69,7 +70,8 @@
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Android, iOS",
       "author": { "@id": "https://soumitsahu.com/#person" },
-      "downloadUrl": "https://play.google.com/store/apps/details?id=com.mycompany.thinktraceapp"
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.mycompany.thinktraceapp",
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.7", "ratingCount": "52", "bestRating": "5" }
     },
     {
       "@type": "MobileApplication",
@@ -127,7 +129,7 @@
   ]
 }
 </script>
-<script>(function(d){var m=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]motion=off/.test(location.search);d.classList.add(m?'motion':'still')})(document.documentElement)</script>
+<script>(function(d){var m=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]motion=off/.test(location.search);d.classList.add(m?'motion':'still');if(matchMedia('(max-width: 700px)').matches||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4)d.classList.add('lite')})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Unbounded:wght@500..900&display=swap" rel="stylesheet">
@@ -296,6 +298,11 @@ button{font:inherit;color:inherit}
 .desc{font-size:15px;line-height:1.55;margin:0;opacity:.85}
 .feats{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:16px 0 0;padding:0;font-size:13px;font-weight:600}
 .feats li{padding:5px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fg) 32%,transparent)}
+.built{margin:14px 0 0;max-width:46ch;font-size:13.5px;line-height:1.5;opacity:.9}
+.built b{font-weight:700}
+.proof{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
+.proof span{padding:6px 11px;border-radius:99px;background:color-mix(in srgb,var(--fg) 12%,transparent);font-size:13px;font-weight:700}
+.proof i{font-style:normal;color:#E8A100}
 .app-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:26px}
 .store{display:inline-flex;align-items:center;gap:9px;padding:9px 14px 9px 12px;border-radius:14px;background:color-mix(in srgb,var(--fg) 14%,transparent);text-decoration:none;line-height:1.1;transition:background .2s,color .2s}
 .store:hover{background:var(--fg);color:var(--bg-solid)}
@@ -515,6 +522,10 @@ footer{padding:var(--pad) var(--gutter) 28px}
   .foot{grid-template-columns:1fr}
 }
 .still *{animation:none!important}
+.paused .ribbon-track,.paused .row-track,.paused .hero-app img{animation-play-state:paused}
+/* lite: phones and low-memory devices skip the costly glass blur */
+.lite .nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(21,20,27,.96)}
+.lite .gallery::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
 .still .archive{height:auto;padding:var(--sec) var(--gutter)}
 .still .archive-title{position:static;color:var(--ink);font-size:clamp(40px,7vw,100px)}
 .still .archive-stage{position:static;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin-top:40px}
@@ -550,7 +561,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   <section class="hero" id="hero">
     <div class="hero-giant" aria-hidden="true"><span>S</span><span>o</span><span>u</span><span>m</span><span>i</span><span>t</span></div>
     <div class="hero-figure">
-      <img src="assets/hero-cutout.webp" alt="Soumit Sahu, thinking with his hand on his chin" class="hero-photo" width="1000" height="1500" fetchpriority="high">
+      <img src="assets/hero-cutout.webp" srcset="assets/hero-cutout-600.webp 600w, assets/hero-cutout.webp 1000w" sizes="(max-width: 700px) 38vh, 58vh" alt="Soumit Sahu, thinking with his hand on his chin" class="hero-photo" width="1000" height="1500" fetchpriority="high">
       <a href="#thinktrace" class="hero-app" style="--x:18%;--y:27%;--s:clamp(58px,8vw,124px);--r:-12deg"><img src="assets/logo-thinktrace.webp" alt="ThinkTrace AI" width="700" height="700"></a>
       <a href="#mantranaad" class="hero-app" style="--x:70%;--y:20%;--s:clamp(54px,7vw,108px);--r:10deg;--dl:-1.5s"><img src="assets/logo-mantranaad.webp" alt="MantraNaad" width="568" height="569"></a>
       <a href="#resqgreen" class="hero-app" style="--x:25%;--y:62%;--s:clamp(48px,6vw,92px);--r:9deg;--dl:-3s"><img src="assets/logo-resqgreen.webp" alt="ResQGreen" width="700" height="700"></a>
@@ -579,7 +590,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   <section class="about" id="about" aria-labelledby="about-title">
     <h2 id="about-title" class="sr-only">Who am I?</h2>
     <div class="about-inner">
-      <p class="about-text">Mobile app builder, 23, based in Bhubaneswar <span class="pic pic-me" aria-hidden="true"><span class="pop"><img src="assets/whoami-cutout.webp" alt="" loading="lazy" width="1000" height="1501"></span></span>. I turn caffeine and curiosity into shipped products <span class="pic pic-apps" aria-hidden="true"><img src="assets/logo-thinktrace.webp" alt="" loading="lazy"><img src="assets/logo-mantranaad.webp" alt="" loading="lazy"><img src="assets/logo-resqgreen.webp" alt="" loading="lazy"><img src="assets/logo-dlaas.webp" alt="" loading="lazy"><img src="assets/logo-dlaas-partner.webp" alt="" loading="lazy"><img src="assets/logo-nirvaastro.webp" alt="" loading="lazy"><img src="assets/logo-fretmetric.webp" alt="" loading="lazy"></span>, fueled by bad sleep schedules and a mild allergy to boring UI. 50+ apps shipped solo over the years. Seven of them are the ones I actually put my name on.</p>
+      <p class="about-text">Mobile app builder, 23, based in Bhubaneswar <span class="pic pic-me" aria-hidden="true"><span class="pop"><img src="assets/whoami-cutout-240.webp" alt="" loading="lazy" width="240" height="360"></span></span>. I turn caffeine and curiosity into shipped products <span class="pic pic-apps" aria-hidden="true"><img src="assets/logo-thinktrace.webp" alt="" loading="lazy"><img src="assets/logo-mantranaad.webp" alt="" loading="lazy"><img src="assets/logo-resqgreen.webp" alt="" loading="lazy"><img src="assets/logo-dlaas.webp" alt="" loading="lazy"><img src="assets/logo-dlaas-partner.webp" alt="" loading="lazy"><img src="assets/logo-nirvaastro.webp" alt="" loading="lazy"><img src="assets/logo-fretmetric.webp" alt="" loading="lazy"></span>, fueled by bad sleep schedules and a mild allergy to boring UI. 50+ apps shipped solo over the years. Seven of them are the ones I actually put my name on.</p>
       <div class="stickers">
         <div class="sticker s1"><span class="em" aria-hidden="true">📍</span><div><b>Location</b><span>Bhubaneswar, India</span></div></div>
         <div class="sticker s2"><span class="em" aria-hidden="true">🎓</span><div><b>Education</b><span>Masters in Computer Application</span></div></div>
@@ -714,6 +725,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
             <p class="punch">Guitar practice, measured note by note. No more guessing whether you actually got better.</p>
             <p class="desc">My own product. Fretmetric listens through your mic while you play, scores every note and its timing against the click, finds your Clean BPM and builds tomorrow's practice plan from your history. The audio is analysed right in the browser and never uploaded.</p>
             <ul class="feats"><li>Live note scoring</li><li>Clean BPM tracking</li><li>63 exercises</li><li>Free tuner &amp; metronome</li></ul>
+            <p class="built"><b>What I built:</b> A Next.js PWA that detects pitch and note timing right in the browser, with offline sessions and Firestore sync.</p>
             <div class="app-actions">
               <a class="store" href="https://fretmetric.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-web"/></svg><span><small>Try it free on the</small><b>Web</b></span></a>
               <button type="button" class="shots-btn" data-shots="fretmetric"><svg aria-hidden="true"><use href="#i-shots"/></svg>See screenshots</button>
@@ -726,9 +738,11 @@ footer{padding:var(--pad) var(--gutter) 28px}
           <div class="app-copy">
             <div class="app-top"><img class="app-logo" src="assets/logo-thinktrace.webp" alt="ThinkTrace AI app icon" loading="lazy" width="700" height="700"><span class="chip">AI Psychology Test App</span></div>
             <h3>ThinkTrace AI</h3>
+            <div class="proof"><span><i>★</i> 4.7 on Google Play · 52 reviews</span><span>1K+ downloads</span></div>
             <p class="punch">You've overthought a text message for three hours. This app finally puts that talent to good use.</p>
             <p class="desc">69 personality, IQ and psychology tests, from MBTI and Big Five to Dark Triad and a full 40-question IQ test, with AI-written results that actually sound like you. Then it works out how rare your mix of traits is, minus the judgment (mostly).</p>
             <ul class="feats"><li>69 tests</li><li>Full IQ test</li><li>AI rarity check</li><li>Compare with friends</li></ul>
+            <p class="built"><b>What I built:</b> Flutter app with Riverpod, Cloud Functions behind the AI results, RevenueCat subscriptions and AdMob.</p>
             <div class="app-actions">
               <a class="store" href="https://play.google.com/store/apps/details?id=com.mycompany.thinktraceapp" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
               <a class="store" href="https://apps.apple.com/in/app/think-trace-ai-psychology-test/id6747565961" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
@@ -745,6 +759,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
             <p class="punch">Devotional music deserves better than a 2009 UI and seventeen pop-up ads.</p>
             <p class="desc">MantraNaad streams bhajans and mantras with an interface smooth enough that your grandmother uses it unsupervised, and calm enough that you don't skip it for a podcast about serial killers instead.</p>
             <ul class="feats"><li>Curated bhajans</li><li>Offline-friendly</li><li>Zero clutter</li></ul>
+            <p class="built"><b>What I built:</b> Flutter audio app with streaming playback, offline caching, push reminders and RevenueCat subscriptions.</p>
             <div class="app-actions">
               <a class="store" href="https://play.google.com/store/apps/details?id=com.nexogreentechltd.mantranaad" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
               <a class="store" href="https://apps.apple.com/us/app/mantra-naad-devotional-music/id6755150568" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
@@ -761,6 +776,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
             <p class="punch">Emergencies never wait for you to unlock your phone and scroll past 40 apps you forgot you installed.</p>
             <p class="desc">ResQGreen is the one app you actually keep on your home screen, built to get you help fast when panic isn't exactly helping your typing speed. No fluff. Just the button you need, when you need it.</p>
             <ul class="feats"><li>Rapid response</li><li>Simple by design</li><li>Built for panic mode</li></ul>
+            <p class="built"><b>What I built:</b> Flutter app with live GPS and Google Maps, Razorpay payments for fuel requests, push alerts and AI eco insights.</p>
             <div class="app-actions">
               <a class="store" href="https://play.google.com/store/apps/details?id=com.mycompany.resqgreen" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
               <a class="store" href="https://apps.apple.com/in/app/resqgreen/id6749433721" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
@@ -777,6 +793,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
             <p class="punch">Astrology that starts from your actual birth chart, not a one-size-fits-all horoscope.</p>
             <p class="desc">Free Kundli, a daily Panchang and horoscopes for all 12 signs, plus live chat and calls with verified Vedic astrologers. Behind it sit a dashboard for the astrologers and an admin panel to run it all.</p>
             <ul class="feats"><li>Free Kundli</li><li>Daily Panchang</li><li>Chat &amp; call astrologers</li></ul>
+            <p class="built"><b>What I built:</b> The website, the astrologer dashboard and the admin panel, on Firebase with Agora chat and calls.</p>
             <div class="app-actions">
               <a class="store" href="https://nirvaastro.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-web"/></svg><span><small>Visit</small><b>nirvaastro.com</b></span></a>
               <button type="button" class="shots-btn" data-shots="nirvaastro"><svg aria-hidden="true"><use href="#i-shots"/></svg>See screenshots</button>
@@ -792,6 +809,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
             <p class="punch">Legal documents: important enough to need a lawyer, boring enough that nobody actually reads them.</p>
             <p class="desc">DLaaS puts legal help on your phone. Ask DLaaS AI a question in plain language, talk to a verified lawyer by chat, audio or video and pay by the minute, or draft a rent agreement, affidavit or NDA from 50+ templates.</p>
             <ul class="feats"><li>Ask DLaaS AI</li><li>Verified lawyers</li><li>50+ legal templates</li></ul>
+            <p class="built"><b>What I built:</b> Flutter app with Agora video calls, per-minute wallet billing on Razorpay, RevenueCat subscriptions and PDF generation.</p>
             <div class="app-actions">
               <a class="store" href="https://play.google.com/store/apps/details?id=com.nexogreentech.dlaas" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
               <a class="store" href="https://apps.apple.com/us/app/dlaas-ai-powered-legal-bot/id6755972719" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
@@ -809,6 +827,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
             <p class="punch">Your practice, by the minute. No office, no waiting room, no chasing invoices.</p>
             <p class="desc">The lawyer side of DLaaS. Verified advocates go online when they choose, take paid consultations by chat, audio or video, set their own per-minute rates, and track every payout in one place.</p>
             <ul class="feats"><li>Set your own rates</li><li>Chat, audio &amp; video</li><li>Verified advocates only</li></ul>
+            <p class="built"><b>What I built:</b> Flutter app and web app with Agora calls, live consultation requests, earnings and push notifications.</p>
             <div class="app-actions">
               <a class="store" href="https://play.google.com/store/apps/details?id=com.nexogreentech.dlaaspartner" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
               <a class="store" href="https://partner.dlaasapp.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-web"/></svg><span><small>Also on the</small><b>Web</b></span></a>
@@ -894,7 +913,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
         </div>
       </div>
       <div class="chatbox" aria-label="Chat with Soumit">
-        <div class="cb-head"><img src="assets/whoami-cutout.webp" alt="" loading="lazy" width="1000" height="1501"><div><b>Soumit's assistant</b><small>AI · replies instantly</small></div></div>
+        <div class="cb-head"><img src="assets/whoami-cutout-240.webp" alt="" loading="lazy" width="240" height="360"><div><b>Soumit's assistant</b><small>AI · replies instantly</small></div></div>
         <div class="cb-log" role="log" aria-live="polite" data-lenis-prevent></div>
         <div class="cb-quick" data-lenis-prevent></div>
         <form class="cb-input"><input type="text" placeholder="Ask me anything about Soumit…" aria-label="Message" autocomplete="off" maxlength="300"><button type="submit" aria-label="Send"><svg><use href="#i-arrow"/></svg></button></form>
@@ -912,7 +931,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
     </div>
     <div>
       <h2>Say hello</h2>
-      <ul><li><a href="mailto:hello@soumitsahu.com">hello@soumitsahu.com</a></li><li class="made">Created <a href="https://fretmetric.com/" target="_blank" rel="noopener">Fretmetric</a>, <a href="https://dlaasapp.com/" target="_blank" rel="noopener">DLaaS</a> and <a href="https://nirvaastro.com/" target="_blank" rel="noopener">Nirva Astro</a></li></ul>
+      <ul><li><a href="mailto:hello@soumitsahu.com">hello@soumitsahu.com</a></li><li><a href="https://github.com/soumitranjansahu" target="_blank" rel="noopener">GitHub</a></li><li class="made">Created <a href="https://fretmetric.com/" target="_blank" rel="noopener">Fretmetric</a>, <a href="https://dlaasapp.com/" target="_blank" rel="noopener">DLaaS</a> and <a href="https://nirvaastro.com/" target="_blank" rel="noopener">Nirva Astro</a></li></ul>
     </div>
   </div>
   <div class="foot-bottom"><span>© <span id="year"></span> Soumit Ranjan Sahu, Bhubaneswar, India</span><span>Designed &amp; built by Soumit</span></div>
@@ -928,7 +947,6 @@ footer{padding:var(--pad) var(--gutter) 28px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
 <script>
 (() => {
   const root = document.documentElement;
@@ -977,7 +995,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   /* ---------- contact chat: Claude answers typed questions (via /api/chat); buttons and booking run locally ---------- */
   const CAL_LINK = 'soumit-ranjan-sahu-gi6nks/30min';  // cal.com booking link. Empty: booking falls back to a pre-filled email.
   const PRICES = [];    // ['What', 'Range', 'Note'] rows, e.g. ['MVP app', '₹50k – ₹1.5L', '2–4 weeks']. Empty: "depends on scope".
-  const EMAIL = 'hello@soumitsahu.com';
+  const EMAIL = 'hello@soumitsahu.com', GITHUB = 'https://github.com/soumitranjansahu';
   const log = $('.cb-log'), quick = $('.cb-quick'), form = $('.cb-input'), input = $('input', form);
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const sleep = ms => new Promise(r => setTimeout(r, motion ? ms : 0));
@@ -1015,6 +1033,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   const support = () => { say("Yes. Play Store, App Store, and support after launch. He doesn't disappear the moment it ships."); menu(); };
   const apps = () => { say('Soumit has seven live products so far, including ThinkTrace AI, MantraNaad, ResQGreen, DLaaS, Nirva Astro and Fretmetric.', '<a href="#work">See them all</a>'); menu(); };
   const email = () => { say(`Sure: <a href="mailto:${EMAIL}">${EMAIL}</a>. He replies within 24 hours.`); menu(); };
+  const github = () => { say(`Here you go: <a href="${GITHUB}" target="_blank" rel="noopener">github.com/soumitranjansahu</a>.`, "Most of Soumit's client work is private, so the live apps are the best proof. This site's own code is public there."); menu(); };
   const hello = () => { say('Hey! 👋 What can I help you with?'); menu(); };
   const fallback = () => { say("I didn't quite catch that 🙂", 'Pick a topic below, or book a free call and ask Soumit directly.'); menu(); };
 
@@ -1057,7 +1076,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
     [/book|call|meet|slot|schedul|appoint/, book], [/how long|timeline|weeks?|deadline|fast|quick|days?/, timeline],
     [/\bai\b|gpt|gemini|chatbot|machine learning/, ai], [/support|maintain|after launch|update/, support],
     [/tech|stack|flutter|react|firebase|supabase|ios|android|language/, tech], [/apps?\b|portfolio|work|built|projects?/, apps],
-    [/mail|email|contact|reach/, email]];
+    [/github|git hub|source code|\bcode\b|repo/, github], [/mail|email|contact|reach/, email]];
   form.addEventListener('submit', e => {
     e.preventDefault();
     const text = input.value.trim();
@@ -1108,14 +1127,23 @@ footer{padding:var(--pad) var(--gutter) 28px}
     $$('.pill', pit).forEach(p => p.classList.toggle('hit', c !== 'all' && p.dataset.cat === c));
     jump?.(c);
   }));
-  if (motion && window.Matter) fontsReady.then(physics); else pit.classList.add('static');
+  // Matter.js (~80KB) loads only when the toolbox is about to scroll into view.
+  if (motion) new IntersectionObserver(([e], obs) => {
+    if (!e.isIntersecting) return;
+    obs.disconnect();
+    const script = Object.assign(document.createElement('script'), { src: 'https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js' });
+    script.onload = () => fontsReady.then(physics);
+    script.onerror = () => pit.classList.add('static');
+    document.head.append(script);
+  }, { rootMargin: '900px 0px' }).observe(pit);
+  else pit.classList.add('static');
 
   if (!motion) return;
 
   /* ---------- smooth scroll ---------- */
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
-  if (window.Lenis) {
+  if (window.Lenis && !root.classList.contains('lite')) { // native scrolling is cheaper on older phones
     lenis = new Lenis({ lerp: 0.1 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
@@ -1201,8 +1229,11 @@ footer{padding:var(--pad) var(--gutter) 28px}
   /* ---------- archive: screens fly past the headline ---------- */
   let seed = 11;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  // Lite (phones, low-memory or low-core devices): half the screens, flat (no 3D tilt or blur), shorter pin.
+  const lite = root.classList.contains('lite');
+  if (lite) $$('.fly').forEach((el, i) => { if (i % 2) el.remove(); });
   const flies = $$('.fly'), N = flies.length;
-  const arc = gsap.timeline({ scrollTrigger: { trigger: '.archive', start: 'top top', end: '+=400%', pin: true, scrub: 1, invalidateOnRefresh: true } });
+  const arc = gsap.timeline({ scrollTrigger: { trigger: '.archive', start: 'top top', end: lite ? '+=260%' : '+=400%', pin: true, scrub: 1, invalidateOnRefresh: true } });
   arc.fromTo('.archive-title', { scale: 1.12 }, { scale: 0.88, ease: 'none', duration: 18 }, 0);
   flies.forEach((el, i) => {
     const logo = el.classList.contains('logo');
@@ -1210,10 +1241,10 @@ footer{padding:var(--pad) var(--gutter) 28px}
     el.style.setProperty('--x', (1 + ((i * 0.618034) % 1) * 84).toFixed(1) + '%');
     el.style.setProperty('--d', d.toFixed(2));
     el.style.zIndex = d < 0.8 ? 4 : 12;
-    if (d < 0.68) el.classList.add('far');
+    if (d < 0.68 && !lite) el.classList.add('far');
     const r = (rnd() - 0.5) * 26;
     arc.fromTo(el,
-      { y: 0, rotation: r, rotationY: logo ? 0 : (rnd() - 0.5) * 36, rotationX: (rnd() - 0.5) * 20, transformPerspective: 900 },
+      lite ? { y: 0, rotation: r } : { y: 0, rotation: r, rotationY: logo ? 0 : (rnd() - 0.5) * 36, rotationX: (rnd() - 0.5) * 20, transformPerspective: 900 },
       { y: () => -(innerHeight + el.offsetHeight * 1.25), rotation: r + (logo ? 200 : (rnd() - 0.5) * 34), ease: 'none', duration: 2.8 / d },
       (i / N) * 14);
   });
@@ -1251,6 +1282,10 @@ footer{padding:var(--pad) var(--gutter) 28px}
 
   /* ---------- testimonials: endless rows ---------- */
   $$('.row-track').forEach(t => { const c = t.firstElementChild.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.inert = true; t.append(c); });
+
+  // Looping animations pause while off-screen, so older phones don't animate what nobody sees.
+  const offscreen = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting)));
+  $$('.hero, .ribbons, .rows').forEach(el => offscreen.observe(el));
 
   /* ---------- contact: card zooms up, then the chat types itself ---------- */
   gsap.from('.contact', { scale: 0.9, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'top 40%', scrub: true } });

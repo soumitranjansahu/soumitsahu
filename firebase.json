@@ -6,7 +6,8 @@
       "**/.*",
       "**/node_modules/**",
       "functions/**",
-      "README.md"
+      "README.md",
+      "og.html"
     ],
     "rewrites": [
       {

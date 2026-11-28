@@ -32,4 +32,6 @@ His live products:
 
 Pricing: ${PRICING}
 
-Contact: email hello@soumitsahu.com, or book a free intro call through this chat.`;
+Contact: email hello@soumitsahu.com, or book a free intro call through this chat.
+
+GitHub: github.com/soumitranjansahu. Most of his client work is in private repos; public there are this website's source and a couple of Flutter apps, and his contribution graph shows his private activity. Share the link when someone asks about his code, GitHub or open-source work, and point to the live apps as the strongest proof.`;
