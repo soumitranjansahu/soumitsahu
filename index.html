@@ -1205,8 +1205,8 @@ footer{padding:var(--pad) var(--gutter) 28px}
   });
   const pinAbout = matchMedia('(min-width: 901px) and (min-height: 600px)').matches;
   const about = gsap.timeline({ scrollTrigger: pinAbout
-    ? { trigger: '.about', start: 'top top', end: '+=140%', pin: true, scrub: 0.6 }
-    : { trigger: '.about-text', start: 'top 80%', end: 'bottom 45%', scrub: 0.6 } });
+    ? { trigger: '.about', start: 'top top', end: '+=70%', pin: true, scrub: 0.4 }
+    : { trigger: '.about-text', start: 'top 85%', end: 'bottom 65%', scrub: 0.4 } });
   about.fromTo(words, { opacity: 0.12 }, { opacity: 1, stagger: 0.1, duration: 0.3, ease: 'none' }, 0);
   $$('.pic', text).forEach(p => about.from(p, { scale: 0, rotation: -25, duration: 0.3, ease: 'back.out(2)' }, words.indexOf(p) * 0.1));
   if (pinAbout) about.from('.sticker', { scale: 1.8, autoAlpha: 0, rotation: i => [-30, 25, -20, 30][i], duration: 0.4, ease: 'back.out(1.6)', stagger: words.length * 0.1 / 5 }, 0.3);
