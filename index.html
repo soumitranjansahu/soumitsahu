@@ -399,20 +399,20 @@ button{font:inherit;color:inherit}
 .contact-lead{max-width:34em;margin:22px 0 0;font-size:clamp(17px,1.4vw,20px);color:rgba(255,255,255,.84)}
 .promises{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:24px 0 0;padding:0}
 .promises li{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);font-size:14px;font-weight:600}
-.contact-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:34px}
-.mail-copy{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff}
+.contact-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin-top:34px}
+.mail-copy{display:flex;align-items:center;gap:6px}
 .mc-addr{margin-right:8px;font:600 16px/1 var(--body)}
-.mc-copy{min-width:70px;padding:11px 14px;border:0;border-radius:11px;background:#fff;color:var(--volt);font:600 13px/1 var(--body);cursor:pointer}
-.mc-open{width:38px;height:38px;flex:none;border-radius:11px;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;transition:background .2s}
+.mc-copy{min-width:64px;padding:8px 12px;border:0;border-radius:11px;background:#fff;color:var(--volt);font:600 13px/1 var(--body);cursor:pointer}
+.mc-open{width:32px;height:32px;flex:none;border-radius:11px;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;transition:background .2s}
 .mc-open:hover{background:rgba(255,255,255,.3)}
-.mc-open svg{width:18px;height:18px}
-.avail{display:grid;align-content:center;gap:8px;padding:12px 18px;border-radius:20px;background:rgba(255,255,255,.14);font-size:14px}
+.mc-open svg{width:16px;height:16px}
+.avail,.mail-card{display:grid;align-content:center;gap:8px;padding:12px 18px;border-radius:20px;background:rgba(255,255,255,.14);font-size:14px}
 .avail-head{display:flex;align-items:center;gap:8px;font-weight:600}
 .avail-head::before{content:"";width:8px;height:8px;border-radius:50%;background:#3BE38A;animation:ping 2s infinite}
 .slots{display:flex;gap:6px}
 .slot{width:38px;height:8px;border-radius:8px;background:#fff}
 .slot.booked{background:rgba(255,255,255,.28)}
-.avail small{opacity:.75}
+.avail small,.mail-card small{opacity:.75}
 .chatbox{width:min(420px,100%);height:640px;margin-inline:auto;display:flex;flex-direction:column;border-radius:34px;overflow:hidden;background:#F3F2F8;color:var(--ink);box-shadow:0 0 0 8px rgba(255,255,255,.14),0 50px 90px -30px rgba(10,6,40,.75)}
 .cb-head{display:flex;align-items:center;gap:12px;padding:16px 18px;background:#fff;border-bottom:1px solid var(--line)}
 .cb-head img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 6%;background:linear-gradient(135deg,var(--volt),#9F8CFF)}
@@ -507,7 +507,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   .chatbox{height:580px}
   .mail-copy{width:100%}
   .mc-addr{flex:1}
-  .avail{width:100%}
+  .avail,.mail-card{width:100%}
   .g-nav{display:none}
   .gallery{padding:14px}
 }
@@ -884,7 +884,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
         <p class="contact-lead">Ask my chat about pricing, timelines or the tech I use, or book a free intro call right there. No email needed.</p>
         <ul class="promises"><li>⚡ Replies within 24h</li><li>📞 Free intro call</li><li>🚫 No pressure, no spam</li></ul>
         <div class="contact-row">
-          <div class="mail-copy"><span class="mc-addr">hello@soumitsahu.com</span><button type="button" class="mc-copy" data-email="hello@soumitsahu.com" aria-label="Copy email address">Copy</button><a class="mc-open" href="mailto:hello@soumitsahu.com" aria-label="Write an email"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></g></svg></a></div>
+          <div class="mail-card"><span class="avail-head">Email Soumit</span><div class="mail-copy"><span class="mc-addr">hello@soumitsahu.com</span><button type="button" class="mc-copy" data-email="hello@soumitsahu.com" aria-label="Copy email address">Copy</button><a class="mc-open" href="mailto:hello@soumitsahu.com" aria-label="Write an email"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></g></svg></a></div><small id="localTime"></small></div>
           <div class="avail">
             <span class="avail-head">Project availability</span>
             <span class="slots" aria-hidden="true"><span class="slot booked"></span><span class="slot"></span><span class="slot"></span></span>
@@ -942,6 +942,9 @@ footer{padding:var(--pad) var(--gutter) 28px}
   let lenis, jump;
 
   $('#year').textContent = new Date().getFullYear();
+  // Visitors abroad can see when Soumit is likely awake.
+  const showTime = () => { $('#localTime').textContent = `It's ${new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' })} in Bhubaneswar (IST)`; };
+  showTime(); setInterval(showTime, 30000);
   $('#availUpdated').textContent = 'Updated ' + new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
   /* ---------- screenshot gallery ---------- */
