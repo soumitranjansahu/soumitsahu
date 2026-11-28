@@ -240,7 +240,7 @@ button{font:inherit;color:inherit}
 .eye-r{-webkit-mask-image:url(assets/face/eye-r.png);mask-image:url(assets/face/eye-r.png)}
 .eye::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(40,20,14,.38),rgba(40,20,14,0) 22%);pointer-events:none}
 .iris{position:absolute;max-width:none;height:auto;will-change:transform}
-.lid{position:absolute;left:-20%;right:-20%;top:0;height:104%;z-index:2;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--skin) 92%,#fff) 0%,var(--skin) 55%,color-mix(in srgb,var(--skin) 78%,#2a140c) 100%);border-bottom:2.5px solid #24130c;border-radius:0 0 50% 50%/0 0 48% 48%;transform:translateY(-104%);transition:transform .085s ease-in}
+.lid{position:absolute;left:-20%;right:-20%;top:0;height:104%;z-index:2;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--skin) 92%,#fff) 0%,var(--skin) 55%,color-mix(in srgb,var(--skin) 78%,#2a140c) 100%);border-bottom:2.5px solid #24130c;border-radius:0 0 50% 50%/0 0 48% 48%;transform:translateY(calc(-104% + var(--lid,0%)));transition:transform .085s ease-in}
 .lid-lo{z-index:1;top:auto;bottom:0;height:100%;background:linear-gradient(color-mix(in srgb,var(--skin2) 84%,#2a140c),var(--skin2) 40%);border-bottom:0;border-top:2px solid rgba(36,19,12,.55);border-radius:50% 50% 0 0/60% 60% 0 0;transform:translateY(104%)}
 .rig.blink .lid:not(.lid-lo){transform:translateY(-12%)}
 .rig.blink .lid-lo{transform:translateY(72%)}
@@ -248,7 +248,7 @@ button{font:inherit;color:inherit}
 .rig.happy .lid-lo{transform:translateY(56%);transition-duration:.2s}
 .rig.wide .iris{scale:1.06}
 .mouth{position:absolute;height:auto;max-width:none;opacity:0;transition:opacity .07s;pointer-events:none}
-.rig[data-mouth="grin"] .mouth-grin{opacity:1}
+.rig[data-mouth="grin"] .mouth-grin,.rig[data-mouth="ooh"] .mouth-ooh{opacity:1}
 .rig-hit{position:absolute;left:14%;top:10%;width:72%;height:52%;border:0;border-radius:50%;background:none;padding:0;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
 .rig-bubble{position:absolute;left:0;top:0;z-index:5;padding:10px 16px;border-radius:18px 18px 18px 4px;background:#fff;color:var(--ink);font:700 clamp(13px,1.2vw,16px)/1.2 var(--body);white-space:nowrap;box-shadow:0 14px 30px -12px rgba(21,20,27,.4);opacity:0;scale:.6;transform-origin:0 100%;transition:opacity .2s,scale .3s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
 .rig-bubble.show{opacity:1;scale:1}
@@ -599,9 +599,14 @@ button{font:inherit;color:inherit}
 .avail small,.mail-card small{opacity:.75}
 .chatbox{width:min(420px,100%);height:640px;margin-inline:auto;display:flex;flex-direction:column;border-radius:34px;overflow:hidden;background:#F3F2F8;color:var(--ink);box-shadow:0 0 0 8px rgba(255,255,255,.14),0 50px 90px -30px rgba(10,6,40,.75)}
 .cb-head{display:flex;align-items:center;gap:12px;padding:16px 18px;background:#fff;border-bottom:1px solid var(--line)}
-.cb-head img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 6%;background:linear-gradient(135deg,var(--volt),#9F8CFF)}
+.cb-ava{position:relative;flex:none}
+.cb-ava img{display:block;width:48px;height:48px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--volt),#9F8CFF)}
+.cb-ava i{position:absolute;right:-6px;bottom:-3px;padding:2px 6px;border-radius:999px;background:linear-gradient(135deg,var(--volt),#B04CF5);color:#fff;font:800 10px/1.4 var(--body);font-style:normal;letter-spacing:.04em;box-shadow:0 0 0 2px #fff}
 .cb-head b{display:block;font-weight:600}
 .cb-head small{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+@media (pointer: coarse){
+  .chatbox:not(.engaged) .cb-log{overflow-y:hidden;overscroll-behavior:auto;touch-action:pan-y}
+}
 .cb-head small::before{content:"";width:7px;height:7px;border-radius:50%;background:#1DB954}
 .cb-log{flex:1;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:16px 14px}
 .msg{max-width:86%;padding:11px 15px;border-radius:20px 20px 20px 6px;background:var(--card);box-shadow:0 2px 8px rgba(21,20,27,.06);font-size:15px;line-height:1.45;align-self:flex-start;animation:pop .35s cubic-bezier(.2,1.4,.4,1) both;transform-origin:0 100%}
@@ -754,7 +759,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   <section class="hero" id="hero">
     <div class="hero-giant" aria-hidden="true"><span>S</span><span>o</span><span>u</span><span>m</span><span>i</span><span>t</span></div>
     <div class="hero-figure">
-      <div class="hero-look"><div class="hero-photo rig"><img class="rig-img" src="assets/face/avatar-face.webp" srcset="assets/face/avatar-face-520.webp 520w, assets/face/avatar-face.webp 900w" sizes="(max-width: 700px) 38vh, 58vh" alt="3D avatar of Soumit Sahu, whose eyes follow your cursor" width="900" height="1478" fetchpriority="high"><div class="eye eye-l" style="left:28.000%;top:39.513%;width:14.778%;height:4.871%;--skin:rgb(146,86,65);--skin2:rgb(185,110,79)"><img class="iris" src="assets/face/iris-l.webp" alt="" style="left:27.594%;top:-2.778%;width:57.143%"><i class="lid"></i><i class="lid lid-lo"></i></div><div class="eye eye-r" style="left:57.111%;top:39.445%;width:14.667%;height:4.871%;--skin:rgb(176,116,93);--skin2:rgb(201,123,93)"><img class="iris" src="assets/face/iris-r.webp" alt="" style="left:14.924%;top:-1.389%;width:57.576%"><i class="lid"></i><i class="lid lid-lo"></i></div><img class="mouth mouth-grin" src="assets/face/mouth-grin.webp" alt="" style="left:32.222%;top:49.391%;width:36.667%"><button type="button" class="rig-hit" aria-label="Say hi to Soumit's avatar"></button></div><span class="rig-bubble" aria-live="polite"></span></div>
+      <div class="hero-look"><div class="hero-photo rig"><img class="rig-img" src="assets/face/avatar-face.webp" srcset="assets/face/avatar-face-520.webp 520w, assets/face/avatar-face.webp 900w" sizes="(max-width: 700px) 38vh, 58vh" alt="3D avatar of Soumit Sahu, whose eyes follow your cursor" width="900" height="1478" fetchpriority="high"><div class="eye eye-l" style="left:28.000%;top:39.513%;width:14.778%;height:4.871%;--skin:rgb(146,86,65);--skin2:rgb(185,110,79)"><img class="iris" src="assets/face/iris-l.webp" alt="" style="left:27.594%;top:-2.778%;width:57.143%"><i class="lid"></i><i class="lid lid-lo"></i></div><div class="eye eye-r" style="left:57.111%;top:39.445%;width:14.667%;height:4.871%;--skin:rgb(176,116,93);--skin2:rgb(201,123,93)"><img class="iris" src="assets/face/iris-r.webp" alt="" style="left:14.924%;top:-1.389%;width:57.576%"><i class="lid"></i><i class="lid lid-lo"></i></div><img class="mouth mouth-ooh" src="assets/face/mouth-ooh.webp" alt="" style="left:17.778%;top:46.008%;width:64.444%"><img class="mouth mouth-grin" src="assets/face/mouth-grin.webp" alt="" style="left:32.222%;top:49.391%;width:36.667%"><button type="button" class="rig-hit" aria-label="Say hi to Soumit's avatar"></button></div><span class="rig-bubble" aria-live="polite"></span></div>
       <a href="#thinktrace" class="hero-app" style="--x:18%;--y:27%;--s:clamp(58px,8vw,124px);--r:-12deg"><img src="assets/logo-thinktrace.webp" alt="ThinkTrace AI" width="700" height="700"></a>
       <a href="#mantranaad" class="hero-app" style="--x:70%;--y:20%;--s:clamp(54px,7vw,108px);--r:10deg;--dl:-1.5s"><img src="assets/logo-mantranaad.webp" alt="MantraNaad" width="568" height="569"></a>
       <a href="#resqgreen" class="hero-app" style="--x:25%;--y:62%;--s:clamp(48px,6vw,92px);--r:9deg;--dl:-3s"><img src="assets/logo-resqgreen.webp" alt="ResQGreen" width="700" height="700"></a>
@@ -1142,7 +1147,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
         </div>
       </div>
       <div class="chatbox" aria-label="Chat with Soumit">
-        <div class="cb-head"><img src="assets/whoami-cutout-240.webp" alt="" loading="lazy" width="240" height="360"><div><b>Soumit's assistant</b><small>AI · replies instantly</small></div></div>
+        <div class="cb-head"><span class="cb-ava"><img src="assets/face/avatar-chat.webp" alt="" loading="lazy" width="192" height="192"><i aria-hidden="true">AI</i></span><div><b>Soumit's assistant</b><small>AI · replies instantly</small></div></div>
         <div class="cb-log" role="log" aria-live="polite" data-lenis-prevent></div>
         <div class="cb-quick" data-lenis-prevent></div>
         <form class="cb-input"><input type="text" placeholder="Ask me anything about Soumit…" aria-label="Message" autocomplete="off" maxlength="300"><button type="submit" aria-label="Send"><svg><use href="#i-arrow"/></svg></button></form>
@@ -1240,23 +1245,34 @@ footer{padding:var(--pad) var(--gutter) 28px}
   const rigEl = $('.rig');
   if (rigEl && motion) {
     const irises = $$('.iris', rigEl), bubble = $('.rig-bubble');
-    const RX = 13, RY = 6;                       // how far the irises travel, in avatar pixels
-    let gx = 0, gy = 0, ex = 0, ey = 0, lastInput = 0, frame = 0, mood = '', dizzyUntil = 0;
+    const RX = 15, RY = 8;                       // how far the irises travel, in avatar pixels
+    let gx = 0, gy = 0, ex = 0, ey = 0, jx = 0, jy = 0, lastInput = 0, frame = 0, mood = '', dizzyUntil = 0, lastJump = 0;
     const scale = () => rigEl.clientWidth / 900;
     const render = () => {
       const t = performance.now();
       if (t < dizzyUntil) { const a = t / 110; gx = Math.cos(a); gy = Math.sin(a) * .9; }
-      ex += (gx - ex) * .25; ey += (gy - ey) * .25;
+      // fast jump towards the target, then a gentle settle (like a real saccade)
+      const dx = gx + jx - ex, dy = gy + jy - ey, d = Math.hypot(dx, dy), sp = d > .12 ? .42 : .14;
+      ex += dx * sp; ey += dy * sp;
       const k = scale();
       irises.forEach(i => { i.style.transform = `translate(${(ex * RX * k).toFixed(2)}px,${(ey * RY * k).toFixed(2)}px)`; });
+      rigEl.style.setProperty('--lid', (Math.max(0, ey) * 18).toFixed(1) + '%'); // upper lid follows a downward look
       frame = requestAnimationFrame(render);
     };
-    const gaze = (x, y) => { gx = Math.max(-1, Math.min(1, x)); gy = Math.max(-1, Math.min(1, y)); };
+    const gaze = (x, y) => {
+      const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; }      // keep the eyes in a round range
+      const t = performance.now();
+      if (Math.hypot(x - gx, y - gy) > .9 && t - lastJump > 1200 && !mood && Math.random() < .45) { lastJump = t; blinkNow(); }
+      gx = x; gy = y;
+    };
+    // tiny involuntary eye movements so the gaze never looks frozen
+    const micro = () => { jx = (Math.random() - .5) * .08; jy = (Math.random() - .5) * .06; setTimeout(micro, 350 + Math.random() * 700); };
     const towards = (cx, cy) => {
       const r = rigEl.getBoundingClientRect(), fx = r.left + r.width / 2, fy = r.top + r.height * .42;
       gaze((cx - fx) / Math.max(160, innerWidth * .35), (cy - fy) / Math.max(140, innerHeight * .35));
     };
     // blinking: every 2–6s, sometimes twice
+    const blinkNow = () => { if (rigEl.classList.contains('blink')) return; rigEl.classList.add('blink'); setTimeout(() => rigEl.classList.remove('blink'), 110); };
     const blink = (twice) => {
       if (mood) return later();
       rigEl.classList.add('blink');
@@ -1282,7 +1298,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
       bubble.textContent = text; placeBubble(); bubble.classList.add('show');
       clearTimeout(say.t); say.t = setTimeout(() => bubble.classList.remove('show'), ms);
     };
-    const MOUTH = { happy: 'grin' };
+    const MOUTH = { happy: 'grin', wide: 'ooh' };
     const mouth = n => { if (n) rigEl.dataset.mouth = n; else delete rigEl.dataset.mouth; };
     const setMood = (m, ms) => { rigEl.classList.remove('happy', 'wide'); mood = m; if (m) rigEl.classList.add(m); mouth(MOUTH[m]); clearTimeout(setMood.t); setMood.t = setTimeout(() => { if (m) rigEl.classList.remove(m); mood = ''; mouth(); }, ms); };
     const bounce = () => rigEl.animate([{ scale: 1 }, { scale: '1.03 .97' }, { scale: '.98 1.03' }, { scale: 1 }], { duration: 520, easing: 'cubic-bezier(.3,1.4,.5,1)' });
@@ -1303,10 +1319,11 @@ footer{padding:var(--pad) var(--gutter) 28px}
     });
     $$('.hero .btn-volt').forEach(btn => btn.addEventListener('pointerenter', () => { setMood('happy', 1600); say("Yes! Let's build it 🚀", 1600); }));
     $$('.hero .btn-ghost').forEach(btn => btn.addEventListener('pointerenter', () => { setMood('wide', 900); say('Check out my apps 👀', 1500); }));
+    if (fine) $('.rig-hit', rigEl).addEventListener('pointerenter', () => { if (!mood) setMood('wide', 700); });
     const fav = $('.hero-app[href="#thinktrace"]');
     if (fav) fav.addEventListener('pointerenter', () => { setMood('happy', 1800); say('This one is my fav ⭐', 1900); });
 
-    render(); later(); idle();
+    render(); later(); idle(); micro();
     // say hi once, shortly after the page settles
     setTimeout(() => { if (scrollY < innerHeight * .5) { setMood('happy', 900); say('Hey there! 👋', 2200); } }, 2200);
     // stop the per-frame loop while the hero is off-screen
@@ -1359,6 +1376,16 @@ footer{padding:var(--pad) var(--gutter) 28px}
   const PRICES = [['Projects start from', '$700 / ₹45k', 'Final quote depends on scope']];  // ['What', 'Range', 'Note'] rows. Empty: "depends on scope".
   const EMAIL = 'hello@soumitsahu.com', GITHUB = 'https://github.com/soumitranjansahu';
   const log = $('.cb-log'), quick = $('.cb-quick'), form = $('.cb-input'), input = $('input', form);
+  // On phones the chat shouldn't hijack page scrolling: it engages on a tap inside it, and lets go on a tap outside
+  // or once it scrolls out of view.
+  const chatEl = $('.chatbox');
+  if (chatEl) {
+    const engage = () => chatEl.classList.add('engaged');
+    chatEl.addEventListener('pointerdown', engage);
+    chatEl.addEventListener('focusin', engage);
+    document.addEventListener('pointerdown', e => { if (!chatEl.contains(e.target)) chatEl.classList.remove('engaged'); });
+    new IntersectionObserver(([en]) => { if (!en.isIntersecting) chatEl.classList.remove('engaged'); }).observe(chatEl);
+  }
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const sleep = ms => new Promise(r => setTimeout(r, motion ? ms : 0));
   const add = (html, cls = 'msg') => {
