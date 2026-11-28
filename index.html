@@ -261,32 +261,28 @@ button{font:inherit;color:inherit}
 .dark{position:relative;background:radial-gradient(70% 40% at 50% 0%,#2A2170 0%,rgba(42,33,112,0) 70%),var(--night);color:#fff;border-radius:var(--round);margin-inline:clamp(6px,1vw,14px);overflow:clip}
 .dark .lead{color:rgba(255,255,255,.68)}
 .stack{padding:calc(var(--sec) + 40px) var(--gutter) 0;text-align:center}
-.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:30px}
-.cat{--c:#fff;--on:#fff;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.2);background:none;color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.cat::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
-.cat:hover{border-color:var(--c)}
-.cat[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:var(--on)}
-.cat[data-cat="all"]::before{background:conic-gradient(#7B61FF,#12B886,#FF4FA3,#FF8A1F,#FFC53D,#2F9BFF,#7B61FF)}
-.cat[data-cat="all"][aria-pressed="true"]{background:#fff;border-color:#fff;color:var(--ink)}
-.pit{position:relative;height:clamp(500px,66vh,640px);margin:26px calc(-1 * var(--gutter)) 0;overflow:hidden;user-select:none;-webkit-user-select:none;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.5px);background-size:26px 26px;border-bottom:1px solid rgba(255,255,255,.12)}
-.pit-word{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(64px,14vw,230px)/1 var(--display);letter-spacing:-.05em;color:rgba(255,255,255,.05);white-space:nowrap;pointer-events:none}
-.pit-hint{position:absolute;top:16px;left:var(--gutter);right:var(--gutter);margin:0;font-size:14px;color:rgba(255,255,255,.55);pointer-events:none}
-.pill{--ph:56px;--c:#7B61FF;--on:#fff;position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:10px;height:var(--ph);padding:0 20px 0 6px;border-radius:999px;background:var(--c);color:var(--on);font:600 16px/1 var(--body);white-space:nowrap;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 16px 28px -10px rgba(0,0,0,.7);cursor:grab;visibility:hidden;transition:opacity .3s,filter .3s,box-shadow .3s}
-.pill:active{cursor:grabbing}
-.pi{flex:none;display:grid;place-items:center;width:calc(var(--ph) - 12px);height:calc(var(--ph) - 12px);border-radius:50%;background:#fff;color:var(--c);font:800 calc(var(--ph) * .3)/1 var(--display)}
-.pi img{width:56%;height:56%;pointer-events:none}
-.pill[data-cat="mobile"],.cat[data-cat="mobile"]{--c:#7B61FF}
-.pill[data-cat="data"],.cat[data-cat="data"]{--c:#12B886}
-.pill[data-cat="ai"],.cat[data-cat="ai"]{--c:#FF4FA3}
-.pill[data-cat="int"],.cat[data-cat="int"]{--c:#FF8A1F}
-.pill[data-cat="design"],.cat[data-cat="design"]{--c:#FFC53D;--on:var(--ink)}
-.pill[data-cat="design"] .pi{color:#B26B00}
-.pill[data-cat="ship"],.cat[data-cat="ship"]{--c:#2F9BFF}
-.pit.filtering .pill:not(.hit){opacity:.22;filter:saturate(.2)}
-.pill.hit{box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 0 0 3px #fff,0 0 36px var(--c)}
-.pit.static,.still .pit{height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:64px var(--gutter) 56px}
-.pit.static .pill,.still .pill{position:relative;visibility:visible}
-.pit.static .pit-word,.still .pit-word{display:none}
+.flow{--dur:7s;position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;width:min(1240px,100%);margin:48px auto 0;padding:0;list-style:none;text-align:left;counter-reset:none}
+.flow::before,.flow::after{content:"";position:absolute;top:21px;left:22px;right:22px;height:2px;border-radius:2px}
+.flow::before{background:rgba(255,255,255,.12)}
+.flow::after{background:linear-gradient(90deg,transparent,#fff 50%,transparent);width:140px;right:auto;filter:drop-shadow(0 0 8px #fff);animation:pulse-x var(--dur) linear infinite}
+@keyframes pulse-x{from{translate:-140px 0}to{translate:calc(min(1240px,100vw - 2 * var(--gutter)) - 44px) 0}}
+.stack-hint{margin:34px 0 0;font-size:14px;color:rgba(255,255,255,.5)}
+.fs{--c:#7B61FF;position:relative;z-index:1}
+.fs-node{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#16122E;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 60%,transparent);color:#fff;font:700 13px/1 var(--display);animation:lit var(--dur) linear infinite;animation-delay:calc(var(--i) * var(--dur) / 6.4 + .35s)}
+@keyframes lit{0%{background:var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent),0 0 34px var(--c);scale:1.12}18%,100%{background:#16122E;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 60%,transparent);scale:1}}
+.fs h3{margin:18px 0 0;font:700 19px/1.2 var(--display);color:#fff}
+.fs p{margin:6px 0 14px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.6)}
+.fs ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.fs ul li{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:rgba(255,255,255,.07);color:#fff;font-size:12.5px;font-weight:600;transition:background .25s,box-shadow .25s}
+.fs ul li:hover{background:var(--c);box-shadow:0 8px 22px -8px var(--c)}
+.fs[data-cat="design"] ul li:hover{color:var(--ink)}
+.fs ul img,.fs ul i{flex:none;display:grid;place-items:center;width:22px;height:22px;padding:4px;border-radius:50%;background:#fff;box-sizing:border-box;font:800 9px/1 var(--display);font-style:normal;color:var(--c)}
+.fs[data-cat="data"]{--c:#12B886}
+.fs[data-cat="ai"]{--c:#FF4FA3}
+.fs[data-cat="int"]{--c:#FF8A1F}
+.fs[data-cat="design"]{--c:#FFC53D}
+.fs[data-cat="ship"]{--c:#2F9BFF}
+.paused .flow::after,.paused .fs-node{animation-play-state:paused}
 
 .work{padding:var(--sec) 0}
 .work-head{overflow:hidden}
@@ -479,6 +475,8 @@ footer{padding:var(--pad) var(--gutter) 28px}
   .contact-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
+  .flow{grid-template-columns:repeat(3,1fr);row-gap:36px}
+  .flow::before,.flow::after{display:none}
   .svc-cards{flex-wrap:wrap;gap:16px}
   .svc{flex:0 0 calc(50% - 8px);max-width:300px}
   .sticker{position:static;rotate:none;width:auto}
@@ -491,6 +489,12 @@ footer{padding:var(--pad) var(--gutter) 28px}
   .foot-big{grid-column:1 / -1}
 }
 @media (max-width:700px){
+  .flow{grid-template-columns:1fr;row-gap:26px;padding-left:62px}
+  .flow::before,.flow::after{display:block;top:22px;bottom:22px;left:21px;right:auto;width:2px;height:auto}
+  .flow::after{height:120px;bottom:auto;background:linear-gradient(180deg,transparent,#fff 50%,transparent);animation-name:pulse-y}
+  @keyframes pulse-y{from{translate:0 -120px}to{translate:0 calc(var(--flow-h,1200px) - 44px)}}
+  .fs-node{position:absolute;left:-62px;top:0}
+  .fs h3{margin-top:10px}
   .nav a{padding:9px 11px;font-size:13px}
   .nav .nav-hide{display:none}
   .hero{height:auto;min-height:100svh;padding:84px var(--gutter) 36px;display:flex;flex-direction:column}
@@ -508,8 +512,6 @@ footer{padding:var(--pad) var(--gutter) 28px}
   .svc{flex-basis:calc(50% - 5px);padding:14px 10px 16px;border-radius:18px}
   .svc-label{font-size:13px;padding:8px;margin-top:14px;width:calc(100% + 12px);margin-inline:-6px}
   .svc p{font-size:12.5px;margin-top:10px}
-  .pit{height:640px}
-  .pill{--ph:40px;gap:7px;padding:0 13px 0 5px;font-size:13px}
   .app,.app.wide{min-height:0;padding-bottom:0}
   .app-copy,.app.wide .app-copy{max-width:none}
   .app-phones,.app.wide .app-phones{position:relative;right:auto;bottom:auto;width:100%;height:300px;margin-top:28px;margin-bottom:-60px}
@@ -602,7 +604,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
       <div class="stickers">
         <div class="sticker s1"><span class="em" aria-hidden="true">📍</span><div><b>Location</b><span>Bhubaneswar, India</span></div></div>
         <div class="sticker s2"><span class="em" aria-hidden="true">🎓</span><div><b>Education</b><span>Masters in Computer Application</span></div></div>
-        <div class="sticker s3"><span class="em" aria-hidden="true">💰</span><div><b>Projects start from</b><span class="price" data-usd="$200" data-inr="₹20k">$200</span></div><button type="button" class="cur" aria-label="Show price in rupees">₹</button></div>
+        <div class="sticker s3"><span class="em" aria-hidden="true">💰</span><div><b>Projects start from</b><span class="price" data-usd="$700" data-inr="₹45k">$700</span></div><button type="button" class="cur" aria-label="Show price in rupees">₹</button></div>
         <a class="sticker s4 talk" href="#contact"><span class="em" aria-hidden="true">💬</span><div><b>Got an idea?</b><span>Start a conversation</span></div><span class="go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
       </div>
       <a href="#work" class="btn btn-ghost">Meet the apps</a>
@@ -675,49 +677,46 @@ footer{padding:var(--pad) var(--gutter) 28px}
     <!-- ============ TECH STACK ============ -->
     <section class="stack" id="stack">
       <h2 class="h2">Tech stack</h2>
-      <p class="lead">Every tool here has shipped at least one real app. No résumé padding.</p>
-      <div class="cats" role="group" aria-label="Highlight tools by category">
-        <button type="button" class="cat" data-cat="all" aria-pressed="true">All</button>
-        <button type="button" class="cat" data-cat="mobile" aria-pressed="false">Mobile</button>
-        <button type="button" class="cat" data-cat="data" aria-pressed="false">Backend &amp; data</button>
-        <button type="button" class="cat" data-cat="ai" aria-pressed="false">AI</button>
-        <button type="button" class="cat" data-cat="int" aria-pressed="false">Payments &amp; calls</button>
-        <button type="button" class="cat" data-cat="design" aria-pressed="false">Design</button>
-        <button type="button" class="cat" data-cat="ship" aria-pressed="false">Shipping</button>
-      </div>
-      <div class="pit">
-        <span class="pit-word" aria-hidden="true">29 tools</span>
-        <p class="pit-hint"></p>
-        <div class="pill" data-cat="mobile"><span class="pi"><img src="assets/tools/flutter.svg" alt="" draggable="false"></span>Flutter</div>
-        <div class="pill" data-cat="mobile"><span class="pi"><img src="assets/tools/dart.svg" alt="" draggable="false"></span>Dart</div>
-        <div class="pill" data-cat="mobile"><span class="pi"><img src="assets/tools/react.svg" alt="" draggable="false"></span>React Native</div>
-        <div class="pill" data-cat="mobile"><span class="pi" aria-hidden="true">R</span>Riverpod</div>
-        <div class="pill" data-cat="mobile"><span class="pi"><img src="assets/tools/androidstudio.svg" alt="" draggable="false"></span>Android Studio</div>
-        <div class="pill" data-cat="mobile"><span class="pi"><img src="assets/tools/xcode.svg" alt="" draggable="false"></span>Xcode</div>
-        <div class="pill" data-cat="data"><span class="pi"><img src="assets/tools/firebase.svg" alt="" draggable="false"></span>Firebase</div>
-        <div class="pill" data-cat="data"><span class="pi"><img src="assets/tools/supabase.svg" alt="" draggable="false"></span>Supabase</div>
-        <div class="pill" data-cat="data"><span class="pi"><img src="assets/tools/postgresql.svg" alt="" draggable="false"></span>SQL</div>
-        <div class="pill" data-cat="data"><span class="pi"><img src="assets/tools/sqlite.svg" alt="" draggable="false"></span>SQLite</div>
-        <div class="pill" data-cat="data"><span class="pi"><img src="assets/tools/nodedotjs.svg" alt="" draggable="false"></span>Node.js</div>
-        <div class="pill" data-cat="data"><span class="pi"><img src="assets/tools/python.svg" alt="" draggable="false"></span>Python</div>
-        <div class="pill" data-cat="data"><span class="pi" aria-hidden="true">{ }</span>REST APIs</div>
-        <div class="pill" data-cat="ai"><span class="pi"><img src="assets/tools/googlegemini.svg" alt="" draggable="false"></span>Gemini</div>
-        <div class="pill" data-cat="ai"><span class="pi"><img src="assets/tools/googlecloud.svg" alt="" draggable="false"></span>Vertex AI</div>
-        <div class="pill" data-cat="ai"><span class="pi" aria-hidden="true">✦</span>AI APIs</div>
-        <div class="pill" data-cat="int"><span class="pi"><img src="assets/tools/razorpay.svg" alt="" draggable="false"></span>Razorpay</div>
-        <div class="pill" data-cat="int"><span class="pi" aria-hidden="true">$</span>RevenueCat</div>
-        <div class="pill" data-cat="int"><span class="pi"><img src="assets/tools/googleadmob.svg" alt="" draggable="false"></span>AdMob</div>
-        <div class="pill" data-cat="int"><span class="pi"><img src="assets/tools/agora.svg" alt="" draggable="false"></span>Agora</div>
-        <div class="pill" data-cat="design"><span class="pi"><img src="assets/tools/figma.svg" alt="" draggable="false"></span>Figma</div>
-        <div class="pill" data-cat="design"><span class="pi" aria-hidden="true">L</span>Lottie</div>
-        <div class="pill" data-cat="ship"><span class="pi"><img src="assets/tools/git.svg" alt="" draggable="false"></span>Git</div>
-        <div class="pill" data-cat="ship"><span class="pi"><img src="assets/tools/github.svg" alt="" draggable="false"></span>GitHub</div>
-        <div class="pill" data-cat="ship"><span class="pi"><img src="assets/tools/githubactions.svg" alt="" draggable="false"></span>CI / CD</div>
-        <div class="pill" data-cat="ship"><span class="pi"><img src="assets/tools/codemagic.svg" alt="" draggable="false"></span>Codemagic</div>
-        <div class="pill" data-cat="ship"><span class="pi" aria-hidden="true">✓</span>Testing</div>
-        <div class="pill" data-cat="ship"><span class="pi"><img src="assets/tools/googleplay.svg" alt="" draggable="false"></span>Google Play</div>
-        <div class="pill" data-cat="ship"><span class="pi"><img src="assets/tools/appstore.svg" alt="" draggable="false"></span>App Store</div>
-      </div>
+      <p class="lead">From first sketch to the app store, this is what your app gets built with.</p>
+      <ol class="flow">
+        <li class="fs" data-cat="design" style="--i:0">
+          <span class="fs-node" aria-hidden="true">01</span>
+          <h3>Design</h3>
+          <p>Screens agreed before any code.</p>
+          <ul><li><img src="assets/tools/figma.svg" alt="" loading="lazy">Figma</li><li><i aria-hidden="true">L</i>Lottie</li></ul>
+        </li>
+        <li class="fs" data-cat="mobile" style="--i:1">
+          <span class="fs-node" aria-hidden="true">02</span>
+          <h3>Build</h3>
+          <p>One codebase, Android and iOS.</p>
+          <ul><li><img src="assets/tools/flutter.svg" alt="" loading="lazy">Flutter</li><li><img src="assets/tools/dart.svg" alt="" loading="lazy">Dart</li><li><img src="assets/tools/react.svg" alt="" loading="lazy">React Native</li><li><i aria-hidden="true">R</i>Riverpod</li><li><img src="assets/tools/androidstudio.svg" alt="" loading="lazy">Android Studio</li><li><img src="assets/tools/xcode.svg" alt="" loading="lazy">Xcode</li></ul>
+        </li>
+        <li class="fs" data-cat="data" style="--i:2">
+          <span class="fs-node" aria-hidden="true">03</span>
+          <h3>Backend</h3>
+          <p>Logins, data, storage, push.</p>
+          <ul><li><img src="assets/tools/firebase.svg" alt="" loading="lazy">Firebase</li><li><img src="assets/tools/supabase.svg" alt="" loading="lazy">Supabase</li><li><img src="assets/tools/nodedotjs.svg" alt="" loading="lazy">Node.js</li><li><img src="assets/tools/python.svg" alt="" loading="lazy">Python</li><li><img src="assets/tools/postgresql.svg" alt="" loading="lazy">SQL</li><li><img src="assets/tools/sqlite.svg" alt="" loading="lazy">SQLite</li><li><i aria-hidden="true">{ }</i>REST APIs</li></ul>
+        </li>
+        <li class="fs" data-cat="ai" style="--i:3">
+          <span class="fs-node" aria-hidden="true">04</span>
+          <h3>AI</h3>
+          <p>Real features, not a demo.</p>
+          <ul><li><img src="assets/tools/googlegemini.svg" alt="" loading="lazy">Gemini</li><li><img src="assets/tools/googlecloud.svg" alt="" loading="lazy">Vertex AI</li><li><i aria-hidden="true">✦</i>AI APIs</li></ul>
+        </li>
+        <li class="fs" data-cat="int" style="--i:4">
+          <span class="fs-node" aria-hidden="true">05</span>
+          <h3>Payments</h3>
+          <p>Subscriptions, wallets, calls.</p>
+          <ul><li><img src="assets/tools/razorpay.svg" alt="" loading="lazy">Razorpay</li><li><i aria-hidden="true">$</i>RevenueCat</li><li><img src="assets/tools/googleadmob.svg" alt="" loading="lazy">AdMob</li><li><img src="assets/tools/agora.svg" alt="" loading="lazy">Agora</li></ul>
+        </li>
+        <li class="fs" data-cat="ship" style="--i:5">
+          <span class="fs-node" aria-hidden="true">06</span>
+          <h3>Ship</h3>
+          <p>Tested and live on the stores.</p>
+          <ul><li><img src="assets/tools/googleplay.svg" alt="" loading="lazy">Google Play</li><li><img src="assets/tools/appstore.svg" alt="" loading="lazy">App Store</li><li><img src="assets/tools/codemagic.svg" alt="" loading="lazy">Codemagic</li><li><img src="assets/tools/githubactions.svg" alt="" loading="lazy">CI / CD</li><li><img src="assets/tools/github.svg" alt="" loading="lazy">GitHub</li><li><img src="assets/tools/git.svg" alt="" loading="lazy">Git</li><li><i aria-hidden="true">✓</i>Testing</li></ul>
+        </li>
+      </ol>
+      <p class="stack-hint">29 tools, one pipeline. Every one has shipped a real app.</p>
     </section>
 
     <!-- ============ WORK ============ -->
@@ -817,7 +816,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
           <div class="app-copy">
             <div class="app-top"><img class="app-logo" src="assets/logo-dlaas.webp" alt="DLaaS app icon" loading="lazy" width="512" height="512"><span class="chip">AI Legal Help App</span></div>
             <h3>DLaaS</h3>
-            <div class="proof"><span>100+ verified lawyers</span><span>1000+ customers helped</span></div>
+            <div class="proof"><span>1000+ customers helped</span></div>
             <p class="punch">Legal documents: important enough to need a lawyer, boring enough that nobody actually reads them.</p>
             <p class="desc">DLaaS puts legal help on your phone. Ask DLaaS AI a question in plain language, talk to a verified lawyer by chat, audio or video and pay by the minute, or draft a rent agreement, affidavit or NDA from 50+ templates.</p>
             <ul class="feats"><li>Ask DLaaS AI</li><li>Verified lawyers</li><li>50+ legal templates</li></ul>
@@ -836,6 +835,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
           <div class="app-copy">
             <div class="app-top"><img class="app-logo" src="assets/logo-dlaas-partner.webp" alt="DLaaS Partner app icon" loading="lazy" width="512" height="512"><span class="chip">App for Lawyers</span></div>
             <h3>DLaaS Partner</h3>
+            <div class="proof"><span>100+ verified lawyers</span></div>
             <p class="punch">Your practice, by the minute. No office, no waiting room, no chasing invoices.</p>
             <p class="desc">The lawyer side of DLaaS. Verified advocates go online when they choose, take paid consultations by chat, audio or video, set their own per-minute rates, and track every payout in one place.</p>
             <ul class="feats"><li>Set your own rates</li><li>Chat, audio &amp; video</li><li>Verified advocates only</li></ul>
@@ -969,7 +969,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   const fine = matchMedia('(pointer: fine)').matches;
   // Wait for webfonts (max 1.2s) so text-sized things are measured once, at their final size.
   const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1200))]);
-  let lenis, jump;
+  let lenis;
 
   $('#year').textContent = new Date().getFullYear();
   // Visitors abroad can see when Soumit is likely awake.
@@ -1012,7 +1012,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
 
   /* ---------- contact chat: Claude answers typed questions (via /api/chat); buttons and booking run locally ---------- */
   const CAL_LINK = 'soumit-ranjan-sahu-gi6nks/30min';  // cal.com booking link. Empty: booking falls back to a pre-filled email.
-  const PRICES = [['Projects start from', '$200 / ₹20k', 'Final quote depends on scope']];  // ['What', 'Range', 'Note'] rows. Empty: "depends on scope".
+  const PRICES = [['Projects start from', '$700 / ₹45k', 'Final quote depends on scope']];  // ['What', 'Range', 'Note'] rows. Empty: "depends on scope".
   const EMAIL = 'hello@soumitsahu.com', GITHUB = 'https://github.com/soumitranjansahu';
   const log = $('.cb-log'), quick = $('.cb-quick'), form = $('.cb-input'), input = $('input', form);
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -1136,26 +1136,6 @@ footer{padding:var(--pad) var(--gutter) 28px}
     menu();
   }, { threshold: 0.4 }).observe(log);
 
-  /* ---------- tech stack: category highlight + physics ---------- */
-  const pit = $('.pit'), cats = $$('.cat');
-  cats.forEach(btn => btn.addEventListener('click', () => {
-    const c = btn.dataset.cat;
-    cats.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    pit.classList.toggle('filtering', c !== 'all');
-    $$('.pill', pit).forEach(p => p.classList.toggle('hit', c !== 'all' && p.dataset.cat === c));
-    jump?.(c);
-  }));
-  // Matter.js (~80KB) loads only when the toolbox is about to scroll into view.
-  if (motion) new IntersectionObserver(([e], obs) => {
-    if (!e.isIntersecting) return;
-    obs.disconnect();
-    const script = Object.assign(document.createElement('script'), { src: 'https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js' });
-    script.onload = () => fontsReady.then(physics);
-    script.onerror = () => pit.classList.add('static');
-    document.head.append(script);
-  }, { rootMargin: '900px 0px' }).observe(pit);
-  else pit.classList.add('static');
-
   if (!motion) return;
 
   /* ---------- smooth scroll ---------- */
@@ -1251,7 +1231,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   const lite = root.classList.contains('lite');
   if (lite) $$('.fly').forEach((el, i) => { if (i % 2) el.remove(); });
   const flies = $$('.fly'), N = flies.length;
-  const arc = gsap.timeline({ scrollTrigger: { trigger: '.archive', start: 'top top', end: lite ? '+=110%' : '+=150%', pin: true, scrub: 1, invalidateOnRefresh: true } });
+  const arc = gsap.timeline({ scrollTrigger: { trigger: '.archive', start: 'top top', end: lite ? '+=75%' : '+=100%', pin: true, scrub: 1, invalidateOnRefresh: true } });
   arc.fromTo('.archive-title', { scale: 1.12 }, { scale: 0.88, ease: 'none', duration: 18 }, 0);
   flies.forEach((el, i) => {
     const logo = el.classList.contains('logo');
@@ -1303,7 +1283,9 @@ footer{padding:var(--pad) var(--gutter) 28px}
 
   // Looping animations pause while off-screen, so older phones don't animate what nobody sees.
   const offscreen = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting)));
-  $$('.hero, .ribbons, .rows').forEach(el => offscreen.observe(el));
+  $$('.hero, .ribbons, .rows, .flow').forEach(el => offscreen.observe(el));
+  const flow = $('.flow'), flowH = () => flow.style.setProperty('--flow-h', flow.offsetHeight + 'px');
+  flowH(); addEventListener('resize', flowH);
 
   /* ---------- contact: card zooms up, then the chat types itself ---------- */
   gsap.from('.contact', { scale: 0.9, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'top 40%', scrub: true } });
@@ -1311,98 +1293,6 @@ footer{padding:var(--pad) var(--gutter) 28px}
   fontsReady.then(() => ScrollTrigger.refresh());
   addEventListener('load', () => ScrollTrigger.refresh());
 
-  function physics() {
-    const { Engine, Runner, Bodies, Body, Composite, Events, Mouse, MouseConstraint } = Matter;
-    const engine = Engine.create(), runner = Runner.create();
-    engine.gravity.y = 1.15;
-    const T = 200, wall = { isStatic: true };
-    let W = pit.clientWidth, H = pit.clientHeight;
-    const floor = Bodies.rectangle(W / 2, H + T / 2, W * 3, T, wall);
-    const left = Bodies.rectangle(-T / 2, -H / 2, T, H * 4, wall);
-    const right = Bodies.rectangle(W + T / 2, -H / 2, T, H * 4, wall);
-    Composite.add(engine.world, [floor, left, right]);
-
-    const bodies = $$('.pill', pit).map(el => {
-      const w = el.offsetWidth, h = el.offsetHeight;
-      const b = Bodies.rectangle(0, 0, w, h, { chamfer: { radius: h / 2 - 1 }, restitution: 0.35, friction: 0.4, frictionAir: 0.012 });
-      return Object.assign(b, { el, w, h });
-    });
-    // Cap speed so a hard throw can't tunnel through the walls; anything that still escapes is dropped back in.
-    Events.on(engine, 'beforeUpdate', () => bodies.forEach(b => {
-      if (b.speed > 45) Body.setVelocity(b, { x: b.velocity.x * 45 / b.speed, y: b.velocity.y * 45 / b.speed });
-    }));
-    Events.on(engine, 'afterUpdate', () => bodies.forEach(b => {
-      if (!b.dropped) return;
-      const { x, y } = b.position;
-      if (x < -b.w || x > W + b.w || y > H + b.h || y < -H * 3) {
-        Body.setPosition(b, { x: W / 2, y: -b.h });
-        Body.setVelocity(b, { x: 0, y: 0 });
-      }
-      b.el.style.transform = `translate(${b.position.x - b.w / 2}px,${b.position.y - b.h / 2}px) rotate(${b.angle}rad)`;
-    }));
-
-    let started = false;
-    const drop = () => {
-      started = true;
-      Runner.run(runner, engine);
-      bodies.forEach((b, i) => setTimeout(() => {
-        Body.setPosition(b, { x: b.w / 2 + Math.random() * Math.max(1, W - b.w), y: -b.h - Math.random() * 120 });
-        Body.setAngle(b, (Math.random() - 0.5) * 0.8);
-        Composite.add(engine.world, b);
-        b.dropped = true;
-        b.el.style.visibility = 'visible';
-      }, i * 90));
-    };
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) started ? (runner.enabled = true) : drop();
-      else if (started) runner.enabled = false;
-    }, { threshold: 0.3 }).observe(pit);
-
-    addEventListener('resize', () => {
-      W = pit.clientWidth; H = pit.clientHeight;
-      Body.setPosition(floor, { x: W / 2, y: H + T / 2 });
-      Body.setPosition(right, { x: W + T / 2, y: -H / 2 });
-      bodies.forEach(b => { if (b.position.x > W - b.w / 2) Body.setPosition(b, { x: W - b.w / 2, y: b.position.y - 100 }); });
-    });
-
-    jump = cat => bodies.forEach(b => {
-      if (!b.dropped || (cat !== 'all' && b.el.dataset.cat !== cat)) return;
-      Body.setVelocity(b, { x: (Math.random() - 0.5) * 10, y: cat === 'all' ? -9 - Math.random() * 5 : -16 - Math.random() * 6 });
-      Body.setAngularVelocity(b, (Math.random() - 0.5) * 0.3);
-    });
-
-    const hint = $('.pit-hint', pit);
-    if (fine) {
-      hint.textContent = 'Grab a tool and throw it, sweep the mouse through the pile, or pick a category.';
-      const mouse = Mouse.create(pit);
-      ['wheel', 'mousewheel', 'DOMMouseScroll'].forEach(ev => pit.removeEventListener(ev, mouse.mousewheel));
-      addEventListener('mouseup', mouse.mouseup);
-      const grab = MouseConstraint.create(engine, { mouse, constraint: { stiffness: 0.18, damping: 0.1, render: { visible: false } } });
-      Composite.add(engine.world, grab);
-      let last = null;
-      pit.addEventListener('pointermove', e => {
-        const r = pit.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-        if (last && !grab.body) {
-          const vx = x - last.x, vy = y - last.y;
-          if (Math.hypot(vx, vy) > 4) bodies.forEach(b => {
-            if (b.dropped && Math.abs(b.position.x - x) < b.w / 2 + 24 && Math.abs(b.position.y - y) < b.h / 2 + 24)
-              Body.setVelocity(b, { x: b.velocity.x + vx * 0.3, y: b.velocity.y + Math.min(vy * 0.3, 0) - 2 });
-          });
-        }
-        last = { x, y };
-      });
-      pit.addEventListener('pointerleave', () => { last = null; });
-    } else {
-      hint.textContent = 'Tap a category, or tap the pile to shake it.';
-      pit.addEventListener('click', e => {
-        const r = pit.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-        bodies.forEach(b => {
-          const dx = b.position.x - x, dy = b.position.y - y, d = Math.hypot(dx, dy) || 1;
-          if (d < 260) Body.setVelocity(b, { x: (dx / d) * 7, y: -12 - Math.random() * 6 });
-        });
-      });
-    }
-  }
 })();
 </script>
 </body>
