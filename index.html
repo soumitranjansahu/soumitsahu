@@ -230,6 +230,26 @@ button{font:inherit;color:inherit}
 .hero-giant{position:absolute;top:clamp(70px,10vh,112px);left:0;right:0;display:flex;justify-content:center;overflow:hidden;font:800 22vw/.9 var(--display);letter-spacing:-.05em;user-select:none;padding-bottom:.04em}
 .hero-giant span{display:inline-block;background:linear-gradient(180deg,#D6D6E0 20%,#B9B9C7);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-figure{position:absolute;inset:0;pointer-events:none}
+.hero-look{position:absolute;inset:0;transform-origin:50% 92%;transform:perspective(1300px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) translate3d(var(--tx,0px),var(--ty,0px),0);animation:look-idle 6s ease-in-out infinite;will-change:transform}
+@keyframes look-idle{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.paused .hero-look{animation-play-state:paused}
+.rig{aspect-ratio:900/1478}
+.rig-img{display:block;width:100%;height:100%}
+.eye{position:absolute;overflow:hidden;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.eye-l{-webkit-mask-image:url(assets/face/eye-l.png);mask-image:url(assets/face/eye-l.png)}
+.eye-r{-webkit-mask-image:url(assets/face/eye-r.png);mask-image:url(assets/face/eye-r.png)}
+.eye::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(40,20,14,.38),rgba(40,20,14,0) 22%);pointer-events:none}
+.iris{position:absolute;max-width:none;height:auto;will-change:transform}
+.lid{position:absolute;left:-20%;right:-20%;top:0;height:104%;z-index:2;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--skin) 92%,#fff) 0%,var(--skin) 55%,color-mix(in srgb,var(--skin) 78%,#2a140c) 100%);border-bottom:2.5px solid #24130c;border-radius:0 0 50% 50%/0 0 48% 48%;transform:translateY(-104%);transition:transform .085s ease-in}
+.lid-lo{z-index:1;top:auto;bottom:0;height:100%;background:linear-gradient(color-mix(in srgb,var(--skin2) 84%,#2a140c),var(--skin2) 40%);border-bottom:0;border-top:2px solid rgba(36,19,12,.55);border-radius:50% 50% 0 0/60% 60% 0 0;transform:translateY(104%)}
+.rig.blink .lid:not(.lid-lo){transform:translateY(-12%)}
+.rig.blink .lid-lo{transform:translateY(72%)}
+.rig.happy .lid:not(.lid-lo){transform:translateY(-58%);transition-duration:.2s}
+.rig.happy .lid-lo{transform:translateY(56%);transition-duration:.2s}
+.rig.wide .iris{scale:1.06}
+.rig-hit{position:absolute;left:14%;top:10%;width:72%;height:52%;border:0;border-radius:50%;background:none;padding:0;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.rig-bubble{position:absolute;left:70%;top:16%;z-index:5;padding:10px 16px;border-radius:18px 18px 18px 4px;background:#fff;color:var(--ink);font:700 clamp(13px,1.2vw,16px)/1.2 var(--body);white-space:nowrap;box-shadow:0 14px 30px -12px rgba(21,20,27,.4);opacity:0;scale:.6;transform-origin:0 100%;transition:opacity .2s,scale .3s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.rig-bubble.show{opacity:1;scale:1}
 .hero-photo{position:absolute;bottom:0;left:50%;translate:-50% 0;height:min(86svh,900px);width:auto;max-width:none;-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}
 .hero-app{position:absolute;left:var(--x);top:var(--y);width:var(--s);pointer-events:auto;border-radius:24%}
 .hero-app img{width:100%;border-radius:24%;rotate:var(--r);box-shadow:0 22px 40px -10px rgba(21,20,27,.45),0 0 0 1px rgba(255,255,255,.5) inset;animation:bob 6s ease-in-out infinite var(--dl,0s);transition:scale .3s}
@@ -642,6 +662,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   .foot-big{grid-column:1 / -1}
 }
 @media (max-width:700px){
+  .rig-bubble{left:50%;top:2%;translate:-50% 0;border-radius:18px;transform-origin:50% 100%}
   .archive{height:clamp(520px,82vh,700px)}
   .wall-in{width:200%;margin-left:-50%}
   .wc{width:112px}
@@ -730,7 +751,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   <section class="hero" id="hero">
     <div class="hero-giant" aria-hidden="true"><span>S</span><span>o</span><span>u</span><span>m</span><span>i</span><span>t</span></div>
     <div class="hero-figure">
-      <img src="assets/hero-cutout.webp" srcset="assets/hero-cutout-600.webp 600w, assets/hero-cutout-800.webp 800w, assets/hero-cutout.webp 1000w" sizes="(max-width: 700px) 38vh, 58vh" alt="Soumit Sahu, thinking with his hand on his chin" class="hero-photo" width="1000" height="1500" fetchpriority="high">
+      <div class="hero-look"><div class="hero-photo rig"><img class="rig-img" src="assets/face/avatar-face.webp" srcset="assets/face/avatar-face-520.webp 520w, assets/face/avatar-face.webp 900w" sizes="(max-width: 700px) 38vh, 58vh" alt="3D avatar of Soumit Sahu, whose eyes follow your cursor" width="900" height="1478" fetchpriority="high"><div class="eye eye-l" style="left:28.000%;top:39.513%;width:14.778%;height:4.871%;--skin:rgb(146,86,65);--skin2:rgb(185,110,79)"><img class="iris" src="assets/face/iris-l.webp" alt="" style="left:27.594%;top:-2.778%;width:57.143%"><i class="lid"></i><i class="lid lid-lo"></i></div><div class="eye eye-r" style="left:57.111%;top:39.445%;width:14.667%;height:4.871%;--skin:rgb(176,116,93);--skin2:rgb(201,123,93)"><img class="iris" src="assets/face/iris-r.webp" alt="" style="left:14.924%;top:-1.389%;width:57.576%"><i class="lid"></i><i class="lid lid-lo"></i></div><button type="button" class="rig-hit" aria-label="Say hi to Soumit's avatar"></button><span class="rig-bubble" aria-live="polite"></span></div></div>
       <a href="#thinktrace" class="hero-app" style="--x:18%;--y:27%;--s:clamp(58px,8vw,124px);--r:-12deg"><img src="assets/logo-thinktrace.webp" alt="ThinkTrace AI" width="700" height="700"></a>
       <a href="#mantranaad" class="hero-app" style="--x:70%;--y:20%;--s:clamp(54px,7vw,108px);--r:10deg;--dl:-1.5s"><img src="assets/logo-mantranaad.webp" alt="MantraNaad" width="568" height="569"></a>
       <a href="#resqgreen" class="hero-app" style="--x:25%;--y:62%;--s:clamp(48px,6vw,92px);--r:9deg;--dl:-3s"><img src="assets/logo-resqgreen.webp" alt="ResQGreen" width="700" height="700"></a>
@@ -1188,6 +1209,94 @@ footer{padding:var(--pad) var(--gutter) 28px}
   $('.g-close', dlg).addEventListener('click', () => dlg.close());
   $$('.g-nav', dlg).forEach(b => b.addEventListener('click', () =>
     track.scrollBy({ left: (b.classList.contains('next') ? 1 : -1) * track.clientWidth * 0.6, behavior: 'smooth' })));
+
+  /* ---------- hero avatar: a live face (eyes follow you, blinks, glances, reacts to taps) ---------- */
+  const rigEl = $('.rig');
+  if (rigEl && motion) {
+    const irises = $$('.iris', rigEl), bubble = $('.rig-bubble', rigEl);
+    const RX = 13, RY = 6;                       // how far the irises travel, in avatar pixels
+    let gx = 0, gy = 0, ex = 0, ey = 0, lastInput = 0, frame = 0, mood = '', dizzyUntil = 0;
+    const scale = () => rigEl.clientWidth / 900;
+    const render = () => {
+      const t = performance.now();
+      if (t < dizzyUntil) { const a = t / 110; gx = Math.cos(a); gy = Math.sin(a) * .9; }
+      ex += (gx - ex) * .25; ey += (gy - ey) * .25;
+      const k = scale();
+      irises.forEach(i => { i.style.transform = `translate(${(ex * RX * k).toFixed(2)}px,${(ey * RY * k).toFixed(2)}px)`; });
+      frame = requestAnimationFrame(render);
+    };
+    const gaze = (x, y) => { gx = Math.max(-1, Math.min(1, x)); gy = Math.max(-1, Math.min(1, y)); };
+    const towards = (cx, cy) => {
+      const r = rigEl.getBoundingClientRect(), fx = r.left + r.width / 2, fy = r.top + r.height * .42;
+      gaze((cx - fx) / Math.max(160, innerWidth * .35), (cy - fy) / Math.max(140, innerHeight * .35));
+    };
+    // blinking: every 2–6s, sometimes twice
+    const blink = (twice) => {
+      if (mood) return later();
+      rigEl.classList.add('blink');
+      setTimeout(() => { rigEl.classList.remove('blink'); if (twice) setTimeout(() => blink(false), 170); else later(); }, 120);
+    };
+    const later = () => setTimeout(() => blink(Math.random() < .15), 2000 + Math.random() * 4000);
+    // idle: glance around when nobody is moving
+    const idle = () => {
+      if (performance.now() - lastInput > 2600 && performance.now() > dizzyUntil) {
+        const spots = [[0, 0], [0, 0], [-.8, -.2], [.8, -.3], [.5, .6], [-.6, .5], [1, -.8]];
+        const [x, y] = spots[Math.floor(Math.random() * spots.length)]; gaze(x, y);
+      }
+      setTimeout(idle, 1100 + Math.random() * 1900);
+    };
+    const say = (text, ms = 1800) => {
+      bubble.textContent = text; bubble.classList.add('show');
+      clearTimeout(say.t); say.t = setTimeout(() => bubble.classList.remove('show'), ms);
+    };
+    const setMood = (m, ms) => { rigEl.classList.remove('happy', 'wide'); mood = m; if (m) rigEl.classList.add(m); clearTimeout(setMood.t); setMood.t = setTimeout(() => { rigEl.classList.remove(m); mood = ''; }, ms); };
+    const bounce = () => rigEl.animate([{ scale: 1 }, { scale: '1.03 .97' }, { scale: '.98 1.03' }, { scale: 1 }], { duration: 520, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+
+    addEventListener('pointermove', e => { lastInput = performance.now(); towards(e.clientX, e.clientY); }, { passive: true });
+    addEventListener('pointerdown', e => { lastInput = performance.now(); towards(e.clientX, e.clientY); }, { passive: true });
+    let scrollT;
+    addEventListener('scroll', () => { if (rigEl.getBoundingClientRect().bottom < 0) return; lastInput = performance.now(); gaze(gx * .4, .9); clearTimeout(scrollT); scrollT = setTimeout(() => gaze(0, 0), 700); }, { passive: true });
+
+    const LINES = ['Hey there! 👋', 'Got an app idea? 💡', "Let's build it 🚀", 'That tickles 😄', 'MVP in 2–4 weeks ⚡', "I'm Soumit's mini me ✨"];
+    let taps = [];
+    $('.rig-hit', rigEl).addEventListener('click', () => {
+      const now = performance.now(); if (now < dizzyUntil) return; taps = taps.filter(t => now - t < 2200); taps.push(now);
+      bounce();
+      if (taps.length >= 5) { taps = []; dizzyUntil = now + 1400; setMood('', 1); say('Whoa, easy! 😵‍💫', 1600); return; }
+      setMood('happy', 900);
+      say(LINES[Math.floor(Math.random() * LINES.length)]);
+    });
+    $$('.btn-volt').forEach(btn => btn.addEventListener('pointerenter', () => { setMood('happy', 1100); say("Yes! Let's do it 🚀", 1500); }));
+    $$('.btn-ghost').forEach(btn => btn.addEventListener('pointerenter', () => { setMood('wide', 900); say('Check out my apps 👀', 1500); }));
+
+    render(); later(); idle();
+    // say hi once, shortly after the page settles
+    setTimeout(() => { if (scrollY < innerHeight * .5) { setMood('happy', 900); say('Hey there! 👋', 2200); } }, 2200);
+    // stop the per-frame loop while the hero is off-screen
+    new IntersectionObserver(([en]) => { if (en.isIntersecting) { if (!frame) render(); } else { cancelAnimationFrame(frame); frame = 0; } }).observe(rigEl);
+  }
+
+  /* ---------- hero avatar: turns toward the cursor ---------- */
+  const look = $('.hero-look');
+  if (look && fine && motion) {
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const tick = () => {
+      x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+      look.style.setProperty('--ry', (x * 7).toFixed(2) + 'deg');
+      look.style.setProperty('--rx', (-y * 4).toFixed(2) + 'deg');
+      look.style.setProperty('--tx', (x * 16).toFixed(1) + 'px');
+      look.style.setProperty('--ty', (y * 8).toFixed(1) + 'px');
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(tick) : 0;
+    };
+    const aim = (nx, ny) => { tx = Math.max(-1, Math.min(1, nx)); ty = Math.max(-1, Math.min(1, ny)); if (!raf) raf = requestAnimationFrame(tick); };
+    addEventListener('pointermove', e => {
+      const r = look.getBoundingClientRect();
+      if (r.bottom < 0) return; // hero scrolled away: nothing to look at
+      const cx = r.left + r.width / 2, cy = r.top + r.height * 0.32; // roughly the eyes
+      aim((e.clientX - cx) / (innerWidth / 2), (e.clientY - cy) / (innerHeight / 2));
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => aim(0, 0));
+  }
 
   /* ---------- copy email ---------- */
   $$('.cur-toggle button').forEach(btn => btn.addEventListener('click', () => {
