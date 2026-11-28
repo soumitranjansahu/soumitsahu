@@ -1,31 +1,42 @@
 <!doctype html><html><head><meta charset="utf-8">
-<!-- Link-preview card (og:image), 1200x630. Render: chrome --headless --screenshot --window-size=1200,630 og.html -->
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&family=Unbounded:wght@700;800&display=block" rel="stylesheet">
+<!-- Link-preview card (og:image), 1200x630. Render: chrome --headless=new --screenshot --window-size=1200,630 og.html, then save as assets/og-image.jpg and bump ?v= in index.html -->
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { width: 1200px; height: 630px; overflow: hidden; position: relative; font-family: 'Instrument Sans', sans-serif; color: #15141B;
-  background: radial-gradient(60% 70% at 72% 70%, #fff 0%, rgba(255,255,255,0) 70%), #E9E9EE; }
-.giant { position: absolute; top: 18px; left: 0; right: 0; text-align: center; font: 800 262px/.9 'Unbounded', sans-serif; letter-spacing: -.05em;
-  background: linear-gradient(180deg, #D6D6E0 20%, #BDBDCA); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.photo { position: absolute; right: 150px; bottom: 0; height: 560px; -webkit-mask-image: linear-gradient(#000 78%, transparent 99%); mask-image: linear-gradient(#000 78%, transparent 99%); }
-.copy { position: absolute; left: 64px; bottom: 58px; width: 520px; }
-.hello { font: italic 500 26px/1 'Instrument Sans', sans-serif; color: #5F5E6B; }
-h1 { margin-top: 10px; font: 800 64px/1 'Unbounded', sans-serif; letter-spacing: -2.5px; }
-.role { margin-top: 14px; font-size: 26px; font-weight: 600; }
-.apps { margin-top: 24px; display: flex; }
-.apps img { width: 58px; height: 58px; border-radius: 24%; margin-left: -10px; box-shadow: 0 0 0 4px #E9E9EE, 0 8px 18px rgba(21,20,27,.18); }
-.apps img:first-child { margin-left: 0; }
-.url { margin-top: 24px; display: inline-block; padding: 12px 22px; border-radius: 99px; background: #5B3DF5; color: #fff; font-size: 22px; font-weight: 600; }
+@font-face{font-family:'Outfit';font-weight:500 900;src:url(assets/fonts/outfit-latin.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-weight:400 700;src:url(assets/fonts/instrument-sans-latin.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:italic;font-weight:400 700;src:url(assets/fonts/instrument-sans-italic-latin.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;height:630px;overflow:hidden;position:relative;font-family:'Instrument Sans',sans-serif;color:#15141B;background:#E9E9EE}
+.glow{position:absolute;right:-120px;top:-40px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle at 45% 45%,#7B61FF 0%,#5B3DF5 32%,rgba(91,61,245,.35) 55%,rgba(233,233,238,0) 72%)}
+.giant{position:absolute;right:-30px;top:40px;font:900 250px/.85 'Outfit',sans-serif;letter-spacing:-.06em;color:rgba(255,255,255,.16)}
+.photo{position:absolute;right:120px;bottom:0;height:585px;filter:drop-shadow(0 30px 50px rgba(20,10,80,.35))}
+.app{position:absolute;width:88px;height:88px;border-radius:24%;box-shadow:0 18px 34px -10px rgba(20,10,80,.45)}
+.a1{right:478px;top:150px;rotate:-10deg}.a2{right:70px;top:90px;rotate:9deg;width:96px;height:96px}
+.a3{right:40px;top:330px;rotate:-7deg;width:80px;height:80px}.a4{right:560px;top:420px;rotate:8deg;width:76px;height:76px}
+.copy{position:absolute;left:70px;top:74px;width:560px}
+.kicker{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:#fff;box-shadow:0 10px 24px -14px rgba(21,20,27,.35);font-size:20px;font-weight:700}
+.kicker i{font-style:normal;color:#E8A100;letter-spacing:1px}
+.hello{margin-top:34px;font:italic 500 28px/1 'Instrument Sans',sans-serif;color:#5F5E6B}
+h1{margin-top:10px;font:800 92px/.95 'Outfit',sans-serif;letter-spacing:-.04em}
+.role{margin-top:18px;font-size:30px;font-weight:600;line-height:1.25}
+.role b{color:#5B3DF5}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips span{padding:9px 16px;border-radius:999px;background:rgba(21,20,27,.07);font-size:19px;font-weight:600}
+.url{position:absolute;left:70px;bottom:56px;display:inline-flex;align-items:center;gap:12px;padding:15px 26px;border-radius:999px;background:#15141B;color:#fff;font:700 26px/1 'Outfit',sans-serif}
+.url i{width:12px;height:12px;border-radius:50%;background:#1DB954;box-shadow:0 0 0 5px rgba(29,185,84,.25)}
 </style></head><body>
+<div class="glow"></div>
 <div class="giant">Soumit</div>
 <img class="photo" src="assets/hero-cutout.webp" alt="">
+<img class="app a1" src="assets/logo-thinktrace.webp" alt="">
+<img class="app a2" src="assets/logo-mantranaad.webp" alt="">
+<img class="app a3" src="assets/logo-dlaas.webp" alt="">
+<img class="app a4" src="assets/logo-fretmetric.webp" alt="">
 <div class="copy">
-  <div class="hello">Hello, I'm</div>
+  <span class="kicker"><i>★★★★★</i> 5.0 client rating · 50+ apps shipped</span>
+  <p class="hello">Hello, I'm</p>
   <h1>Soumit Sahu</h1>
-  <div class="role">Mobile app builder · 50+ apps shipped</div>
-  <div class="apps">
-    <img src="assets/logo-thinktrace.webp" alt=""><img src="assets/logo-mantranaad.webp" alt=""><img src="assets/logo-resqgreen.webp" alt=""><img src="assets/logo-dlaas.webp" alt=""><img src="assets/logo-dlaas-partner.webp" alt=""><img src="assets/logo-nirvaastro.webp" alt=""><img src="assets/logo-fretmetric.webp" alt="">
-  </div>
-  <div class="url">soumitsahu.com</div>
+  <p class="role">Flutter &amp; mobile app developer.<br>Idea to <b>live app in 2–4 weeks.</b></p>
+  <div class="chips"><span>Android &amp; iOS</span><span>AI features</span><span>Payments</span><span>Store launch</span></div>
 </div>
+<span class="url"><i></i>soumitsahu.com</span>
 </body></html>

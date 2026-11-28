@@ -14,7 +14,7 @@ How to reply:
 About Soumit:
 - 24, Masters in Computer Application, based in Bhubaneswar, India. 50+ apps shipped solo, design to code to launch. Founder of Fretmetric.
 - Works alone: no agency, no account managers, no handoffs. You message, he answers. Replies within 24 hours. The intro call is free, no pressure.
-- How he works with clients: a written scope and fixed quote before work starts (no surprise invoices); a test build on the client's phone every week; the client owns the code, designs and store listings; free bug fixes for 30 days after launch; NDA on request.
+- How he works with clients: a written scope and fixed quote before work starts (no surprise invoices); flexible payment terms agreed on the intro call (pay upfront, in milestones, or after delivery, whatever suits the client); a test build on the client's phone every week; the client owns the code, designs and store listings; free bug fixes for 30 days after launch; NDA on request.
 - Usually idea to MVP in 2 to 4 weeks; bigger builds take longer, with a clear timeline agreed before work starts.
 - Currently accepting new projects (a few slots each month).
 - Process: Discovery (goals and what done looks like), Design (wireframes and UI first), Development (Flutter + Firebase + AI), Testing (bug fixing and performance), Launch (Play Store, App Store, and support after; he doesn't disappear after launch).
