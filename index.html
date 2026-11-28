@@ -201,10 +201,13 @@ button{font:inherit;color:inherit}
 .about-inner{text-align:center}
 .about-text{position:relative;z-index:2;font:italic 500 clamp(24px,3.2vw,46px)/1.3 var(--body);letter-spacing:-.015em;max-width:24em;margin:0 auto}
 .pic{display:inline-flex;vertical-align:-.12em;height:.95em;border-radius:999px;overflow:hidden;margin:0 .08em}
-.pic-me{width:1.9em;background:linear-gradient(135deg,var(--volt),#9F8CFF)}
-.pic-me img{width:100%;height:100%;object-fit:cover;object-position:50% 6%}
-.pic-apps{background:var(--card);padding:.1em .14em;align-items:center}
-.pic-apps img{height:100%;width:auto;border-radius:30%;margin-left:-.22em;box-shadow:0 0 0 .05em #fff}
+.pic-me{position:relative;width:1.9em;overflow:visible}
+.pic-me::before{content:"";position:absolute;inset:0;border-radius:999px;background:linear-gradient(135deg,var(--volt),#9F8CFF);box-shadow:inset 0 -.06em .12em rgba(21,20,27,.25)}
+/* the cutout rises out of the pill: clipped only along the pill's rounded bottom */
+.pic-me .pop{position:absolute;left:0;right:0;bottom:0;height:1.45em;border-radius:0 0 .475em .475em;overflow:hidden}
+.pic-me img{position:absolute;left:50%;top:0;width:1.42em;height:auto;translate:-50% 0;filter:drop-shadow(0 .05em .05em rgba(21,20,27,.35))}
+.pic-apps{align-items:center;overflow:visible}
+.pic-apps img{height:100%;width:auto;border-radius:24%;margin-left:-.2em;box-shadow:0 0 0 .06em var(--paper),0 .05em .12em rgba(21,20,27,.18)}
 .pic-apps img:first-child{margin-left:0}
 .about .btn{margin-top:40px}
 .sticker{position:absolute;display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);padding:12px 18px 12px 14px;border-radius:18px;box-shadow:0 16px 32px -12px rgba(21,20,27,.25);rotate:var(--r);font-size:14px;line-height:1.3;max-width:240px;z-index:1}
@@ -322,7 +325,6 @@ button{font:inherit;color:inherit}
 #dlaas{--bg:linear-gradient(155deg,#B44CF0 0%,#6D32F5 50%,#3F1FC4 100%);--bg-solid:#6D32F5;--fg:#fff}
 #fretmetric{--bg:radial-gradient(55% 70% at 88% 20%,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 70%),linear-gradient(155deg,#4F7BFF 0%,#6A4BFF 55%,#B04CF5 110%);--bg-solid:#5B5BFF;--fg:#fff}
 #nirvaastro{--bg:radial-gradient(70% 55% at 100% 0%,rgba(255,64,113,.34) 0%,rgba(255,64,113,0) 70%),radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 70% 60%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 85%,#fff 50%,transparent 51%),linear-gradient(155deg,#2B1446 0%,#0B061B 100%);--bg-solid:#2B1446;--fg:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.chip.founder{background:#fff;color:#4A2FE0}
 #dlaas-partner{--bg:radial-gradient(70% 55% at 100% 0%,rgba(43,217,159,.32) 0%,rgba(43,217,159,0) 70%),linear-gradient(155deg,#3A2C9E 0%,#1A1446 100%);--bg-solid:#2C2280;--fg:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 
 /* ---------- gallery ---------- */
@@ -431,7 +433,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
 .foot h2{font:600 14px/1 var(--body);color:var(--volt);margin:6px 0 14px}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .foot a{text-decoration:none}
-.foot a:hover{text-decoration:underline}
+.foot a:hover,.made a{text-decoration:underline;text-underline-offset:3px}
 .foot small{display:block;color:var(--muted)}
 .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;width:min(1320px,100%);margin:56px auto 0;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 
@@ -558,7 +560,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   <section class="about" id="about" aria-labelledby="about-title">
     <h2 id="about-title" class="sr-only">Who am I?</h2>
     <div class="about-inner">
-      <p class="about-text">Mobile app builder, 23, based in Bhubaneswar <span class="pic pic-me" aria-hidden="true"><img src="assets/whoami-cutout.webp" alt="" loading="lazy" width="1000" height="1501"></span>. I turn caffeine and curiosity into shipped products <span class="pic pic-apps" aria-hidden="true"><img src="assets/logo-thinktrace.webp" alt="" loading="lazy"><img src="assets/logo-mantranaad.webp" alt="" loading="lazy"><img src="assets/logo-resqgreen.webp" alt="" loading="lazy"><img src="assets/logo-dlaas.webp" alt="" loading="lazy"><img src="assets/logo-dlaas-partner.webp" alt="" loading="lazy"><img src="assets/logo-nirvaastro.webp" alt="" loading="lazy"><img src="assets/logo-fretmetric.webp" alt="" loading="lazy"></span>, fueled by bad sleep schedules and a mild allergy to boring UI. 50+ apps shipped solo over the years. Seven of them are the ones I actually put my name on.</p>
+      <p class="about-text">Mobile app builder, 23, based in Bhubaneswar <span class="pic pic-me" aria-hidden="true"><span class="pop"><img src="assets/whoami-cutout.webp" alt="" loading="lazy" width="1000" height="1501"></span></span>. I turn caffeine and curiosity into shipped products <span class="pic pic-apps" aria-hidden="true"><img src="assets/logo-thinktrace.webp" alt="" loading="lazy"><img src="assets/logo-mantranaad.webp" alt="" loading="lazy"><img src="assets/logo-resqgreen.webp" alt="" loading="lazy"><img src="assets/logo-dlaas.webp" alt="" loading="lazy"><img src="assets/logo-dlaas-partner.webp" alt="" loading="lazy"><img src="assets/logo-nirvaastro.webp" alt="" loading="lazy"><img src="assets/logo-fretmetric.webp" alt="" loading="lazy"></span>, fueled by bad sleep schedules and a mild allergy to boring UI. 50+ apps shipped solo over the years. Seven of them are the ones I actually put my name on.</p>
       <div class="stickers">
         <div class="sticker s1"><span class="em" aria-hidden="true">📍</span><div><b>Location</b><span>Bhubaneswar, India</span></div></div>
         <div class="sticker s2"><span class="em" aria-hidden="true">🎓</span><div><b>Education</b><span>Masters in Computer Application</span></div></div>
@@ -620,7 +622,6 @@ footer{padding:var(--pad) var(--gutter) 28px}
       <img class="fly" src="assets/shots/fretmetric-5.webp" alt="" loading="lazy" width="810" height="1440">
       <img class="fly" src="assets/shots/dlaas-5.webp" alt="" loading="lazy" width="810" height="1440">
       <img class="fly" src="assets/shots/mantranaad-5.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/resqgreen-5.webp" alt="" loading="lazy" width="810" height="1440">
       <img class="fly" src="assets/shots/dlaas-partner-6.webp" alt="" loading="lazy" width="810" height="1440">
       <img class="fly" src="assets/shots/thinktrace-6.webp" alt="" loading="lazy" width="810" height="1440">
     </div>
@@ -689,7 +690,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
       <div class="apps">
         <article class="app wide" id="fretmetric">
           <div class="app-copy">
-            <div class="app-top"><img class="app-logo" src="assets/logo-fretmetric.webp" alt="Fretmetric app icon" loading="lazy" width="512" height="512"><span class="chip founder">Founder</span><span class="chip">Guitar Practice Tracker</span></div>
+            <div class="app-top"><img class="app-logo" src="assets/logo-fretmetric.webp" alt="Fretmetric app icon" loading="lazy" width="512" height="512"><span class="chip">Guitar Practice Tracker</span></div>
             <h3>Fretmetric</h3>
             <p class="punch">Guitar practice, measured note by note. No more guessing whether you actually got better.</p>
             <p class="desc">My own product. Fretmetric listens through your mic while you play, scores every note and its timing against the click, finds your Clean BPM and builds tomorrow's practice plan from your history. The audio is analysed right in the browser and never uploaded.</p>
@@ -900,7 +901,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
     </div>
     <div>
       <h2>Say hello</h2>
-      <ul><li><a href="mailto:hello@soumitsahu.com">hello@soumitsahu.com</a></li><li><a href="https://fretmetric.com/">Fretmetric</a><small>Founder. The guitar practice tracker.</small></li></ul>
+      <ul><li><a href="mailto:hello@soumitsahu.com">hello@soumitsahu.com</a></li><li class="made">Created <a href="https://fretmetric.com/" target="_blank" rel="noopener">Fretmetric</a>, <a href="https://dlaasapp.com/" target="_blank" rel="noopener">DLaaS</a> and <a href="https://nirvaastro.com/" target="_blank" rel="noopener">Nirva Astro</a></li></ul>
     </div>
   </div>
   <div class="foot-bottom"><span>© <span id="year"></span> Soumit Ranjan Sahu, Bhubaneswar, India</span><span>Designed &amp; built by Soumit</span></div>
@@ -933,7 +934,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   $('#availUpdated').textContent = 'Updated ' + new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
   /* ---------- screenshot gallery ---------- */
-  const SHOTS = { thinktrace: ['ThinkTrace AI', 6], mantranaad: ['MantraNaad', 5], resqgreen: ['ResQGreen', 5], dlaas: ['DLaaS', 5], 'dlaas-partner': ['DLaaS Partner', 6], nirvaastro: ['Nirva Astro', 5], fretmetric: ['Fretmetric', 5] };
+  const SHOTS = { thinktrace: ['ThinkTrace AI', 6], mantranaad: ['MantraNaad', 5], resqgreen: ['ResQGreen', 4], dlaas: ['DLaaS', 5], 'dlaas-partner': ['DLaaS Partner', 6], nirvaastro: ['Nirva Astro', 5], fretmetric: ['Fretmetric', 5] };
   const dlg = $('#gallery'), track = $('.g-track', dlg);
   $$('[data-shots]').forEach(btn => btn.addEventListener('click', () => {
     const key = btn.dataset.shots, [title, n] = SHOTS[key];
