@@ -410,21 +410,36 @@ button{font:inherit;color:inherit}
 .slot{width:38px;height:8px;border-radius:8px;background:#fff}
 .slot.booked{background:rgba(255,255,255,.28)}
 .avail small{opacity:.75}
-.phone{width:min(390px,100%);margin-inline:auto;padding:12px;border-radius:44px;background:#F3F2F8;color:var(--ink);box-shadow:0 0 0 8px rgba(255,255,255,.14),0 50px 90px -30px rgba(10,6,40,.75)}
-.phone-top{display:flex;align-items:center;gap:12px;padding:12px 14px 14px;border-bottom:1px solid var(--line)}
-.phone-top img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 6%;background:linear-gradient(135deg,var(--volt),#9F8CFF)}
-.phone-top b{display:block;font-weight:600}
-.phone-top small{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
-.phone-top small::before{content:"";width:7px;height:7px;border-radius:50%;background:#1DB954}
-.chat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:400px;padding:18px 8px 10px}
-.msg{max-width:86%;margin:0;padding:11px 15px;border-radius:20px 20px 20px 6px;background:var(--card);box-shadow:0 2px 8px rgba(21,20,27,.06);font-size:15.5px;line-height:1.4;transform-origin:0 100%}
-.typing{display:inline-flex;gap:4px;padding:15px 16px;border-radius:20px 20px 20px 6px;background:var(--card)}
+.chatbox{width:min(420px,100%);height:640px;margin-inline:auto;display:flex;flex-direction:column;border-radius:34px;overflow:hidden;background:#F3F2F8;color:var(--ink);box-shadow:0 0 0 8px rgba(255,255,255,.14),0 50px 90px -30px rgba(10,6,40,.75)}
+.cb-head{display:flex;align-items:center;gap:12px;padding:16px 18px;background:#fff;border-bottom:1px solid var(--line)}
+.cb-head img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 6%;background:linear-gradient(135deg,var(--volt),#9F8CFF)}
+.cb-head b{display:block;font-weight:600}
+.cb-head small{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.cb-head small::before{content:"";width:7px;height:7px;border-radius:50%;background:#1DB954}
+.cb-log{flex:1;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:16px 14px}
+.msg{max-width:86%;padding:11px 15px;border-radius:20px 20px 20px 6px;background:var(--card);box-shadow:0 2px 8px rgba(21,20,27,.06);font-size:15px;line-height:1.45;align-self:flex-start;animation:pop .35s cubic-bezier(.2,1.4,.4,1) both;transform-origin:0 100%}
+.msg.me{align-self:flex-end;background:var(--volt);color:#fff;border-radius:20px 20px 6px 20px;transform-origin:100% 100%}
+.msg a{color:var(--volt);font-weight:600}
+@keyframes pop{from{opacity:0;scale:.7}}
+.typing{align-self:flex-start;display:inline-flex;gap:4px;padding:15px 16px;border-radius:20px 20px 20px 6px;background:var(--card)}
 .typing i{width:7px;height:7px;border-radius:50%;background:#B9B8C6;animation:blink 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes blink{50%{opacity:.3;translate:0 -3px}}
-.replies{display:flex;flex-direction:column;align-items:flex-end;gap:8px;align-self:stretch;margin-top:12px}
-.reply{display:inline-block;padding:11px 16px;border-radius:20px 20px 6px 20px;background:var(--volt);color:#fff;font-size:15px;font-weight:600;text-decoration:none;transition:background .2s,translate .2s}
-.reply:hover{background:#4529E0;translate:-4px 0}
+.prices{display:grid;gap:8px;margin-top:2px;min-width:230px}
+.prices div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.prices div:last-child{border:0;padding:0}
+.prices small{display:block;font-size:12px;color:var(--muted)}
+.prices b{white-space:nowrap;color:var(--volt)}
+.cb-btn{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:10px 16px;border-radius:14px;border:0;background:var(--volt);color:#fff;font:600 14.5px/1 var(--body);text-decoration:none;cursor:pointer}
+.cb-quick{display:flex;gap:6px;overflow-x:auto;padding:6px 12px 8px;scrollbar-width:none}
+.cb-quick:empty{display:none}
+.cb-chip{flex:none;padding:8px 13px;border-radius:99px;border:1.5px solid var(--volt);background:#fff;color:var(--volt);font:600 13.5px/1 var(--body);cursor:pointer;transition:background .2s,color .2s}
+.cb-chip:hover{background:var(--volt);color:#fff}
+.cb-input{display:flex;gap:8px;padding:10px 12px 14px;background:#fff;border-top:1px solid var(--line)}
+.cb-input input{flex:1;min-width:0;padding:12px 16px;border:0;border-radius:99px;background:#F3F2F8;font:400 15px/1.2 var(--body);color:var(--ink)}
+.cb-input input:focus{outline:2px solid var(--volt);outline-offset:0}
+.cb-input button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--volt);color:#fff;display:grid;place-items:center;cursor:pointer}
+.cb-input button svg{width:18px;height:18px}
 
 /* ---------- footer ---------- */
 footer{padding:var(--pad) var(--gutter) 28px}
@@ -486,7 +501,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   .app.wide .app-phones img:nth-child(3){display:none}
   .stat{min-height:150px;padding:18px;border-radius:22px}
   .step{grid-template-columns:1fr;gap:10px;top:calc(80px + var(--i) * 14px)}
-  .chat{min-height:390px}
+  .chatbox{height:580px}
   .mail-copy{width:100%;justify-content:space-between}
   .avail{width:100%}
   .g-nav{display:none}
@@ -862,7 +877,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
     <div class="contact-grid">
       <div class="contact-copy">
         <h2 class="h2">Got an idea? Let's make it an app.</h2>
-        <p class="contact-lead">Tell me what you're building. I'll reply within 24 hours with honest thoughts, a rough plan and a timeline. The first call is free, and there's no pressure to go ahead.</p>
+        <p class="contact-lead">Ask my chat about pricing, timelines or the tech I use, or book a free intro call right there. No email needed.</p>
         <ul class="promises"><li>⚡ Replies within 24h</li><li>📞 Free intro call</li><li>🚫 No pressure, no spam</li></ul>
         <div class="contact-row">
           <button type="button" class="mail-copy" data-email="hello@soumitsahu.com" aria-label="Copy email address hello@soumitsahu.com">hello@soumitsahu.com <span>Copy</span></button>
@@ -874,19 +889,11 @@ footer{padding:var(--pad) var(--gutter) 28px}
           </div>
         </div>
       </div>
-      <div class="phone">
-        <div class="phone-top"><img src="assets/whoami-cutout.webp" alt="" loading="lazy" width="1000" height="1501"><div><b>Soumit</b><small>Online, replies within a day</small></div></div>
-        <div class="chat">
-          <p class="msg">Hey! 👋 I'm Soumit.</p>
-          <p class="msg">Got an app idea sitting in your notes?</p>
-          <p class="msg">Pick one and I'll take it from there.</p>
-          <div class="replies">
-            <a class="reply" href="mailto:hello@soumitsahu.com?subject=I%20have%20an%20app%20idea&amp;body=Hi%20Soumit%2C%0A%0AMy%20idea%20in%20one%20line%3A%0AWho%20it's%20for%3A%0AWhen%20I'd%20like%20it%20live%3A%0A">💡 I have an app idea</a>
-            <a class="reply" href="mailto:hello@soumitsahu.com?subject=Adding%20AI%20to%20my%20app&amp;body=Hi%20Soumit%2C%0A%0AMy%20app%3A%0AWhat%20I'd%20like%20AI%20to%20do%3A%0A">🤖 I want AI in my app</a>
-            <a class="reply" href="mailto:hello@soumitsahu.com?subject=Help%20with%20my%20existing%20app&amp;body=Hi%20Soumit%2C%0A%0AMy%20app%3A%0AWhat%20needs%20fixing%20or%20building%3A%0A">🛠️ Fix or grow my app</a>
-            <a class="reply" href="mailto:hello@soumitsahu.com?subject=Just%20saying%20hi">👋 Just saying hi</a>
-          </div>
-        </div>
+      <div class="chatbox" aria-label="Chat with Soumit">
+        <div class="cb-head"><img src="assets/whoami-cutout.webp" alt="" loading="lazy" width="1000" height="1501"><div><b>Soumit's assistant</b><small>AI · replies instantly</small></div></div>
+        <div class="cb-log" role="log" aria-live="polite" data-lenis-prevent></div>
+        <div class="cb-quick" data-lenis-prevent></div>
+        <form class="cb-input"><input type="text" placeholder="Ask me anything about Soumit…" aria-label="Message" autocomplete="off" maxlength="300"><button type="submit" aria-label="Send"><svg><use href="#i-arrow"/></svg></button></form>
       </div>
     </div>
   </section>
@@ -959,6 +966,131 @@ footer{padding:var(--pad) var(--gutter) 28px}
     label.textContent = 'Copied';
     setTimeout(() => { label.textContent = 'Copy'; }, 1800);
   });
+
+  /* ---------- contact chat: Claude answers typed questions (via /api/chat); buttons and booking run locally ---------- */
+  const CAL_LINK = 'soumit-ranjan-sahu-gi6nks/30min';  // cal.com booking link. Empty: booking falls back to a pre-filled email.
+  const PRICES = [];    // ['What', 'Range', 'Note'] rows, e.g. ['MVP app', '₹50k – ₹1.5L', '2–4 weeks']. Empty: "depends on scope".
+  const EMAIL = 'hello@soumitsahu.com';
+  const log = $('.cb-log'), quick = $('.cb-quick'), form = $('.cb-input'), input = $('input', form);
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const sleep = ms => new Promise(r => setTimeout(r, motion ? ms : 0));
+  const add = (html, cls = 'msg') => {
+    const el = Object.assign(document.createElement('div'), { className: cls, innerHTML: html });
+    log.append(el); log.scrollTop = log.scrollHeight; return el;
+  };
+  let queue = Promise.resolve(), step = null, lead = {};
+  const history = []; // text turns sent to /api/chat for context
+  const remember = (role, html) => history.push({ role, content: html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() });
+  // Bot lines arrive one at a time behind a typing indicator; resolves when the last one lands.
+  const say = (...lines) => (queue = queue.then(async () => {
+    for (const line of lines) {
+      const dots = add('<i></i><i></i><i></i>', 'typing');
+      await sleep(400 + Math.min(line.replace(/<[^>]+>/g, '').length * 9, 900));
+      dots.remove(); add(line); remember('assistant', line);
+    }
+  }));
+  const chips = list => quick.replaceChildren(...list.map(([label, fn]) => Object.assign(document.createElement('button'),
+    { type: 'button', className: 'cb-chip', textContent: label, onclick: () => { quick.replaceChildren(); add(esc(label), 'msg me'); remember('user', label); fn(); } })));
+  const menu = () => queue.then(() => chips([['💰 Pricing', pricing], ['📅 Book a free call', book], ['⏱️ How long?', timeline],
+    ['🛠️ Tech he uses', tech], ['📱 His apps', apps], ['✉️ Email instead', email]]));
+
+  const pricing = () => {
+    if (PRICES.length) say("Here are Soumit's usual ranges:",
+      `<div class="prices">${PRICES.map(([w, r, n]) => `<div><span>${w}${n ? `<small>${n}</small>` : ''}</span><b>${r}</b></div>`).join('')}</div>`,
+      'The exact price depends on scope. A free call gets you a fixed quote.');
+    else say("It depends on what you're building: number of screens, AI features, backend and launch help.",
+      "Tell him about it on a free call and you'll get a clear quote within a day.");
+    queue.then(() => chips([['📅 Book a free call', book], ['More questions', menu]]));
+  };
+  const timeline = () => { say('Most apps go from idea to MVP in 2–4 weeks.', 'Bigger builds take longer, and you get a clear timeline before any work starts.'); menu(); };
+  const tech = () => { say('Soumit mostly builds with Flutter on Firebase or Supabase, so one codebase ships to Android and iOS.', 'Plus AI (Gemini, Vertex AI), payments (Razorpay, RevenueCat) and calls (Agora) when the app needs them.'); menu(); };
+  const ai = () => { say('Real AI features, not buzzwords on a slide. ThinkTrace AI and DLaaS both run on AI he built in.', 'Happy to talk through what AI could do for your app.'); menu(); };
+  const support = () => { say("Yes. Play Store, App Store, and support after launch. He doesn't disappear the moment it ships."); menu(); };
+  const apps = () => { say('Soumit has seven live products so far, including ThinkTrace AI, MantraNaad, ResQGreen, DLaaS, Nirva Astro and Fretmetric.', '<a href="#work">See them all</a>'); menu(); };
+  const email = () => { say(`Sure: <a href="mailto:${EMAIL}">${EMAIL}</a>. He replies within 24 hours.`); menu(); };
+  const hello = () => { say('Hey! 👋 What can I help you with?'); menu(); };
+  const fallback = () => { say("I didn't quite catch that 🙂", 'Pick a topic below, or book a free call and ask Soumit directly.'); menu(); };
+
+  const book = () => {
+    step = 'name';
+    say("Let's set up a free 30-minute intro call with Soumit. What's your name?");
+    queue.then(() => { input.placeholder = 'Your name…'; input.focus({ preventScroll: true }); });
+  };
+  const finishBooking = () => {
+    step = null; input.placeholder = 'Ask me anything about Soumit…';
+    if (CAL_LINK) {
+      loadCal();
+      const config = esc(JSON.stringify({ name: lead.name, notes: lead.idea }));
+      say(`Thanks, ${esc(lead.name)}! Pick a time that suits you 👇`,
+        `<button type="button" class="cb-btn" data-cal-link="${CAL_LINK}" data-cal-config="${config}">📅 Choose a slot</button>`);
+    } else {
+      const body = encodeURIComponent(`Hi Soumit,\n\nI'm ${lead.name}. I'd like to build: ${lead.idea}\n\nTimes that suit me:\n`);
+      say(`Thanks, ${esc(lead.name)}! Send this over and Soumit will reply with a time for the call.`,
+        `<a class="cb-btn" href="mailto:${EMAIL}?subject=${encodeURIComponent('Intro call: ' + lead.idea.slice(0, 60))}&body=${body}">✉️ Send booking request</a>`);
+    }
+    menu();
+  };
+  // Cal.com's embed snippet: loads once, then any [data-cal-link] button opens the booking popup.
+  function loadCal() {
+    if (window.Cal) return;
+    (function (C, A, L) { const p = (a, ar) => a.q.push(ar), d = C.document; C.Cal = C.Cal || function () { const cal = C.Cal, ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }, ns = ar[1]; api.q = api.q || []; if (typeof ns === 'string') { cal.ns[ns] = cal.ns[ns] || api; p(cal.ns[ns], ar); p(cal, ['initNamespace', ns]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
+    Cal('init', { origin: 'https://cal.com' });
+    Cal('on', { action: 'bookingSuccessful', callback: () => { say("Booked! 🎉 You'll get a calendar invite by email. Talk soon."); menu(); } });
+  }
+
+  // "im priya and i want to build a fitness app" -> name 'Priya', idea 'a fitness app'
+  const parseIdea = t => (t.match(/\b(?:wants? to (?:build|make|create)|wanna (?:build|make)|building|planning|looking (?:for|to build)|need)\s+(.+)/i)?.[1] || '').replace(/[.!]+$/, '').trim();
+  const parseName = t => {
+    const words = t.replace(/^(hi|hello|hey|namaste)\b[\s,!.]*/i, '').replace(/^(i'?m|i am|my name is|my name's|this is|it'?s|call me)\s+/i, '').split(/[\s,.!]+/);
+    const stop = /^(and|i|im|i'm|want|wants|wanna|here|from|a|an|the|my|to|building|looking|need)$/i, name = [];
+    for (const w of words) { if (!w || stop.test(w) || name.length === 2) break; name.push(w[0].toUpperCase() + w.slice(1).toLowerCase()); }
+    return (name.join(' ') || words.find(Boolean) || 'friend').slice(0, 40);
+  };
+  const TOPICS = [[/^(hi|hello|hey|hii+|namaste|yo)\b/, hello], [/pric|cost|budget|charge|rate|quote|fee|₹|\$|money|paid/, pricing],
+    [/book|call|meet|slot|schedul|appoint/, book], [/how long|timeline|weeks?|deadline|fast|quick|days?/, timeline],
+    [/\bai\b|gpt|gemini|chatbot|machine learning/, ai], [/support|maintain|after launch|update/, support],
+    [/tech|stack|flutter|react|firebase|supabase|ios|android|language/, tech], [/apps?\b|portfolio|work|built|projects?/, apps],
+    [/mail|email|contact|reach/, email]];
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    quick.replaceChildren();
+    add(esc(text), 'msg me');
+    if (step === 'name') {
+      lead.name = parseName(text);
+      const idea = parseIdea(text);
+      if (idea) { lead.idea = idea; finishBooking(); return; }
+      step = 'idea';
+      say(`Nice to meet you, ${esc(lead.name)}! In a line, what would you like to build?`);
+      queue.then(() => { input.placeholder = 'Your idea in a line…'; });
+      return;
+    }
+    if (step === 'idea') { lead.idea = parseIdea(text) || text; finishBooking(); return; }
+    remember('user', text);
+    queue = queue.then(async () => {
+      const dots = add('<i></i><i></i><i></i>', 'typing');
+      let reply = '';
+      try {
+        const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-14) }) });
+        if (r.ok) reply = (await r.json()).reply || '';
+      } catch { /* offline or no backend: fall back below */ }
+      dots.remove();
+      if (!reply) return (TOPICS.find(([re]) => re.test(text.toLowerCase()))?.[1] || fallback)();
+      const wantsCall = reply.includes('[[BOOK]]');
+      reply = reply.replace('[[BOOK]]', '').trim();
+      add(esc(reply).replace(/\n/g, '<br>').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, m => `<a href="mailto:${m}">${m}</a>`));
+      remember('assistant', reply);
+      if (wantsCall) chips([['📅 Book a free call', book], ['More topics', menu]]); else menu();
+    });
+  });
+  new IntersectionObserver(([e], obs) => {
+    if (!e.isIntersecting) return;
+    obs.disconnect();
+    say("Hi! 👋 I'm Soumit's AI assistant.", 'Ask me anything about his work, pricing or timelines, or book a free intro call with him right here.');
+    menu();
+  }, { threshold: 0.4 }).observe(log);
 
   /* ---------- tech stack: category highlight + physics ---------- */
   const pit = $('.pit'), cats = $$('.cat');
@@ -1111,20 +1243,6 @@ footer{padding:var(--pad) var(--gutter) 28px}
 
   /* ---------- contact: card zooms up, then the chat types itself ---------- */
   gsap.from('.contact', { scale: 0.9, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'top 40%', scrub: true } });
-  const msgs = $$('.msg'), replies = $('.replies'), typing = document.createElement('span');
-  typing.className = 'typing';
-  typing.innerHTML = '<i></i><i></i><i></i>';
-  gsap.set([...msgs, replies], { display: 'none' });
-  const chat = gsap.timeline({ paused: true });
-  msgs.forEach(m => chat
-    .call(() => m.before(typing))
-    .to({}, { duration: 0.75 })
-    .call(() => typing.remove())
-    .set(m, { display: '' })
-    .fromTo(m, { autoAlpha: 0, scale: 0.6, y: 10 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.45, ease: 'back.out(2)' }));
-  chat.set(replies, { display: '' }, '+=0.2')
-    .from('.reply', { autoAlpha: 0, x: 40, duration: 0.55, ease: 'expo.out', stagger: 0.1 });
-  ScrollTrigger.create({ trigger: '.phone', start: 'top 75%', once: true, onEnter: () => chat.play() });
 
   fontsReady.then(() => ScrollTrigger.refresh());
   addEventListener('load', () => ScrollTrigger.refresh());
