@@ -151,7 +151,7 @@ button{font:inherit;color:inherit}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:fixed;left:12px;top:-60px;z-index:99;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none}
 .skip:focus{top:12px}
-.motion .hero,.motion .nav-wrap,.motion .svc{visibility:hidden}
+.motion .hero,.motion .nav-wrap,.motion .sv-t{visibility:hidden}
 
 /* ---------- shared ---------- */
 .h2{font:700 clamp(34px,5.4vw,78px)/1.02 var(--display);letter-spacing:-.035em;margin:0}
@@ -230,16 +230,94 @@ button{font:inherit;color:inherit}
 /* ---------- services ---------- */
 .services{padding:var(--pad) var(--gutter) var(--sec);text-align:center}
 .services .h2{color:#45444F}
-.svc-cards{position:relative;display:flex;justify-content:center;gap:clamp(10px,1.6vw,24px);width:min(1140px,100%);margin:clamp(40px,6vw,72px) auto 0}
-.svc{position:relative;flex:1 1 0;min-width:0;max-width:264px;background:var(--ink);color:#fff;border-radius:24px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;rotate:var(--r);box-shadow:0 34px 50px -24px rgba(21,20,27,.6);transition:rotate .5s cubic-bezier(.2,.8,.2,1),translate .5s cubic-bezier(.2,.8,.2,1)}
-.svc:nth-child(1){--r:-7deg}.svc:nth-child(2){--r:3deg;translate:0 14px}.svc:nth-child(3){--r:-3deg}.svc:nth-child(4){--r:6deg;translate:0 10px}
-.svc:hover{rotate:0deg;translate:0 -12px}
-.disc{position:relative;width:78%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle at center,rgba(21,20,27,0) 0 4.5%,rgba(21,20,27,.6) 4.5% 6%),conic-gradient(from 200deg,var(--c1),var(--c2),var(--c1));animation:spin 18s linear infinite;animation-play-state:paused}
-.svc:hover .disc{animation-play-state:running}
-@keyframes spin{to{rotate:360deg}}
-.disc::after{content:"";position:absolute;inset:34%;background:var(--ink);clip-path:var(--shape)}
-.svc-label{display:block;width:calc(100% + 24px);margin:22px -12px 0;padding:11px 12px;background:linear-gradient(90deg,var(--c1),var(--c2));border-radius:12px;font:600 16px/1.2 var(--body);rotate:-2.5deg;box-shadow:0 10px 20px -8px rgba(0,0,0,.5)}
-.svc p{margin:16px 4px 0;font-size:14px;line-height:1.45;color:rgba(255,255,255,.72)}
+.sv{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px;width:min(1240px,100%);margin:clamp(36px,5vw,60px) auto 0;text-align:left}
+.sv-t{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:22px;min-height:340px;padding:clamp(22px,2.2vw,30px);border-radius:30px;background:linear-gradient(140deg,var(--c1),var(--c2));color:#fff;box-shadow:0 30px 60px -36px var(--c2);transition:translate .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.sv-t::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 60% at 100% 0%,rgba(255,255,255,.28),transparent 60%),radial-gradient(60% 50% at 0% 100%,rgba(0,0,0,.14),transparent 70%)}
+.sv-t:hover{translate:0 -6px;box-shadow:0 40px 70px -34px var(--c2)}
+.sv-app{grid-row:span 2}
+.sv-ai{grid-column:span 2;flex-direction:row;align-items:center}
+.sv-ai .sv-copy{flex:1}
+.sv-ai .sv-art{flex:1}
+.sv-tag{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);font-size:12.5px;font-weight:700}
+.sv-copy h3{margin:14px 0 0;font:800 clamp(22px,2.1vw,30px)/1.08 var(--display);letter-spacing:-.025em}
+.sv-copy p{margin:8px 0 0;max-width:36ch;font-size:15px;line-height:1.45;opacity:.9}
+.sv-gets{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.sv-gets li{padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.14);font-size:13px;font-weight:600}
+.sv-gets li::before{content:"✓ ";font-weight:800}
+.sv-art{position:relative;flex:1;display:grid;place-items:center;min-height:170px;transition:scale .5s cubic-bezier(.2,.8,.2,1)}
+.sv-t:hover .sv-art{scale:1.04}
+/* new apps: a phone that goes wireframe -> built -> live, with the matching week */
+.ph{position:relative;width:158px;height:306px;border-radius:34px;background:#fff;box-shadow:inset 0 0 0 5px #15141B,0 28px 54px -18px rgba(10,10,60,.55);overflow:hidden}
+.ph-notch{position:absolute;z-index:2;top:12px;left:50%;width:46px;height:9px;margin-left:-23px;border-radius:9px;background:#15141B}
+.ph-s{position:absolute;inset:5px;padding:28px 11px 12px;border-radius:29px;display:flex;flex-direction:column;gap:8px;opacity:0;animation:ph-cycle 9s ease-in-out infinite}
+.ph-s b{display:block;border-radius:11px}
+.s1{animation-delay:0s}.s2{animation-delay:3s}.s3{animation-delay:6s}
+@keyframes ph-cycle{0%{opacity:0;scale:.97}5%,30%{opacity:1;scale:1}36%,100%{opacity:0;scale:1.02}}
+.w-hero,.w-row,.w-btn{border:2px dashed #CFCDE0}
+.w-hero{height:88px}.w-row{height:28px}.w-row.s{width:65%}.w-btn{height:30px;margin-top:auto;border-radius:99px!important}
+.b-hero{height:88px;padding:14px 12px;background:linear-gradient(140deg,var(--c1),var(--c2))}
+.b-hero i{display:block;width:70%;height:9px;border-radius:9px;background:rgba(255,255,255,.85)}
+.b-hero i.s{width:45%;margin-top:7px;background:rgba(255,255,255,.5)}
+.b-row{display:flex!important;align-items:center;gap:8px;height:30px;padding:0 8px;background:#F3F2F8}
+.b-row i{width:16px;height:16px;border-radius:50%;background:linear-gradient(140deg,var(--c1),var(--c2))}
+.b-row span{flex:1;height:7px;border-radius:7px;background:#DAD8E6}
+.b-btn{height:30px;margin-top:auto;border-radius:99px!important;background:var(--ink)}
+.s3{align-items:center;justify-content:center;gap:6px;text-align:center}
+.l-check{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:linear-gradient(140deg,var(--c1),var(--c2));box-shadow:0 12px 24px -8px var(--c2)}
+.l-check svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.l-t{margin-top:8px;color:var(--ink);font:800 16px/1.1 var(--display)}
+.l-stars{color:#E8A100;font-size:13px;letter-spacing:2px}
+.l-stores{display:flex;gap:6px;margin-top:6px}
+.l-stores i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#F3F2F8;color:var(--ink)}
+.l-stores svg{width:14px;height:14px}
+.ph-step{position:absolute;left:0;bottom:16%;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 16px 30px -12px rgba(10,10,60,.45);opacity:0;animation:ph-step 9s cubic-bezier(.2,.8,.2,1) infinite}
+.t1{animation-delay:0s}.t2{animation-delay:3s}.t3{animation-delay:6s}
+@keyframes ph-step{0%{opacity:0;translate:-10px 10px}6%,30%{opacity:1;translate:0 0}36%,100%{opacity:0;translate:0 -10px}}
+.ph-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(140deg,var(--c1),var(--c2))}
+.ph-ic svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ph-step b{display:block;font-size:14px}
+.ph-step small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap}
+/* ai: chat that answers itself */
+.m-chat{display:flex;flex-direction:column;gap:10px;width:min(320px,100%);padding:16px;border-radius:22px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.m-b{max-width:88%;padding:10px 14px;border-radius:16px;font-size:13.5px;line-height:1.35}
+.m-user{align-self:flex-end;border-bottom-right-radius:5px;background:#fff;color:var(--ink);font-weight:600;animation:sv-user 7s infinite}
+.m-slot{position:relative;min-height:58px}
+.m-dots,.m-ai{position:absolute;left:0;top:0;border-bottom-left-radius:5px;background:rgba(0,0,0,.22)}
+.m-dots{display:flex;gap:4px;padding:14px;animation:sv-dots 7s infinite}
+.m-dots i{width:7px;height:7px;border-radius:50%;background:#fff;animation:sv-bounce 1s infinite}
+.m-dots i:nth-child(2){animation-delay:.15s}.m-dots i:nth-child(3){animation-delay:.3s}
+.m-ai{font-weight:600;animation:sv-ai 7s infinite}
+@keyframes sv-user{0%,4%{opacity:0;translate:0 10px}10%,90%{opacity:1;translate:0}96%,100%{opacity:0}}
+@keyframes sv-dots{0%,14%{opacity:0}18%,40%{opacity:1}44%,100%{opacity:0}}
+@keyframes sv-ai{0%,42%{opacity:0;translate:0 10px}48%,90%{opacity:1;translate:0}96%,100%{opacity:0}}
+@keyframes sv-bounce{0%,60%,100%{translate:0 0}30%{translate:0 -5px}}
+/* marketplaces: a deck of feature cards, one after another */
+.deck{position:relative;isolation:isolate;width:min(300px,100%);height:74px}
+.deck::before,.deck::after{content:"";position:absolute;z-index:-1;left:7%;right:7%;bottom:-9px;height:100%;border-radius:18px;background:rgba(255,255,255,.4)}
+.deck::after{left:14%;right:14%;bottom:-18px;background:rgba(255,255,255,.22)}
+.dk{position:absolute;inset:0;display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 18px 34px -16px rgba(0,0,0,.45);opacity:0;animation:dk 13.2s cubic-bezier(.2,.8,.2,1) infinite;animation-delay:calc(var(--i) * 2.2s)}
+@keyframes dk{0%{opacity:0;translate:0 26px;scale:.94}4%,14%{opacity:1;translate:0 0;scale:1}18%,100%{opacity:0;translate:0 -24px;scale:.96}}
+.dk-ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,var(--c1),var(--c2))}
+.dk-ic svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dk-t{min-width:0}
+.dk-t b{display:block;font-size:14px;white-space:nowrap}
+.dk-t small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.dk em{margin-left:auto;font-style:normal;font-size:14px;font-weight:800;color:var(--c2)}
+.dk em.ok{color:#12B886}
+.dk em.pill{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c1);color:#fff;font-size:12px}
+.m-live{width:8px;height:8px;border-radius:50%;background:#FF3B5C;animation:sv-live 1.4s infinite}
+@keyframes sv-live{50%{opacity:.25}}
+
+.m-dash{width:min(250px,100%);padding:14px;border-radius:18px;background:#fff;box-shadow:0 18px 34px -16px rgba(0,0,0,.45)}
+.m-stats{display:flex;gap:8px}
+.m-stats i{flex:1;height:26px;border-radius:8px;background:#F1EFF7}
+.m-stats i:first-child{background:color-mix(in srgb,var(--c1) 30%,#fff)}
+.m-bars{display:flex;align-items:flex-end;gap:7px;height:84px;margin-top:12px}
+.m-bars i{flex:1;height:var(--h);border-radius:5px 5px 2px 2px;background:linear-gradient(var(--c1),var(--c2));transform-origin:bottom;animation:sv-grow 3.2s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes sv-grow{0%,100%{scale:1 .35}50%{scale:1 1}}
+.sv.paused *{animation-play-state:paused}
+.still .m-dots,.still .dk:not(:first-child),.still .ph-s:not(.s3),.still .ph-step:not(.t3){display:none}
+.still .dk:first-child,.still .s3,.still .t3{opacity:1}
 
 /* ---------- archive ---------- */
 .archive{position:relative;height:100svh;overflow:hidden;background:var(--paper)}
@@ -262,7 +340,7 @@ button{font:inherit;color:inherit}
 /* ---------- dark block: stack + work ---------- */
 .dark{position:relative;background:radial-gradient(70% 40% at 50% 0%,#2A2170 0%,rgba(42,33,112,0) 70%),var(--night);color:#fff;border-radius:var(--round);margin-inline:clamp(6px,1vw,14px);overflow:clip}
 .dark .lead{color:rgba(255,255,255,.68)}
-.stack{padding:calc(var(--sec) + 40px) var(--gutter) 0;text-align:center}
+.stack{padding:0 var(--gutter) calc(var(--sec) + 20px);text-align:center}
 .flow{--dur:7s;position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;width:min(1240px,100%);margin:48px auto 0;padding:0;list-style:none;text-align:left;counter-reset:none}
 .flow::before,.flow::after{content:"";position:absolute;top:21px;left:22px;right:22px;height:2px;border-radius:2px}
 .flow::before{background:rgba(255,255,255,.12)}
@@ -477,10 +555,12 @@ footer{padding:var(--pad) var(--gutter) 28px}
   .contact-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
+  .sv{grid-template-columns:1fr 1fr}
+  .sv-app{grid-row:auto;grid-column:span 2}
+  .sv-app,.sv-ai{flex-direction:row;align-items:center}
+  .sv-app .sv-copy,.sv-ai .sv-copy,.sv-app .sv-art,.sv-ai .sv-art{flex:1}
   .flow{grid-template-columns:repeat(3,1fr);row-gap:36px}
   .flow::before,.flow::after{display:none}
-  .svc-cards{flex-wrap:wrap;gap:16px}
-  .svc{flex:0 0 calc(50% - 8px);max-width:300px}
   .sticker{position:static;rotate:none;width:auto}
   .stickers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:36px}
   .bento{grid-template-columns:1fr 1fr}
@@ -511,10 +591,12 @@ footer{padding:var(--pad) var(--gutter) 28px}
   .about-text{font-size:clamp(22px,6vw,28px)}
   .stickers{grid-template-columns:1fr}
   .sticker{padding:10px 14px}
-  .svc-cards{gap:10px}
-  .svc{flex-basis:calc(50% - 5px);padding:14px 10px 16px;border-radius:18px}
-  .svc-label{font-size:13px;padding:8px;margin-top:14px;width:calc(100% + 12px);margin-inline:-6px}
-  .svc p{font-size:12.5px;margin-top:10px}
+  .sv{grid-template-columns:1fr}
+  .sv-app,.sv-ai{grid-row:auto;grid-column:auto}
+  .sv-app,.sv-ai{flex-direction:column;align-items:stretch}
+  .sv-t{min-height:0}
+  .ph{width:140px;height:272px}
+  .ph-step{bottom:6%}
   .app,.app.wide{min-height:0;padding-bottom:0}
   .app-copy,.app.wide .app-copy{max-width:none}
   .app-phones,.app.wide .app-phones{position:relative;right:auto;bottom:auto;width:100%;height:300px;margin-top:28px;margin-bottom:-60px}
@@ -592,7 +674,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
     <div class="hero-side">
       <span class="status">Accepting new projects</span>
       <p class="hero-mvp">Idea to MVP in 2–4 weeks</p>
-      <p class="hero-trust"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 6 client reviews · one client hired me for 3 apps</p>
+      <p class="hero-trust"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 client rating · one client hired me for 3 apps</p>
       <div class="hero-ctas">
         <a href="#work" class="btn btn-ghost">See the work first</a>
         <a href="#contact" class="btn btn-volt magnet">Let's build your app <span class="btn-ic"><svg><use href="#i-arrow"/></svg></span></a>
@@ -617,13 +699,71 @@ footer{padding:var(--pad) var(--gutter) 28px}
 
   <!-- ============ SERVICES ============ -->
   <section class="services" id="services">
-    <h2 class="h2">What I can help you with?</h2>
-    <p class="lead">One developer, idea to MVP in 2–4 weeks.</p>
-    <div class="svc-cards">
-      <article class="svc" style="--c1:#00C2FF;--c2:#4B4BFF;--shape:circle(50%)"><div class="disc"></div><h3 class="svc-label">Mobile apps</h3><p>Flutter apps for Android and iOS on Firebase or Supabase, built properly, not duct-taped together.</p></article>
-      <article class="svc" style="--c1:#00E0B0;--c2:#16A34A;--shape:inset(6% round 8%)"><div class="disc"></div><h3 class="svc-label">AI features</h3><p>Actual intelligence, not just buzzwords on a slide.</p></article>
-      <article class="svc" style="--c1:#FF4FA3;--c2:#8A4DFF;--shape:polygon(50% 4%,100% 92%,0 92%)"><div class="disc"></div><h3 class="svc-label">UI / UX design</h3><p>Wireframes and UI first, so we agree on the look before a single line of code exists.</p></article>
-      <article class="svc" style="--c1:#FFC53D;--c2:#FF6A2B;--shape:polygon(50% 0,100% 50%,50% 100%,0 50%)"><div class="disc"></div><h3 class="svc-label">Store launch</h3><p>Play Store, App Store, and support after. I don't disappear the moment it ships.</p></article>
+    <h2 class="h2">What I can build for you</h2>
+    <p class="lead">Pick what you need. Every project includes design, testing and launch.</p>
+    <div class="sv">
+      <article class="sv-t sv-app" style="--c1:#2F8BFF;--c2:#5B3DF5">
+        <div class="sv-copy">
+          <span class="sv-tag">2–4 weeks · from $700</span>
+          <h3>New apps, start to finish</h3>
+          <p>Designed, built and published on both stores, by one person.</p>
+          <ul class="sv-gets"><li>Figma design</li><li>Android &amp; iOS</li><li>Backend &amp; push</li><li>Store launch</li></ul>
+        </div>
+        <div class="sv-art" aria-hidden="true">
+          <div class="ph">
+            <i class="ph-notch"></i>
+            <div class="ph-s s1"><b class="w-hero"></b><b class="w-row"></b><b class="w-row"></b><b class="w-row s"></b><b class="w-btn"></b></div>
+            <div class="ph-s s2"><b class="b-hero"><i></i><i class="s"></i></b><b class="b-row"><i></i><span></span></b><b class="b-row"><i></i><span></span></b><b class="b-row"><i></i><span></span></b><b class="b-btn"></b></div>
+            <div class="ph-s s3"><span class="l-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b class="l-t">You're live</b><span class="l-stars">★★★★★</span><span class="l-stores"><i><svg><use href="#i-play"/></svg></i><i><svg><use href="#i-apple"/></svg></i></span></div>
+          </div>
+          <div class="ph-step t1"><span class="ph-ic"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span><b>Week 1</b><small>Design approved</small></span></div>
+          <div class="ph-step t2"><span class="ph-ic"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></span><span><b>Week 2–3</b><small>App built &amp; tested</small></span></div>
+          <div class="ph-step t3"><span class="ph-ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span><b>Week 4</b><small>Live on both stores</small></span></div>
+        </div>
+      </article>
+      <article class="sv-t sv-ai" style="--c1:#00C98D;--c2:#0E8F6E">
+        <div class="sv-copy">
+          <span class="sv-tag">New or existing apps</span>
+          <h3>AI features that get used</h3>
+          <p>Make your app smarter in ways users actually notice.</p>
+          <ul class="sv-gets"><li>AI chat &amp; assistants</li><li>Personalised results</li><li>Document generation</li><li>Gemini &amp; Vertex AI</li></ul>
+        </div>
+        <div class="sv-art" aria-hidden="true">
+          <div class="m-chat">
+            <span class="m-b m-user">Plan my week around my goals</span>
+            <span class="m-slot"><span class="m-b m-dots"><i></i><i></i><i></i></span><span class="m-b m-ai">✦ Done. 5 focus blocks added to your week.</span></span>
+          </div>
+        </div>
+      </article>
+      <article class="sv-t sv-pay" style="--c1:#FF4FA3;--c2:#7B3DF5">
+        <div class="sv-copy">
+          <span class="sv-tag">The hard stuff, done</span>
+          <h3>Marketplaces &amp; payments</h3>
+          <p>Apps where people pay, book, call and track, all in one place.</p>
+          <ul class="sv-gets"><li>Payments &amp; wallets</li><li>Video calls</li><li>Live tracking</li><li>Bookings</li></ul>
+        </div>
+        <div class="sv-art" aria-hidden="true">
+          <div class="deck">
+            <div class="dk" style="--i:0"><span class="dk-ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg></span><span class="dk-t"><b>Payment received</b><small>Wallet · just now</small></span><em class="ok">+₹240</em></div>
+            <div class="dk" style="--i:1"><span class="dk-ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg></span><span class="dk-t"><b>Video consultation</b><small><i class="m-live"></i>Live · ₹15/min</small></span><em class="">04:32</em></div>
+            <div class="dk" style="--i:2"><span class="dk-ic"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5a7 7 0 0 0-14 0C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="dk-t"><b>Order on the way</b><small>Arriving in 12 min</small></span><em class="">Track</em></div>
+            <div class="dk" style="--i:3"><span class="dk-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="dk-t"><b>Booking confirmed</b><small>Tomorrow, 4:30 PM</small></span><em class="ok">✓</em></div>
+            <div class="dk" style="--i:4"><span class="dk-ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></span><span class="dk-t"><b>Subscription renewed</b><small>Pro plan · monthly</small></span><em class="">₹499</em></div>
+            <div class="dk" style="--i:5"><span class="dk-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="dk-t"><b>New message</b><small>“Can we talk at 6?”</small></span><em class="pill">2</em></div>
+          </div>
+        </div>
+      </article>
+      <article class="sv-t sv-web" style="--c1:#FFB627;--c2:#FF5E2B">
+        <div class="sv-copy">
+          <span class="sv-tag">Web, desktop, tablet</span>
+          <h3>Web apps &amp; dashboards</h3>
+          <p>Admin panels and web apps on the same backend as your app.</p>
+          <ul class="sv-gets"><li>Admin panels</li><li>Partner dashboards</li><li>Installable web apps</li></ul>
+        </div>
+        <div class="sv-art" aria-hidden="true">
+          <div class="m-dash"><span class="m-stats"><i></i><i></i><i></i></span><span class="m-bars"><i style="--h:55%;--d:0s"></i><i style="--h:80%;--d:0.15s"></i><i style="--h:40%;--d:0.3s"></i><i style="--h:95%;--d:0.44999999999999996s"></i><i style="--h:65%;--d:0.6s"></i><i style="--h:75%;--d:0.75s"></i><i style="--h:50%;--d:0.8999999999999999s"></i></span></div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -678,51 +818,6 @@ footer{padding:var(--pad) var(--gutter) 28px}
   </div>
 
   <div class="dark">
-    <!-- ============ TECH STACK ============ -->
-    <section class="stack" id="stack">
-      <h2 class="h2">Tech stack</h2>
-      <p class="lead">From first sketch to the app store, this is what your app gets built with.</p>
-      <ol class="flow">
-        <li class="fs" data-cat="design" style="--i:0">
-          <span class="fs-node" aria-hidden="true">01</span>
-          <h3>Design</h3>
-          <p>Screens agreed before any code.</p>
-          <ul><li><img src="assets/tools/figma.svg" alt="" loading="lazy">Figma</li><li><i aria-hidden="true">L</i>Lottie</li></ul>
-        </li>
-        <li class="fs" data-cat="mobile" style="--i:1">
-          <span class="fs-node" aria-hidden="true">02</span>
-          <h3>Build</h3>
-          <p>One codebase, Android and iOS.</p>
-          <ul><li><img src="assets/tools/flutter.svg" alt="" loading="lazy">Flutter</li><li><img src="assets/tools/dart.svg" alt="" loading="lazy">Dart</li><li><img src="assets/tools/react.svg" alt="" loading="lazy">React Native</li><li><i aria-hidden="true">R</i>Riverpod</li><li><img src="assets/tools/androidstudio.svg" alt="" loading="lazy">Android Studio</li><li><img src="assets/tools/xcode.svg" alt="" loading="lazy">Xcode</li></ul>
-        </li>
-        <li class="fs" data-cat="data" style="--i:2">
-          <span class="fs-node" aria-hidden="true">03</span>
-          <h3>Backend</h3>
-          <p>Logins, data, storage, push.</p>
-          <ul><li><img src="assets/tools/firebase.svg" alt="" loading="lazy">Firebase</li><li><img src="assets/tools/supabase.svg" alt="" loading="lazy">Supabase</li><li><img src="assets/tools/nodedotjs.svg" alt="" loading="lazy">Node.js</li><li><img src="assets/tools/python.svg" alt="" loading="lazy">Python</li><li><img src="assets/tools/postgresql.svg" alt="" loading="lazy">SQL</li><li><img src="assets/tools/sqlite.svg" alt="" loading="lazy">SQLite</li><li><i aria-hidden="true">{ }</i>REST APIs</li></ul>
-        </li>
-        <li class="fs" data-cat="ai" style="--i:3">
-          <span class="fs-node" aria-hidden="true">04</span>
-          <h3>AI</h3>
-          <p>Real features, not a demo.</p>
-          <ul><li><img src="assets/tools/googlegemini.svg" alt="" loading="lazy">Gemini</li><li><img src="assets/tools/googlecloud.svg" alt="" loading="lazy">Vertex AI</li><li><i aria-hidden="true">✦</i>AI APIs</li></ul>
-        </li>
-        <li class="fs" data-cat="int" style="--i:4">
-          <span class="fs-node" aria-hidden="true">05</span>
-          <h3>Payments</h3>
-          <p>Subscriptions, wallets, calls.</p>
-          <ul><li><img src="assets/tools/stripe.svg" alt="" loading="lazy">Stripe</li><li><img src="assets/tools/razorpay.svg" alt="" loading="lazy">Razorpay</li><li><i aria-hidden="true">$</i>RevenueCat</li><li><img src="assets/tools/googleadmob.svg" alt="" loading="lazy">AdMob</li><li><img src="assets/tools/agora.svg" alt="" loading="lazy">Agora</li></ul>
-        </li>
-        <li class="fs" data-cat="ship" style="--i:5">
-          <span class="fs-node" aria-hidden="true">06</span>
-          <h3>Ship</h3>
-          <p>Tested and live on the stores.</p>
-          <ul><li><img src="assets/tools/googleplay.svg" alt="" loading="lazy">Google Play</li><li><img src="assets/tools/appstore.svg" alt="" loading="lazy">App Store</li><li><img src="assets/tools/codemagic.svg" alt="" loading="lazy">Codemagic</li><li><img src="assets/tools/githubactions.svg" alt="" loading="lazy">CI / CD</li><li><img src="assets/tools/github.svg" alt="" loading="lazy">GitHub</li><li><img src="assets/tools/git.svg" alt="" loading="lazy">Git</li><li><i aria-hidden="true">✓</i>Testing</li></ul>
-        </li>
-      </ol>
-      <p class="stack-hint">30 tools, one pipeline. Every one has shipped a real app.</p>
-    </section>
-
     <!-- ============ WORK ============ -->
     <section class="work" id="work" aria-labelledby="work-title">
       <div class="work-head"><h2 class="work-big" id="work-title">Seven flagship builds</h2></div>
@@ -854,6 +949,51 @@ footer{padding:var(--pad) var(--gutter) 28px}
         </article>
       </div>
     </section>
+
+    <!-- ============ TECH STACK ============ -->
+    <section class="stack" id="stack">
+      <h2 class="h2">Tech stack</h2>
+      <p class="lead">From first sketch to the app store, this is what your app gets built with.</p>
+      <ol class="flow">
+        <li class="fs" data-cat="design" style="--i:0">
+          <span class="fs-node" aria-hidden="true">01</span>
+          <h3>Design</h3>
+          <p>Screens agreed before any code.</p>
+          <ul><li><img src="assets/tools/figma.svg" alt="" loading="lazy">Figma</li><li><i aria-hidden="true">L</i>Lottie</li></ul>
+        </li>
+        <li class="fs" data-cat="mobile" style="--i:1">
+          <span class="fs-node" aria-hidden="true">02</span>
+          <h3>Build</h3>
+          <p>One codebase, Android and iOS.</p>
+          <ul><li><img src="assets/tools/flutter.svg" alt="" loading="lazy">Flutter</li><li><img src="assets/tools/dart.svg" alt="" loading="lazy">Dart</li><li><img src="assets/tools/react.svg" alt="" loading="lazy">React Native</li><li><i aria-hidden="true">R</i>Riverpod</li><li><img src="assets/tools/androidstudio.svg" alt="" loading="lazy">Android Studio</li><li><img src="assets/tools/xcode.svg" alt="" loading="lazy">Xcode</li></ul>
+        </li>
+        <li class="fs" data-cat="data" style="--i:2">
+          <span class="fs-node" aria-hidden="true">03</span>
+          <h3>Backend</h3>
+          <p>Logins, data, storage, push.</p>
+          <ul><li><img src="assets/tools/firebase.svg" alt="" loading="lazy">Firebase</li><li><img src="assets/tools/supabase.svg" alt="" loading="lazy">Supabase</li><li><img src="assets/tools/nodedotjs.svg" alt="" loading="lazy">Node.js</li><li><img src="assets/tools/python.svg" alt="" loading="lazy">Python</li><li><img src="assets/tools/postgresql.svg" alt="" loading="lazy">SQL</li><li><img src="assets/tools/sqlite.svg" alt="" loading="lazy">SQLite</li><li><i aria-hidden="true">{ }</i>REST APIs</li></ul>
+        </li>
+        <li class="fs" data-cat="ai" style="--i:3">
+          <span class="fs-node" aria-hidden="true">04</span>
+          <h3>AI</h3>
+          <p>Real features, not a demo.</p>
+          <ul><li><img src="assets/tools/googlegemini.svg" alt="" loading="lazy">Gemini</li><li><img src="assets/tools/googlecloud.svg" alt="" loading="lazy">Vertex AI</li><li><i aria-hidden="true">✦</i>AI APIs</li></ul>
+        </li>
+        <li class="fs" data-cat="int" style="--i:4">
+          <span class="fs-node" aria-hidden="true">05</span>
+          <h3>Payments</h3>
+          <p>Subscriptions, wallets, calls.</p>
+          <ul><li><img src="assets/tools/stripe.svg" alt="" loading="lazy">Stripe</li><li><img src="assets/tools/razorpay.svg" alt="" loading="lazy">Razorpay</li><li><i aria-hidden="true">$</i>RevenueCat</li><li><img src="assets/tools/googleadmob.svg" alt="" loading="lazy">AdMob</li><li><img src="assets/tools/agora.svg" alt="" loading="lazy">Agora</li></ul>
+        </li>
+        <li class="fs" data-cat="ship" style="--i:5">
+          <span class="fs-node" aria-hidden="true">06</span>
+          <h3>Ship</h3>
+          <p>Tested and live on the stores.</p>
+          <ul><li><img src="assets/tools/googleplay.svg" alt="" loading="lazy">Google Play</li><li><img src="assets/tools/appstore.svg" alt="" loading="lazy">App Store</li><li><img src="assets/tools/codemagic.svg" alt="" loading="lazy">Codemagic</li><li><img src="assets/tools/githubactions.svg" alt="" loading="lazy">CI / CD</li><li><img src="assets/tools/github.svg" alt="" loading="lazy">GitHub</li><li><img src="assets/tools/git.svg" alt="" loading="lazy">Git</li><li><i aria-hidden="true">✓</i>Testing</li></ul>
+        </li>
+      </ol>
+      <p class="stack-hint">30 tools, one pipeline. Every one has shipped a real app.</p>
+    </section>
   </div>
 
   <!-- ============ WHY ME ============ -->
@@ -867,7 +1007,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
       <div class="stat s-volt"><div class="stat-num"><span data-count="50">50</span>+</div><div class="stat-cap"><b>Apps built</b><span>Across freelance &amp; client work</span></div></div>
       <div class="stat"><div class="stat-num">2–4</div><div class="stat-cap"><b>Weeks to MVP</b><span>Idea to installable</span></div></div>
       <div class="stat"><div class="stat-num"><span data-count="100">100</span>%</div><div class="stat-cap"><b>Solo built</b><span>Design, code, ship</span></div></div>
-      <div class="stat s-ink"><div class="stat-num"><span data-count="5" data-dec="1">5.0</span></div><div class="stat-cap"><b>Client rating</b><span>From 6 client reviews, linked below</span></div></div>
+      <div class="stat s-ink"><div class="stat-num"><span data-count="5" data-dec="1">5.0</span></div><div class="stat-cap"><b>Client rating</b><span>Every review is linked below</span></div></div>
       <ul class="reasons">
         <li><span class="r-ic" aria-hidden="true">🧾</span><div><b>Fixed quote upfront</b><span>You know the full price before work starts. No surprise invoices</span></div></li>
         <li><span class="r-ic" aria-hidden="true">📱</span><div><b>Progress you can tap</b><span>A test build on your phone every week, not a big reveal at the end</span></div></li>
@@ -1216,17 +1356,10 @@ footer{padding:var(--pad) var(--gutter) 28px}
   $$('.pic', text).forEach(p => about.from(p, { scale: 0, rotation: -25, duration: 0.3, ease: 'back.out(2)' }, words.indexOf(p) * 0.1));
   if (pinAbout) about.from('.sticker', { scale: 1.8, autoAlpha: 0, rotation: i => [-30, 25, -20, 30][i], duration: 0.4, ease: 'back.out(1.6)', stagger: words.length * 0.1 / 5 }, 0.3);
 
-  /* ---------- services: cards deal out of one stack ---------- */
-  // fromTo with explicit end values: a from() re-measured mid-scroll (fonts/images loading) records the
-  // half-dealt position as "final" and the cards jump and replay.
-  gsap.fromTo('.svc', {
-    x: (i, el) => el.parentElement.clientWidth / 2 - (el.offsetLeft + el.offsetWidth / 2),
-    y: (i, el) => el.parentElement.clientHeight / 2 - (el.offsetTop + el.offsetHeight / 2) + 120,
-    rotation: i => [-18, 9, -6, 14][i],
-    scale: 0.85, autoAlpha: 0,
-  }, {
-    x: 0, y: 0, rotation: 0, scale: 1, autoAlpha: 1, ease: 'power2.out', stagger: 0.04,
-    scrollTrigger: { trigger: '.svc-cards', start: 'top 92%', end: 'center 58%', scrub: 0.8, invalidateOnRefresh: true }
+  /* ---------- services: tiles rise in one after another ---------- */
+  gsap.fromTo('.sv-t', { y: 60, autoAlpha: 0 }, {
+    y: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out', stagger: 0.1,
+    scrollTrigger: { trigger: '.sv', start: 'top 85%' }
   });
 
   /* ---------- archive: screens fly past the headline ---------- */
@@ -1288,7 +1421,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
 
   // Looping animations pause while off-screen, so older phones don't animate what nobody sees.
   const offscreen = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting)));
-  $$('.hero, .ribbons, .rows, .flow').forEach(el => offscreen.observe(el));
+  $$('.hero, .ribbons, .rows, .flow, .sv').forEach(el => offscreen.observe(el));
   const flow = $('.flow'), flowH = () => flow.style.setProperty('--flow-h', flow.offsetHeight + 'px');
   flowH(); addEventListener('resize', flowH);
 
