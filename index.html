@@ -267,12 +267,16 @@ button{font:inherit;color:inherit}
 .sticker b{display:block;font-size:12px;font-weight:600;color:var(--muted)}
 .sticker div span{display:block;margin-top:2px;font-size:15px;font-weight:600;color:var(--ink)}
 .sticker .price{color:var(--volt)}
-.cur,.sticker .go{flex:none;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:color-mix(in srgb,var(--volt) 12%,transparent);color:var(--volt);font:700 14px/1 var(--body);cursor:pointer;transition:background .2s,color .2s}
-.cur:hover,.talk:hover .go{background:var(--volt);color:#fff}
+.sticker .go{flex:none;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:color-mix(in srgb,var(--volt) 12%,transparent);color:var(--volt);font:700 14px/1 var(--body);cursor:pointer;transition:background .2s,color .2s}
+.sticker .go:hover{background:var(--volt);color:#fff}
+.acts{flex:none;display:flex;gap:6px}
+.sticker .cur-toggle{flex:none;min-width:0;display:flex;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--volt) 10%,transparent)}
+.cur-toggle button{width:30px;height:28px;border:0;border-radius:999px;background:none;color:var(--volt);font:700 14px/1 var(--body);cursor:pointer;transition:background .2s,color .2s}
+.cur-toggle button[aria-pressed="true"]{background:var(--volt);color:#fff;box-shadow:0 4px 10px -4px var(--volt)}
+.sticker .go{text-decoration:none}
 .sticker .go svg{width:14px;height:14px}
-.talk{text-decoration:none;color:inherit;transition:translate .25s}
-.talk:hover{translate:0 -4px}
 .s1{top:13%;left:5%;--r:-6deg}.s2{top:16%;right:6%;--r:5deg}.s3{bottom:13%;left:9%;--r:4deg}.s4{bottom:15%;right:8%;--r:-5deg}
+.s3,.s4{width:300px}
 
 /* ---------- services ---------- */
 .services{padding:var(--pad) var(--gutter) var(--sec);text-align:center}
@@ -298,7 +302,7 @@ button{font:inherit;color:inherit}
 .ph-notch{position:absolute;z-index:2;top:12px;left:50%;width:46px;height:9px;margin-left:-23px;border-radius:9px;background:#15141B}
 .ph-s{position:absolute;inset:5px;padding:28px 11px 12px;border-radius:29px;display:flex;flex-direction:column;gap:8px;opacity:0;animation:ph-cycle 9s ease-in-out infinite}
 .ph-s b{display:block;border-radius:11px}
-.s1{animation-delay:0s}.s2{animation-delay:3s}.s3{animation-delay:6s}
+.st1{animation-delay:0s}.st2{animation-delay:3s}.st3{animation-delay:6s}
 @keyframes ph-cycle{0%{opacity:0;scale:.97}5%,30%{opacity:1;scale:1}36%,100%{opacity:0;scale:1.02}}
 .w-hero,.w-row,.w-btn{border:2px dashed #CFCDE0}
 .w-hero{height:88px}.w-row{height:28px}.w-row.s{width:65%}.w-btn{height:30px;margin-top:auto;border-radius:99px!important}
@@ -309,7 +313,7 @@ button{font:inherit;color:inherit}
 .b-row i{width:16px;height:16px;border-radius:50%;background:linear-gradient(140deg,var(--c1),var(--c2))}
 .b-row span{flex:1;height:7px;border-radius:7px;background:#DAD8E6}
 .b-btn{height:30px;margin-top:auto;border-radius:99px!important;background:var(--ink)}
-.s3{align-items:center;justify-content:center;gap:6px;text-align:center}
+.st3{align-items:center;justify-content:center;gap:6px;text-align:center}
 .l-check{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:linear-gradient(140deg,var(--c1),var(--c2));box-shadow:0 12px 24px -8px var(--c2)}
 .l-check svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .l-t{margin-top:8px;color:var(--ink);font:800 16px/1.1 var(--display)}
@@ -363,8 +367,8 @@ button{font:inherit;color:inherit}
 .m-bars i{flex:1;height:var(--h);border-radius:5px 5px 2px 2px;background:linear-gradient(var(--c1),var(--c2));transform-origin:bottom;animation:sv-grow 3.2s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes sv-grow{0%,100%{scale:1 .35}50%{scale:1 1}}
 .sv.paused *{animation-play-state:paused}
-.still .m-dots,.still .dk:not(:first-child),.still .ph-s:not(.s3),.still .ph-step:not(.t3){display:none}
-.still .dk:first-child,.still .s3,.still .t3{opacity:1}
+.still .m-dots,.still .dk:not(:first-child),.still .ph-s:not(.st3),.still .ph-step:not(.t3){display:none}
+.still .dk:first-child,.still .st3,.still .t3{opacity:1}
 
 /* ---------- archive ---------- */
 .archive{position:relative;isolation:isolate;display:grid;place-items:center;height:clamp(560px,92vh,860px);overflow:hidden;background:var(--paper)}
@@ -760,8 +764,8 @@ footer{padding:var(--pad) var(--gutter) 28px}
       <div class="stickers">
         <div class="sticker s1"><span class="em" aria-hidden="true">📍</span><div><b>Location</b><span>Bhubaneswar, India</span></div></div>
         <div class="sticker s2"><span class="em" aria-hidden="true">🎓</span><div><b>Education</b><span>Masters in Computer Application</span></div></div>
-        <div class="sticker s3"><span class="em" aria-hidden="true">💰</span><div><b>Projects start from</b><span class="price" data-usd="$700" data-inr="₹45k">$700</span></div><button type="button" class="cur" aria-label="Show price in rupees">₹</button></div>
-        <a class="sticker s4 talk" href="#contact"><span class="em" aria-hidden="true">💬</span><div><b>Got an idea?</b><span>Start a conversation</span></div><span class="go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+        <div class="sticker s3"><span class="em" aria-hidden="true">💰</span><div><b>Projects start from</b><span class="price" data-usd="$700" data-inr="₹45k">$700</span></div><div class="cur-toggle" role="group" aria-label="Show price in"><button type="button" data-cur="usd" aria-pressed="true" aria-label="US dollars">$</button><button type="button" data-cur="inr" aria-pressed="false" aria-label="Indian rupees">₹</button></div></div>
+        <div class="sticker s4"><span class="em" aria-hidden="true">💬</span><div><b>Got an idea?</b><span>Start a conversation</span></div><span class="acts"><a class="go" href="mailto:hello@soumitsahu.com" aria-label="Email Soumit"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></g></svg></a><a class="go" href="#contact" aria-label="Go to contact"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></span></div>
       </div>
       <a href="#work" class="btn btn-ghost">Meet the apps</a>
     </div>
@@ -782,9 +786,9 @@ footer{padding:var(--pad) var(--gutter) 28px}
         <div class="sv-art" aria-hidden="true">
           <div class="ph">
             <i class="ph-notch"></i>
-            <div class="ph-s s1"><b class="w-hero"></b><b class="w-row"></b><b class="w-row"></b><b class="w-row s"></b><b class="w-btn"></b></div>
-            <div class="ph-s s2"><b class="b-hero"><i></i><i class="s"></i></b><b class="b-row"><i></i><span></span></b><b class="b-row"><i></i><span></span></b><b class="b-row"><i></i><span></span></b><b class="b-btn"></b></div>
-            <div class="ph-s s3"><span class="l-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b class="l-t">You're live</b><span class="l-stars">★★★★★</span><span class="l-stores"><i><svg><use href="#i-play"/></svg></i><i><svg><use href="#i-apple"/></svg></i></span></div>
+            <div class="ph-s st1"><b class="w-hero"></b><b class="w-row"></b><b class="w-row"></b><b class="w-row s"></b><b class="w-btn"></b></div>
+            <div class="ph-s st2"><b class="b-hero"><i></i><i class="s"></i></b><b class="b-row"><i></i><span></span></b><b class="b-row"><i></i><span></span></b><b class="b-row"><i></i><span></span></b><b class="b-btn"></b></div>
+            <div class="ph-s st3"><span class="l-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b class="l-t">You're live</b><span class="l-stars">★★★★★</span><span class="l-stores"><i><svg><use href="#i-play"/></svg></i><i><svg><use href="#i-apple"/></svg></i></span></div>
           </div>
           <div class="ph-step t1"><span class="ph-ic"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span><b>Week 1</b><small>Design approved</small></span></div>
           <div class="ph-step t2"><span class="ph-ic"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></span><span><b>Week 2–3</b><small>App built &amp; tested</small></span></div>
@@ -1186,12 +1190,11 @@ footer{padding:var(--pad) var(--gutter) 28px}
     track.scrollBy({ left: (b.classList.contains('next') ? 1 : -1) * track.clientWidth * 0.6, behavior: 'smooth' })));
 
   /* ---------- copy email ---------- */
-  $('.cur').addEventListener('click', e => {
-    const price = $('.price'), toInr = price.textContent === price.dataset.usd;
-    price.textContent = toInr ? price.dataset.inr : price.dataset.usd;
-    e.currentTarget.textContent = toInr ? '$' : '₹';
-    e.currentTarget.setAttribute('aria-label', toInr ? 'Show price in dollars' : 'Show price in rupees');
-  });
+  $$('.cur-toggle button').forEach(btn => btn.addEventListener('click', () => {
+    const price = $('.price');
+    price.textContent = price.dataset[btn.dataset.cur];
+    $$('.cur-toggle button').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+  }));
   $('.mc-copy').addEventListener('click', async e => {
     const btn = e.currentTarget;
     try { await navigator.clipboard.writeText(btn.dataset.email); } catch { location.href = 'mailto:' + btn.dataset.email; return; }
