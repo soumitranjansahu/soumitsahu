@@ -216,6 +216,12 @@ button{font:inherit;color:inherit}
 .sticker .em{font-size:24px}
 .sticker b{display:block;font-weight:600}
 .sticker div span{color:var(--muted)}
+.sticker .price{display:block;margin-top:2px;font:800 20px/1.1 var(--display);letter-spacing:-.02em;color:var(--volt)}
+.cur,.sticker .go{flex:none;display:grid;place-items:center;width:36px;height:36px;margin-left:4px;border:0;border-radius:11px;background:var(--volt);color:#fff;font:700 16px/1 var(--body);cursor:pointer}
+.sticker .go{border-radius:50%}
+.sticker .go svg{width:15px;height:15px}
+.talk{text-decoration:none;color:inherit;transition:translate .25s}
+.talk:hover{translate:0 -4px}
 .s1{top:13%;left:5%;--r:-6deg}.s2{top:16%;right:6%;--r:5deg}.s3{bottom:13%;left:9%;--r:4deg}.s4{bottom:15%;right:8%;--r:-5deg}
 
 /* ---------- services ---------- */
@@ -594,8 +600,8 @@ footer{padding:var(--pad) var(--gutter) 28px}
       <div class="stickers">
         <div class="sticker s1"><span class="em" aria-hidden="true">📍</span><div><b>Location</b><span>Bhubaneswar, India</span></div></div>
         <div class="sticker s2"><span class="em" aria-hidden="true">🎓</span><div><b>Education</b><span>Masters in Computer Application</span></div></div>
-        <div class="sticker s3"><span class="em" aria-hidden="true">☕</span><div><b>Coffee status</b><span>Concerningly high</span></div></div>
-        <div class="sticker s4"><span class="em" aria-hidden="true">🎸</span><div><b>Off duty</b><span>Playing guitar, badly on purpose</span></div></div>
+        <div class="sticker s3"><span class="em" aria-hidden="true">💰</span><div><b>Projects start from</b><span class="price" data-usd="$200" data-inr="₹20k">$200</span></div><button type="button" class="cur" aria-label="Show price in rupees">₹</button></div>
+        <a class="sticker s4 talk" href="#contact"><span class="em" aria-hidden="true">💬</span><div><b>Got an idea?</b><span>Start a conversation</span></div><span class="go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
       </div>
       <a href="#work" class="btn btn-ghost">Meet the apps</a>
     </div>
@@ -615,7 +621,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
 
   <!-- ============ ARCHIVE ============ -->
   <section class="archive" id="archive" aria-labelledby="archive-title">
-    <h2 class="archive-title" id="archive-title">Live in<br>the stores</h2>
+    <h2 class="archive-title" id="archive-title">Live on phones<br>and the web</h2>
     <div class="archive-stage" aria-hidden="true">
       <img class="fly" src="assets/shots/fretmetric-1.webp" alt="" loading="lazy" width="810" height="1440">
       <img class="fly" src="assets/shots/thinktrace-1.webp" alt="" loading="lazy" width="810" height="1440">
@@ -985,6 +991,12 @@ footer{padding:var(--pad) var(--gutter) 28px}
     track.scrollBy({ left: (b.classList.contains('next') ? 1 : -1) * track.clientWidth * 0.6, behavior: 'smooth' })));
 
   /* ---------- copy email ---------- */
+  $('.cur').addEventListener('click', e => {
+    const price = $('.price'), toInr = price.textContent === price.dataset.usd;
+    price.textContent = toInr ? price.dataset.inr : price.dataset.usd;
+    e.currentTarget.textContent = toInr ? '$' : '₹';
+    e.currentTarget.setAttribute('aria-label', toInr ? 'Show price in dollars' : 'Show price in rupees');
+  });
   $('.mc-copy').addEventListener('click', async e => {
     const btn = e.currentTarget;
     try { await navigator.clipboard.writeText(btn.dataset.email); } catch { location.href = 'mailto:' + btn.dataset.email; return; }
@@ -994,7 +1006,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
 
   /* ---------- contact chat: Claude answers typed questions (via /api/chat); buttons and booking run locally ---------- */
   const CAL_LINK = 'soumit-ranjan-sahu-gi6nks/30min';  // cal.com booking link. Empty: booking falls back to a pre-filled email.
-  const PRICES = [];    // ['What', 'Range', 'Note'] rows, e.g. ['MVP app', '₹50k – ₹1.5L', '2–4 weeks']. Empty: "depends on scope".
+  const PRICES = [['Projects start from', '$200 / ₹20k', 'Final quote depends on scope']];  // ['What', 'Range', 'Note'] rows. Empty: "depends on scope".
   const EMAIL = 'hello@soumitsahu.com', GITHUB = 'https://github.com/soumitranjansahu';
   const log = $('.cb-log'), quick = $('.cb-quick'), form = $('.cb-input'), input = $('input', form);
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -1233,7 +1245,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   const lite = root.classList.contains('lite');
   if (lite) $$('.fly').forEach((el, i) => { if (i % 2) el.remove(); });
   const flies = $$('.fly'), N = flies.length;
-  const arc = gsap.timeline({ scrollTrigger: { trigger: '.archive', start: 'top top', end: lite ? '+=260%' : '+=400%', pin: true, scrub: 1, invalidateOnRefresh: true } });
+  const arc = gsap.timeline({ scrollTrigger: { trigger: '.archive', start: 'top top', end: lite ? '+=170%' : '+=230%', pin: true, scrub: 1, invalidateOnRefresh: true } });
   arc.fromTo('.archive-title', { scale: 1.12 }, { scale: 0.88, ease: 'none', duration: 18 }, 0);
   flies.forEach((el, i) => {
     const logo = el.classList.contains('logo');
