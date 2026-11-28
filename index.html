@@ -360,13 +360,24 @@ button{font:inherit;color:inherit}
 .still .dk:first-child,.still .s3,.still .t3{opacity:1}
 
 /* ---------- archive ---------- */
-.archive{position:relative;height:100svh;overflow:hidden;background:var(--paper)}
-.archive-title{position:absolute;inset:0;display:grid;place-content:center;text-align:center;margin:0;font:800 clamp(52px,11.5vw,190px)/.92 var(--display);letter-spacing:-.05em;color:#D0D0DA;z-index:8;pointer-events:none}
-.archive-stage{position:absolute;inset:0}
-.fly{position:absolute;top:100%;left:var(--x,0);width:calc(var(--w) * var(--d,1));border-radius:calc(14px * var(--d,1));box-shadow:0 26px 50px -14px rgba(21,20,27,.4);will-change:transform;--w:clamp(96px,12.5vw,210px)}
-.fly.logo{border-radius:24%}
-.fly.far{filter:blur(1.5px);opacity:.7}
-.archive-note{position:absolute;left:var(--gutter);right:var(--gutter);bottom:5vh;margin:0;text-align:center;font-size:15px;color:var(--muted);z-index:20}
+.archive{position:relative;isolation:isolate;display:grid;place-items:center;height:clamp(560px,92vh,860px);overflow:hidden;background:var(--paper)}
+.wall{position:absolute;inset:-25% -15%;z-index:-2;perspective:1600px;-webkit-mask-image:radial-gradient(70% 62% at 50% 50%,#000 35%,transparent 78%);mask-image:radial-gradient(70% 62% at 50% 50%,#000 35%,transparent 78%)}
+.wall-in{display:flex;justify-content:center;gap:clamp(12px,1.4vw,22px);height:100%;transform:rotateX(26deg) rotateZ(-13deg) scale(1.05);transform-style:preserve-3d}
+.wc{flex:none;width:clamp(108px,11.5vw,196px)}
+.wc-track{display:flex;flex-direction:column;gap:clamp(12px,1.4vw,22px);animation:wall-up 60s linear infinite}
+.wc:nth-child(even) .wc-track{animation-name:wall-down;animation-duration:70s}
+.wc:nth-child(3n) .wc-track{animation-duration:52s}
+.wc img{display:block;width:100%;height:auto;border-radius:clamp(12px,1.2vw,20px);box-shadow:0 22px 40px -18px rgba(21,20,27,.45)}
+@keyframes wall-up{to{translate:0 -50%}}
+@keyframes wall-down{from{translate:0 -50%}to{translate:0 0}}
+.archive::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(42% 46% at 50% 50%,var(--paper) 40%,color-mix(in srgb,var(--paper) 70%,transparent) 62%,transparent 80%)}
+.archive-copy{position:relative;text-align:center;padding:0 var(--gutter)}
+.archive-kicker{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--card);box-shadow:0 10px 24px -14px rgba(21,20,27,.35);font-size:13.5px;font-weight:700}
+.archive-kicker i{width:8px;height:8px;border-radius:50%;background:#1DB954;box-shadow:0 0 0 4px rgba(29,185,84,.18)}
+.archive-title{margin:18px 0 0;font:800 clamp(44px,8vw,128px)/.92 var(--display);letter-spacing:-.05em;color:var(--ink)}
+.archive-note{margin:18px 0 0;font-size:16px;color:var(--muted)}
+.paused .wc-track{animation-play-state:paused}
+.lite .wc:nth-child(n+6){display:none}
 
 /* ---------- ribbons ---------- */
 .ribbons{position:relative;overflow-x:clip;height:clamp(130px,15vw,210px);margin-bottom:calc(-1 * clamp(40px,5vw,70px));z-index:5;pointer-events:none}
@@ -610,6 +621,12 @@ footer{padding:var(--pad) var(--gutter) 28px}
   .foot-big{grid-column:1 / -1}
 }
 @media (max-width:700px){
+  .archive{height:clamp(520px,82vh,700px)}
+  .wall{inset:-20% -40%}
+  .wc{width:112px}
+  .wall{opacity:.8}
+  .archive::before{background:radial-gradient(95% 34% at 50% 50%,var(--paper) 58%,color-mix(in srgb,var(--paper) 75%,transparent) 76%,transparent 96%)}
+  .archive-title{font-size:clamp(40px,12vw,56px)}
   .reasons{grid-template-columns:1fr}
   .flow{grid-template-columns:1fr;row-gap:26px;padding-left:62px}
   .flow::before,.flow::after{display:block;top:22px;bottom:22px;left:21px;right:auto;width:2px;height:auto}
@@ -660,11 +677,6 @@ footer{padding:var(--pad) var(--gutter) 28px}
 /* lite: phones and low-memory devices skip the costly glass blur */
 .lite .nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(21,20,27,.96)}
 .lite .gallery::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
-.still .archive{height:auto;padding:var(--sec) var(--gutter)}
-.still .archive-title{position:static;color:var(--ink);font-size:clamp(40px,7vw,100px)}
-.still .archive-stage{position:static;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin-top:40px}
-.still .fly{position:static;--w:110px}
-.still .archive-note{position:static;margin-top:24px}
 </style>
 </head>
 <body>
@@ -808,47 +820,19 @@ footer{padding:var(--pad) var(--gutter) 28px}
 
   <!-- ============ ARCHIVE ============ -->
   <section class="archive" id="archive" aria-labelledby="archive-title">
-    <h2 class="archive-title" id="archive-title">Live on phones<br>and the web</h2>
-    <div class="archive-stage" aria-hidden="true">
-      <img class="fly" src="assets/shots/fretmetric-1.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/thinktrace-1.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/dlaas-1.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly logo" src="assets/logo-fretmetric.webp" alt="" loading="lazy" width="512" height="512">
-      <img class="fly" src="assets/shots/mantranaad-1.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/dlaas-partner-1.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/resqgreen-1.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/thinktrace-3.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly logo" src="assets/logo-dlaas.webp" alt="" loading="lazy" width="512" height="512">
-      <img class="fly" src="assets/shots/dlaas-2.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/fretmetric-3.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/mantranaad-2.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly logo" src="assets/logo-nirvaastro.webp" alt="" loading="lazy" width="512" height="512">
-      <img class="fly" src="assets/shots/dlaas-partner-2.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/resqgreen-2.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/thinktrace-4.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly logo" src="assets/logo-thinktrace.webp" alt="" loading="lazy" width="700" height="700">
-      <img class="fly" src="assets/shots/fretmetric-2.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/dlaas-3.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/mantranaad-3.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/dlaas-partner-4.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly logo" src="assets/logo-mantranaad.webp" alt="" loading="lazy" width="568" height="569">
-      <img class="fly" src="assets/shots/resqgreen-3.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/thinktrace-5.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/fretmetric-4.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly logo" src="assets/logo-dlaas-partner.webp" alt="" loading="lazy" width="512" height="512">
-      <img class="fly" src="assets/shots/dlaas-4.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/mantranaad-4.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/resqgreen-4.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly logo" src="assets/logo-resqgreen.webp" alt="" loading="lazy" width="700" height="700">
-      <img class="fly" src="assets/shots/dlaas-partner-5.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/thinktrace-2.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/fretmetric-5.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/dlaas-5.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/mantranaad-5.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/dlaas-partner-6.webp" alt="" loading="lazy" width="810" height="1440">
-      <img class="fly" src="assets/shots/thinktrace-6.webp" alt="" loading="lazy" width="810" height="1440">
+    <div class="wall" aria-hidden="true"><div class="wall-in">
+      <div class="wc"><div class="wc-track"><img src="assets/shots/fretmetric-1.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/thinktrace-3.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/thinktrace-4.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/thinktrace-5.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/thinktrace-2.webp" alt="" loading="lazy" width="810" height="1440"></div></div>
+      <div class="wc"><div class="wc-track"><img src="assets/shots/thinktrace-1.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/dlaas-2.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/fretmetric-2.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/fretmetric-4.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/fretmetric-5.webp" alt="" loading="lazy" width="810" height="1440"></div></div>
+      <div class="wc"><div class="wc-track"><img src="assets/shots/dlaas-1.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/fretmetric-3.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/dlaas-3.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/dlaas-4.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/dlaas-5.webp" alt="" loading="lazy" width="810" height="1440"></div></div>
+      <div class="wc"><div class="wc-track"><img src="assets/shots/mantranaad-1.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/mantranaad-2.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/mantranaad-3.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/mantranaad-4.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/mantranaad-5.webp" alt="" loading="lazy" width="810" height="1440"></div></div>
+      <div class="wc"><div class="wc-track"><img src="assets/shots/dlaas-partner-1.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/dlaas-partner-2.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/dlaas-partner-4.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/resqgreen-4.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/dlaas-partner-6.webp" alt="" loading="lazy" width="810" height="1440"></div></div>
+      <div class="wc"><div class="wc-track"><img src="assets/shots/resqgreen-1.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/resqgreen-2.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/resqgreen-3.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/dlaas-partner-5.webp" alt="" loading="lazy" width="810" height="1440"><img src="assets/shots/thinktrace-6.webp" alt="" loading="lazy" width="810" height="1440"></div></div>
+    </div></div>
+    <div class="archive-copy">
+      <span class="archive-kicker"><i></i>30 real screens · 7 live apps</span>
+      <h2 class="archive-title" id="archive-title">Live on phones<br>and the web</h2>
+      <p class="archive-note">Every screen here is from an app people use today.</p>
     </div>
-    <p class="archive-note">Real screens from ThinkTrace AI, MantraNaad, ResQGreen, DLaaS, DLaaS Partner and Fretmetric, all live today.</p>
   </section>
 
   <div class="ribbons" aria-hidden="true">
@@ -1399,28 +1383,8 @@ footer{padding:var(--pad) var(--gutter) 28px}
     scrollTrigger: { trigger: '.sv', start: 'top 85%' }
   });
 
-  /* ---------- archive: screens fly past the headline ---------- */
-  let seed = 11;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  // Lite (phones, low-memory or low-core devices): half the screens, flat (no 3D tilt or blur), shorter pin.
-  const lite = root.classList.contains('lite');
-  if (lite) $$('.fly').forEach((el, i) => { if (i % 2) el.remove(); });
-  const flies = $$('.fly'), N = flies.length;
-  const arc = gsap.timeline({ scrollTrigger: { trigger: '.archive', start: 'top top', end: lite ? '+=75%' : '+=100%', pin: true, scrub: 1, invalidateOnRefresh: true } });
-  arc.fromTo('.archive-title', { scale: 1.12 }, { scale: 0.88, ease: 'none', duration: 18 }, 0);
-  flies.forEach((el, i) => {
-    const logo = el.classList.contains('logo');
-    const d = logo ? 1.1 + rnd() * 0.25 : 0.55 + rnd() * 0.7;
-    el.style.setProperty('--x', (1 + ((i * 0.618034) % 1) * 84).toFixed(1) + '%');
-    el.style.setProperty('--d', d.toFixed(2));
-    el.style.zIndex = d < 0.8 ? 4 : 12;
-    if (d < 0.68 && !lite) el.classList.add('far');
-    const r = (rnd() - 0.5) * 26;
-    arc.fromTo(el,
-      lite ? { y: 0, rotation: r } : { y: 0, rotation: r, rotationY: logo ? 0 : (rnd() - 0.5) * 36, rotationX: (rnd() - 0.5) * 20, transformPerspective: 900 },
-      { y: () => -(innerHeight + el.offsetHeight * 1.25), rotation: r + (logo ? 200 : (rnd() - 0.5) * 34), ease: 'none', duration: 2.8 / d },
-      (i / N) * 14);
-  });
+  /* ---------- archive: headline settles in as the wall comes into view ---------- */
+  gsap.fromTo('.archive-copy', { y: 50, scale: 0.94, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.archive', start: 'top 70%' } });
 
   /* ---------- work ---------- */
   const big = $('.work-big');
@@ -1454,11 +1418,12 @@ footer{padding:var(--pad) var(--gutter) 28px}
   }));
 
   /* ---------- testimonials: endless rows ---------- */
+  $$('.wc-track').forEach(t => t.append(...[...t.children].map(n => n.cloneNode(true))));
   $$('.row-track').forEach(t => { const c = t.firstElementChild.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.inert = true; t.append(c); });
 
   // Looping animations pause while off-screen, so older phones don't animate what nobody sees.
   const offscreen = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting)));
-  $$('.hero, .ribbons, .rows, .flow, .sv').forEach(el => offscreen.observe(el));
+  $$('.hero, .ribbons, .rows, .flow, .sv, .archive').forEach(el => offscreen.observe(el));
   const flow = $('.flow'), flowH = () => flow.style.setProperty('--flow-h', flow.offsetHeight + 'px');
   flowH(); addEventListener('resize', flowH);
 
