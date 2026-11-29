@@ -254,9 +254,10 @@ button{font:inherit;color:inherit}
 .rig-bubble.show{opacity:1;scale:1}
 .rig-bubble.above{border-radius:18px;transform-origin:50% 100%}
 .hero-photo{position:absolute;bottom:0;left:50%;translate:-50% 0;height:min(86svh,900px);width:auto;max-width:none;-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}
-.hero-app{z-index:1;position:absolute;left:var(--x);top:var(--y);width:var(--s);scale:var(--k,1);pointer-events:auto;border-radius:24%}
+.hero-app{touch-action:none;cursor:grab;z-index:1;position:absolute;left:var(--x);top:var(--y);width:var(--s);scale:var(--k,1);pointer-events:auto;border-radius:24%}
 .hero-app img{width:100%;opacity:var(--o,1);border-radius:24%;rotate:var(--r);box-shadow:0 22px 40px -10px rgba(21,20,27,.45),0 0 0 1px rgba(255,255,255,.5) inset;transition:scale .3s}
 .hero-app:hover img{scale:1.08}
+.hero-app.grabbing{cursor:grabbing}.hero-app.grabbing img{scale:1.12}
 .hero-str{position:absolute;top:0;width:1.5px;transform-origin:50% 0;background:linear-gradient(#D9D9E3,#A5A5B8);border-radius:1px;pointer-events:none;z-index:1;animation:str-in .9s .9s both}
 @keyframes str-in{from{opacity:0}}
 .hero-copy{position:absolute;left:var(--gutter);bottom:clamp(28px,7vh,72px);max-width:300px;z-index:3}
@@ -1257,8 +1258,9 @@ footer{padding:var(--pad) var(--gutter) 28px}
     const step = t => {
       const dt = Math.min(0.033, (t - (last || t)) / 1000); last = t;
       hang.forEach(h => {
-        const k = 2.4 + 280 / h.L;                                         // longer string = slower swing
-        h.w += (-k * Math.sin(h.th) - 0.55 * h.w + 0.09 * Math.sin(t / 1000 * h.f + h.ph)) * dt;
+        if (h.drag) return;                                                        // held in a hand
+        const k = 0.1125 * (2.4 + 280 / h.L);                                       // longer string = slower swing
+        h.w += (-k * Math.sin(h.th) - 0.4 * h.w + 0.012 * Math.sin(t / 1000 * h.f * 0.35 + h.ph)) * dt;
         h.th = Math.max(-1.2, Math.min(1.2, h.th + h.w * dt));
       });
       drawHang(); hFrame = requestAnimationFrame(step);
@@ -1269,9 +1271,27 @@ footer{padding:var(--pad) var(--gutter) 28px}
       hang.forEach(h => {
         const cx = r.left + h.ax + (h.L + h.sz / 2) * Math.sin(h.th), cy = r.top + h.ay + (h.L + h.sz / 2) * Math.cos(h.th);
         const near = 1 - Math.hypot(e.clientX - cx, e.clientY - cy) / (h.sz * 1.4 + 40);
-        if (near > 0) h.w += Math.max(-30, Math.min(30, e.movementX)) * near * 0.05 * (200 / (h.L + 100));
+        if (near > 0 && !h.drag) h.w += Math.max(-30, Math.min(30, e.movementX)) * near * 0.005 * (200 / (h.L + 100));
       });
     }, { passive: true });
+    hang.forEach(h => {                                                    // grab an icon and swing it; let go and it keeps its momentum
+      let moved = 0, lastT = 0;
+      const aim = e => {
+        const r = heroFig.getBoundingClientRect(), dx = e.clientX - r.left - h.ax, dy = e.clientY - r.top - h.ay;
+        const th = Math.max(-1.4, Math.min(1.4, Math.atan2(dx, Math.max(dy, 1))));
+        const now = performance.now(), dt = Math.max(0.008, (now - lastT) / 1000);
+        h.w = h.w * 0.5 + ((th - h.th) / dt) * 0.5; h.th = th; lastT = now;
+      };
+      h.a.addEventListener('pointerdown', e => {
+        if (e.button) return;
+        h.drag = true; moved = 0; lastT = performance.now(); h.w = 0; h.a.setPointerCapture(e.pointerId); h.a.classList.add('grabbing');
+      });
+      h.a.addEventListener('pointermove', e => { if (h.drag) { moved += Math.abs(e.movementX) + Math.abs(e.movementY); aim(e); } });
+      const drop = () => { h.drag = false; h.w = Math.max(-6, Math.min(6, h.w)); h.a.classList.remove('grabbing'); };
+      h.a.addEventListener('pointerup', drop); h.a.addEventListener('pointercancel', drop);
+      h.a.addEventListener('click', e => { if (moved > 6) e.preventDefault(); }, true); // a drag is not a click
+      h.a.addEventListener('dragstart', e => e.preventDefault());
+    });
   }
 
   /* ---------- hero avatar: a live face (eyes follow you, blinks, glances, reacts to taps) ---------- */
