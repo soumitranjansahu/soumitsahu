@@ -221,7 +221,7 @@ button{font:inherit;color:inherit}
 .nav a{padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;transition:background .2s}
 .nav a:hover{background:rgba(255,255,255,.12)}
 .nav .nav-logo{font:700 14px/1 var(--display);letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
-.nav-logo i{width:7px;height:7px;border-radius:50%;background:#FF6A2B}
+.nav-logo i{width:7px;height:7px;border-radius:50%;background:#1DB954;animation:ping 2s infinite}
 .nav .nav-cta{background:var(--volt);margin-left:6px}
 .nav .nav-cta:hover{background:#4529E0}
 
@@ -254,12 +254,14 @@ button{font:inherit;color:inherit}
 .rig-bubble.show{opacity:1;scale:1}
 .rig-bubble.above{border-radius:18px;transform-origin:50% 100%}
 .hero-photo{position:absolute;bottom:0;left:50%;translate:-50% 0;height:min(86svh,900px);width:auto;max-width:none;-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}
-.hero-app{touch-action:none;cursor:grab;z-index:1;position:absolute;left:var(--x);top:var(--y);width:var(--s);scale:var(--k,1);pointer-events:auto;border-radius:24%}
-.hero-app img{width:100%;opacity:var(--o,1);border-radius:24%;rotate:var(--r);box-shadow:0 22px 40px -10px rgba(21,20,27,.45),0 0 0 1px rgba(255,255,255,.5) inset;transition:scale .3s}
-.hero-app:hover img{scale:1.08}
-.hero-app.grabbing{cursor:grabbing}.hero-app.grabbing img{scale:1.12}
-.hero-str{position:absolute;top:0;width:1.5px;transform-origin:50% 0;background:linear-gradient(#D9D9E3,#A5A5B8);border-radius:1px;pointer-events:none;z-index:1;animation:str-in .9s .9s both}
-@keyframes str-in{from{opacity:0}}
+/* app dock: a frosted-glass shelf in front of the avatar; icons swell as the cursor slides over them */
+.dock{--b:clamp(38px,3.3vw,52px);position:absolute;left:50%;bottom:clamp(22px,5vh,52px);translate:-50% 0;z-index:4;display:flex;align-items:flex-end;gap:clamp(6px,.8vw,12px);height:calc(var(--b) + 22px);padding:11px clamp(10px,1.2vw,16px);border-radius:26px;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 26px 50px -22px rgba(21,20,27,.5),0 1px 0 rgba(255,255,255,.8) inset;pointer-events:auto}
+.hero-app{position:relative;display:block;flex:none;width:calc(var(--b) * var(--g,1));pointer-events:auto}
+.hero-app img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:24%;box-shadow:0 10px 18px -8px rgba(21,20,27,.5),0 0 0 1px rgba(255,255,255,.5) inset}
+.hero-app::after{content:attr(data-n);position:absolute;left:50%;bottom:calc(100% + 12px);translate:-50% 6px;padding:5px 10px;border-radius:9px;background:#15141B;color:#fff;font:600 12px/1 var(--body);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s}
+.hero-app:hover::after,.hero-app:focus-visible::after{opacity:1;translate:-50% 0}
+.dock.wave .hero-app img{animation:dock-hop 1.1s ease-in-out both;animation-delay:calc(var(--i) * .09s)}
+@keyframes dock-hop{0%,100%{translate:0 0}35%{translate:0 -14px}65%{translate:0 0}}
 .hero-copy{position:absolute;left:var(--gutter);bottom:clamp(28px,7vh,72px);max-width:300px;z-index:3}
 .hero-hello{font:italic 500 18px/1.2 var(--body);color:var(--muted);margin:0 0 6px}
 .hero-copy h1{font:700 clamp(30px,3vw,44px)/1 var(--display);letter-spacing:-.035em;margin:0 0 10px}
@@ -672,7 +674,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   .foot-big{grid-column:1 / -1}
 }
 @media (max-width:700px){
-  .hero-app{width:clamp(44px,13vw,56px)!important}
+  .dock{--b:clamp(34px,10.2vw,44px);gap:6px;bottom:34px}
   .archive{height:clamp(520px,82vh,700px)}
   .wall-in{width:200%;margin-left:-50%}
   .wc{width:112px}
@@ -762,13 +764,15 @@ footer{padding:var(--pad) var(--gutter) 28px}
     <div class="hero-giant" aria-hidden="true"><span>S</span><span>o</span><span>u</span><span>m</span><span>i</span><span>t</span></div>
     <div class="hero-figure">
       <div class="hero-look"><div class="hero-photo rig"><img class="rig-img" src="assets/face/avatar-face.webp?v=2" srcset="assets/face/avatar-face-520.webp?v=2 520w, assets/face/avatar-face.webp?v=2 900w" sizes="(max-width: 700px) 38vh, 58vh" alt="3D avatar of Soumit Sahu, whose eyes follow your cursor" width="900" height="1478" fetchpriority="high"><div class="eye eye-l" style="left:28.000%;top:39.513%;width:14.778%;height:4.871%;--skin:rgb(146,86,65);--skin2:rgb(185,110,79)"><img class="iris" src="assets/face/iris-l.webp?v=2" alt="" style="left:27.594%;top:-2.778%;width:57.143%"><i class="lid"></i><i class="lid lid-lo"></i></div><div class="eye eye-r" style="left:57.111%;top:39.445%;width:14.667%;height:4.871%;--skin:rgb(176,116,93);--skin2:rgb(201,123,93)"><img class="iris" src="assets/face/iris-r.webp?v=2" alt="" style="left:14.924%;top:-1.389%;width:57.576%"><i class="lid"></i><i class="lid lid-lo"></i></div><img class="mouth mouth-ooh" src="assets/face/mouth-ooh.webp" alt="" style="left:17.778%;top:46.008%;width:64.444%"><img class="mouth mouth-grin" src="assets/face/mouth-grin.webp" alt="" style="left:32.222%;top:49.391%;width:36.667%"><button type="button" class="rig-hit" aria-label="Say hi to Soumit's avatar"></button></div><span class="rig-bubble" aria-live="polite"></span></div>
-      <a href="#thinktrace" class="hero-app" style="--x:18%;--y:27%;--s:clamp(58px,8vw,124px);--r:-12deg"><img src="assets/logo-thinktrace.webp" alt="ThinkTrace AI" width="700" height="700"></a>
-      <a href="#mantranaad" class="hero-app" style="--x:70%;--y:20%;--s:clamp(54px,7vw,108px);--r:10deg;--dl:-1.5s"><img src="assets/logo-mantranaad.webp" alt="MantraNaad" width="568" height="569"></a>
-      <a href="#resqgreen" class="hero-app" style="--x:25%;--y:62%;--s:clamp(48px,6vw,92px);--r:9deg;--dl:-3s"><img src="assets/logo-resqgreen.webp" alt="ResQGreen" width="700" height="700"></a>
-      <a href="#dlaas" class="hero-app" style="--x:66%;--y:58%;--s:clamp(54px,7.4vw,112px);--r:-8deg;--dl:-4.5s"><img src="assets/logo-dlaas.webp" alt="DLaaS" width="512" height="512"></a>
-      <a href="#dlaas-partner" class="hero-app" style="--x:80%;--y:38%;--s:clamp(44px,5.4vw,84px);--r:12deg;--dl:-2.2s"><img src="assets/logo-dlaas-partner.webp" alt="DLaaS Partner" width="512" height="512"></a>
-      <a href="#fretmetric" class="hero-app" style="--x:5%;--y:43%;--s:clamp(44px,5.6vw,88px);--r:-9deg;--dl:-3.6s"><img src="assets/logo-fretmetric.webp" alt="Fretmetric" width="512" height="512"></a>
-      <a href="#nirvaastro" class="hero-app" style="--x:85%;--y:13%;--s:clamp(42px,5vw,80px);--r:8deg;--dl:-0.8s"><img src="assets/logo-nirvaastro.webp" alt="Nirva Astro" width="512" height="512"></a>
+      <div class="dock" role="navigation" aria-label="My apps">
+      <a href="#thinktrace" class="hero-app" data-n="ThinkTrace AI" style="--i:0"><img src="assets/logo-thinktrace.webp" alt="ThinkTrace AI" width="700" height="700"></a>
+      <a href="#mantranaad" class="hero-app" data-n="MantraNaad" style="--i:1"><img src="assets/logo-mantranaad.webp" alt="MantraNaad" width="568" height="569"></a>
+      <a href="#resqgreen" class="hero-app" data-n="ResQGreen" style="--i:2"><img src="assets/logo-resqgreen.webp" alt="ResQGreen" width="700" height="700"></a>
+      <a href="#dlaas" class="hero-app" data-n="DLaaS" style="--i:3"><img src="assets/logo-dlaas.webp" alt="DLaaS" width="512" height="512"></a>
+      <a href="#dlaas-partner" class="hero-app" data-n="DLaaS Partner" style="--i:4"><img src="assets/logo-dlaas-partner.webp" alt="DLaaS Partner" width="512" height="512"></a>
+      <a href="#fretmetric" class="hero-app" data-n="Fretmetric" style="--i:5"><img src="assets/logo-fretmetric.webp" alt="Fretmetric" width="512" height="512"></a>
+      <a href="#nirvaastro" class="hero-app" data-n="Nirva Astro" style="--i:6"><img src="assets/logo-nirvaastro.webp" alt="Nirva Astro" width="512" height="512"></a>
+      </div>
     </div>
     <div class="hero-copy">
       <p class="hero-hello">Hello, I'm</p>
@@ -1222,76 +1226,33 @@ footer{padding:var(--pad) var(--gutter) 28px}
 
   /* ---------- hero icons: orbit the avatar's head, never over the face ---------- */
   const heroFig = $('.hero-figure'), heroRig = $('.rig');
-  /* hero icons hang like a baby mobile: each swings on a string from the top, sways in a light breeze, and is nudged by your cursor */
-  const apps7 = $$('.hero-app', heroFig);
-  const HANG = [[-.58, .38], [.56, .22], [-.86, .62], [.84, .56], [1.04, .34], [-1.08, .3], [.7, .1]]; // [x offset in avatar widths, icon-centre height in hero heights]
-  const HANG_S = [[42, .52], [-42, .2], [42, .36], [-42, .46], [-42, .33], [42, .22], [-42, .57]];     // phones: [px from the left edge (negative = right edge), icon-centre height down the whole hero]
-  const hang = apps7.map((a, i) => {
-    const str = document.createElement('i'); str.className = 'hero-str'; heroFig.insertBefore(str, a);
-    return { a, str, th: 0, w: (i % 2 ? 1 : -1) * 0.5, ax: 0, ay: 0, L: 100, sz: 60, f: 0.9 + (i % 3) * 0.17, ph: i * 1.7 };
-  });
-  const drawHang = () => hang.forEach(h => {
-    const half = h.sz / 2 + h.L, s = Math.sin(h.th), c = Math.cos(h.th);
-    h.a.style.setProperty('--x', (h.ax + half * s - h.sz / 2).toFixed(1) + 'px');
-    h.a.style.setProperty('--y', (h.ay + half * c - h.sz / 2).toFixed(1) + 'px');
-    h.a.style.setProperty('--r', (-h.th * 57.3).toFixed(1) + 'deg');
-    h.str.style.cssText = `left:${(h.ax - 0.75).toFixed(1)}px;top:${h.ay.toFixed(1)}px;height:${h.L.toFixed(1)}px;transform:rotate(${(-h.th).toFixed(4)}rad)`;
-  });
-  const placeApps = () => {
-    if (!heroFig || !heroRig) return;
-    const fw = heroFig.clientWidth, fh = heroFig.clientHeight, rw = heroRig.offsetWidth, roomy = fw - rw > 220;
-    const ay = -heroFig.offsetTop, depth = fh - ay; // strings always start at the top of the hero, even when the figure sits lower (phones)
-    hang.forEach((h, i) => {
-      h.sz = h.a.offsetWidth || 60;
-      const [ux, uy] = roomy ? HANG[i] : HANG_S[i];
-      const m = h.sz / 2 + (roomy ? 8 : 6);
-      h.ax = roomy ? Math.max(m, Math.min(fw - m, fw / 2 + ux * rw)) : (ux > 0 ? ux : fw + ux);
-      h.ay = ay;
-      h.L = Math.max(24, uy * depth - h.sz / 2);
-    });
-    drawHang();
-  };
-  placeApps(); addEventListener('resize', placeApps); addEventListener('load', placeApps); fontsReady.then(placeApps);
-  if (heroRig) new ResizeObserver(placeApps).observe(heroRig);
-  if (motion && heroFig) {
-    let hFrame = 0, last = 0;
-    const step = t => {
-      const dt = Math.min(0.033, (t - (last || t)) / 1000); last = t;
-      hang.forEach(h => {
-        if (h.drag) return;                                                        // held in a hand
-        const k = 0.1125 * (2.4 + 280 / h.L);                                       // longer string = slower swing
-        h.w += (-k * Math.sin(h.th) - 0.4 * h.w + 0.012 * Math.sin(t / 1000 * h.f * 0.35 + h.ph)) * dt;
-        h.th = Math.max(-1.2, Math.min(1.2, h.th + h.w * dt));
+  /* app dock: icons swell around the cursor like the macOS dock; a little hop wave plays now and then (and on load, for touch screens) */
+  const dock = $('.dock');
+  if (dock) {
+    const items = $$('.hero-app', dock), cur = items.map(() => 1), goal = items.map(() => 1);
+    let raf = 0, px = null;
+    const SPAN = 2.1, BOOST = 0.7;                                    // reach of the swell (in icon widths) and how big the nearest icon gets
+    const tick = () => {
+      let busy = false;
+      items.forEach((el, i) => {
+        if (px != null) {
+          const r = el.getBoundingClientRect(), d = Math.abs(px - (r.left + r.width / 2)) / (r.width / cur[i] * SPAN);
+          goal[i] = 1 + (d < 1 ? BOOST * (1 + Math.cos(Math.PI * d)) / 2 : 0);
+        } else goal[i] = 1;
+        cur[i] += (goal[i] - cur[i]) * 0.22;
+        if (Math.abs(goal[i] - cur[i]) > 0.002) busy = true; else cur[i] = goal[i];
+        el.style.setProperty('--g', cur[i].toFixed(3));
       });
-      drawHang(); hFrame = requestAnimationFrame(step);
+      raf = busy || px != null ? requestAnimationFrame(tick) : 0;
     };
-    new IntersectionObserver(([en]) => { cancelAnimationFrame(hFrame); last = 0; if (en.isIntersecting) hFrame = requestAnimationFrame(step); }).observe(heroFig);
-    $('.hero').addEventListener('pointermove', e => {                      // brush an icon and it swings away
-      const r = heroFig.getBoundingClientRect();
-      hang.forEach(h => {
-        const cx = r.left + h.ax + (h.L + h.sz / 2) * Math.sin(h.th), cy = r.top + h.ay + (h.L + h.sz / 2) * Math.cos(h.th);
-        const near = 1 - Math.hypot(e.clientX - cx, e.clientY - cy) / (h.sz * 1.4 + 40);
-        if (near > 0 && !h.drag) h.w += Math.max(-30, Math.min(30, e.movementX)) * near * 0.005 * (200 / (h.L + 100));
-      });
-    }, { passive: true });
-    hang.forEach(h => {                                                    // grab an icon and swing it; let go and it keeps its momentum
-      let moved = 0, lastT = 0;
-      const aim = e => {
-        const r = heroFig.getBoundingClientRect(), dx = e.clientX - r.left - h.ax, dy = e.clientY - r.top - h.ay;
-        const th = Math.max(-1.4, Math.min(1.4, Math.atan2(dx, Math.max(dy, 1))));
-        const now = performance.now(), dt = Math.max(0.008, (now - lastT) / 1000);
-        h.w = h.w * 0.5 + ((th - h.th) / dt) * 0.5; h.th = th; lastT = now;
-      };
-      h.a.addEventListener('pointerdown', e => {
-        if (e.button) return;
-        h.drag = true; moved = 0; lastT = performance.now(); h.w = 0; h.a.setPointerCapture(e.pointerId); h.a.classList.add('grabbing');
-      });
-      h.a.addEventListener('pointermove', e => { if (h.drag) { moved += Math.abs(e.movementX) + Math.abs(e.movementY); aim(e); } });
-      const drop = () => { h.drag = false; h.w = Math.max(-6, Math.min(6, h.w)); h.a.classList.remove('grabbing'); };
-      h.a.addEventListener('pointerup', drop); h.a.addEventListener('pointercancel', drop);
-      h.a.addEventListener('click', e => { if (moved > 6) e.preventDefault(); }, true); // a drag is not a click
-      h.a.addEventListener('dragstart', e => e.preventDefault());
-    });
+    if (motion && matchMedia('(hover: hover)').matches) {
+      dock.addEventListener('pointermove', e => { px = e.clientX; if (!raf) raf = requestAnimationFrame(tick); });
+      dock.addEventListener('pointerleave', () => { px = null; if (!raf) raf = requestAnimationFrame(tick); });
+    }
+    if (motion) {
+      const hop = () => { dock.classList.remove('wave'); void dock.offsetWidth; dock.classList.add('wave'); };
+      setTimeout(hop, 2600); setInterval(() => { if (scrollY < innerHeight * .6 && px == null) hop(); }, 7000);
+    }
   }
 
   /* ---------- hero avatar: a live face (eyes follow you, blinks, glances, reacts to taps) ---------- */
@@ -1584,7 +1545,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
     gsap.timeline({ defaults: { ease: 'expo.out' } })
       .from('.hero-giant span', { yPercent: 105, duration: 1.3, stagger: 0.07 })
       .from('.hero-photo', { y: 140, autoAlpha: 0, duration: 1.4 }, 0.25)
-      .from('.hero-app', { scale: 0, rotation: -60, duration: 1.1, ease: 'back.out(1.7)', stagger: 0.1 }, 0.7)
+      .from('.dock', { y: 90, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.5)' }, 0.8)
       .from('.hero-copy > *, .hero-side > *', { y: 26, autoAlpha: 0, duration: 0.9, stagger: 0.06 }, 0.8)
       .from('.nav', { y: -70, autoAlpha: 0, duration: 0.9 }, 0.6);
   });
