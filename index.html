@@ -438,9 +438,14 @@ button{font:inherit;color:inherit}
 @keyframes pulse-x{from{translate:-140px 0}to{translate:calc(min(1240px,100vw - 2 * var(--gutter)) - 44px) 0}}
 .stack-hint{margin:34px 0 0;font-size:14px;color:rgba(255,255,255,.5)}
 .fs{--c:#7B61FF;position:relative;z-index:1}
-.fs-node{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#16122E;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 60%,transparent);color:#fff;font:700 13px/1 var(--display);animation:lit var(--dur) linear infinite;animation-delay:calc(var(--i) * var(--dur) / 6.4 + .35s)}
+.fs-node{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#16122E;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 60%,transparent);color:#fff;font:700 13px/1 var(--display);transition:background .3s,box-shadow .3s,scale .3s}
 @keyframes lit{0%{background:var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent),0 0 34px var(--c);scale:1.12}18%,100%{background:#16122E;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 60%,transparent);scale:1}}
-.fs h3{margin:18px 0 0;font:700 19px/1.2 var(--display);color:#fff}
+.fs h3{margin:18px 0 0;font:700 19px/1.2 var(--display);color:#fff;transition:color .3s}
+.fs.on .fs-node{background:var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent),0 0 34px var(--c);scale:1.12;color:#15141B}
+.fs.on h3{color:var(--c)}
+.flow::after{display:none!important}
+.stage3d{position:relative;width:min(1240px,100%);height:clamp(300px,34vw,470px);margin:34px auto 0}
+.stage3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fs p{margin:6px 0 14px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.6)}
 .fs ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .fs ul li{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:rgba(255,255,255,.07);color:#fff;font-size:12.5px;font-weight:600;transition:background .25s,box-shadow .25s}
@@ -1035,6 +1040,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
     <section class="stack" id="stack">
       <h2 class="h2">Tech stack</h2>
       <p class="lead">From first sketch to the app store, this is what your app gets built with.</p>
+      <div class="stage3d" role="img" aria-label="Animation: a crate rides a conveyor belt through six stations (design, build, backend, AI, payments, ship), collects the tools as it goes, and is packed and labelled as your finished app"><canvas></canvas></div>
       <ol class="flow">
         <li class="fs" data-cat="design" style="--i:0">
           <span class="fs-node" aria-hidden="true">01</span>
@@ -1634,6 +1640,8 @@ footer{padding:var(--pad) var(--gutter) 28px}
   // Looping animations pause while off-screen, so older phones don't animate what nobody sees.
   const offscreen = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting)));
   $$('.hero, .ribbons, .rows, .flow, .sv, .archive').forEach(el => offscreen.observe(el));
+  const st3 = $('.stage3d');
+  if (st3) new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); import('./assets/stack3d.js?v=5').then(mod => mod.default(st3)).catch(() => {}); } }, { rootMargin: '500px' }).observe(st3);
   const flow = $('.flow'), flowH = () => flow.style.setProperty('--flow-h', flow.offsetHeight + 'px');
   flowH(); addEventListener('resize', flowH);
 
