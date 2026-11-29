@@ -260,7 +260,19 @@ button{font:inherit;color:inherit}
 .hero-app img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:24%;box-shadow:0 10px 18px -8px rgba(21,20,27,.5),0 0 0 1px rgba(255,255,255,.5) inset}
 .hero-app::after{content:attr(data-n);position:absolute;left:50%;bottom:calc(100% + 12px);translate:-50% 6px;padding:5px 10px;border-radius:9px;background:#15141B;color:#fff;font:600 12px/1 var(--body);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s}
 .hero-app:hover::after,.hero-app:focus-visible::after{opacity:1;translate:-50% 0}
-.dock.wave .hero-app img{animation:dock-hop 1.1s ease-in-out both;animation-delay:calc(var(--i) * .09s)}
+.dock-sys,.dock-sep{display:none}
+.ico{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:24%;overflow:hidden;box-shadow:0 10px 18px -8px rgba(21,20,27,.5),0 0 0 1px rgba(255,255,255,.5) inset}
+.ico svg{width:100%;height:100%;display:block}
+.ic-safari{background:linear-gradient(180deg,#5FCBFF,#0B62F5)}
+.ic-msg{background:linear-gradient(180deg,#6BF580,#14BE2E)}
+.ic-mail{background:linear-gradient(180deg,#5AC8FF,#1670F2)}
+.ic-discord{background:#5865F2}.ic-discord svg{width:62%;height:62%}
+@media (min-width:1340px){
+  .dock{--b:clamp(28px,2.1vw,40px);gap:clamp(5px,.42vw,8px)}
+  .dock-sys{display:block}
+  .dock-sep{display:block;flex:none;align-self:flex-end;width:1px;height:calc(var(--b) * .8);margin:0 3px calc(var(--b) * .1);background:rgba(21,20,27,.2)}
+}
+.dock.wave .hero-app img,.dock.wave .hero-app .ico{animation:dock-hop 1.1s ease-in-out both;animation-delay:calc(var(--i) * .09s)}
 @keyframes dock-hop{0%,100%{translate:0 0}35%{translate:0 -14px}65%{translate:0 0}}
 .hero-copy{position:absolute;left:var(--gutter);bottom:clamp(28px,7vh,72px);max-width:300px;z-index:3}
 .hero-hello{font:italic 500 18px/1.2 var(--body);color:var(--muted);margin:0 0 6px}
@@ -772,6 +784,12 @@ footer{padding:var(--pad) var(--gutter) 28px}
       <a href="#dlaas-partner" class="hero-app" data-n="DLaaS Partner" style="--i:4"><img src="assets/logo-dlaas-partner.webp" alt="DLaaS Partner" width="512" height="512"></a>
       <a href="#fretmetric" class="hero-app" data-n="Fretmetric" style="--i:5"><img src="assets/logo-fretmetric.webp" alt="Fretmetric" width="512" height="512"></a>
       <a href="#nirvaastro" class="hero-app" data-n="Nirva Astro" style="--i:6"><img src="assets/logo-nirvaastro.webp" alt="Nirva Astro" width="512" height="512"></a>
+      <i class="dock-sep" aria-hidden="true"></i>
+      <a href="#work" class="hero-app dock-sys" data-n="All apps" style="--i:7" aria-label="All apps"><img src="assets/appstore-icon.png" alt="" width="512" height="512"></a>
+      <a href="#nirvaastro" class="hero-app dock-sys" data-n="Web projects" style="--i:8" aria-label="Web projects"><span class="ico ic-safari" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M24 11v3M24 34v3M11 24h3M34 24h3" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M33 15 27.5 27.5 20.5 20.5z" fill="#FF3B30"/><path d="M15 33l5.5-12.5 7 7z" fill="#fff"/></svg></span></a>
+      <a href="https://wa.me/917205336460" class="hero-app dock-sys" data-n="Chat on WhatsApp" style="--i:9" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><span class="ico ic-msg" aria-hidden="true"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="22" rx="15" ry="11.5" fill="#fff"/><path d="M12.5 30c.4 3.4-1 5.8-3.6 7.6 4.4.4 7.6-1.4 9.8-3.6z" fill="#fff"/></svg></span></a>
+      <a href="mailto:hello@soumitsahu.com" class="hero-app dock-sys" data-n="Email me" style="--i:10" aria-label="Email me"><span class="ico ic-mail" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="13.5" width="30" height="21" rx="4.5" fill="#fff"/><path d="m11 17.5 13 9.5 13-9.5" fill="none" stroke="#2A86F5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a href="https://discord.com/users/1114836894207987815" class="hero-app dock-sys" data-n="Discord" style="--i:11" target="_blank" rel="noopener" aria-label="Discord"><span class="ico ic-discord" aria-hidden="true"><svg viewBox="0 0 24 24" style="color:#fff"><use href="#i-discord"/></svg></span></a>
       </div>
     </div>
     <div class="hero-copy">
