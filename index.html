@@ -230,7 +230,7 @@ button{font:inherit;color:inherit}
 .hero-giant{position:absolute;top:clamp(70px,10vh,112px);left:0;right:0;display:flex;justify-content:center;overflow:hidden;font:800 22vw/.9 var(--display);letter-spacing:-.05em;user-select:none;padding-bottom:.04em}
 .hero-giant span{display:inline-block;background:linear-gradient(180deg,#D6D6E0 20%,#B9B9C7);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-figure{position:absolute;inset:0;pointer-events:none}
-.hero-look{position:absolute;inset:0;transform-origin:50% 92%;transform:perspective(1300px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) translate3d(var(--tx,0px),var(--ty,0px),0);animation:look-idle 6s ease-in-out infinite;will-change:transform}
+.hero-look{position:absolute;inset:0;z-index:2;transform-origin:50% 92%;transform:perspective(1300px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) translate3d(var(--tx,0px),var(--ty,0px),0);animation:look-idle 6s ease-in-out infinite;will-change:transform}
 @keyframes look-idle{0%,100%{translate:0 0}50%{translate:0 -10px}}
 .paused .hero-look{animation-play-state:paused}
 .rig{aspect-ratio:900/1478}
@@ -254,10 +254,11 @@ button{font:inherit;color:inherit}
 .rig-bubble.show{opacity:1;scale:1}
 .rig-bubble.above{border-radius:18px;transform-origin:50% 100%}
 .hero-photo{position:absolute;bottom:0;left:50%;translate:-50% 0;height:min(86svh,900px);width:auto;max-width:none;-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}
-.hero-app{position:absolute;left:var(--x);top:var(--y);width:var(--s);pointer-events:auto;border-radius:24%}
-.hero-app img{width:100%;border-radius:24%;rotate:var(--r);box-shadow:0 22px 40px -10px rgba(21,20,27,.45),0 0 0 1px rgba(255,255,255,.5) inset;animation:bob 6s ease-in-out infinite var(--dl,0s);transition:scale .3s}
+.hero-app{z-index:1;position:absolute;left:var(--x);top:var(--y);width:var(--s);scale:var(--k,1);pointer-events:auto;border-radius:24%}
+.hero-app img{width:100%;opacity:var(--o,1);border-radius:24%;rotate:var(--r);box-shadow:0 22px 40px -10px rgba(21,20,27,.45),0 0 0 1px rgba(255,255,255,.5) inset;transition:scale .3s}
 .hero-app:hover img{scale:1.08}
-@keyframes bob{50%{translate:0 -14px}}
+.hero-str{position:absolute;top:0;width:1.5px;transform-origin:50% 0;background:linear-gradient(#D9D9E3,#A5A5B8);border-radius:1px;pointer-events:none;z-index:1;animation:str-in .9s .9s both}
+@keyframes str-in{from{opacity:0}}
 .hero-copy{position:absolute;left:var(--gutter);bottom:clamp(28px,7vh,72px);max-width:300px;z-index:3}
 .hero-hello{font:italic 500 18px/1.2 var(--body);color:var(--muted);margin:0 0 6px}
 .hero-copy h1{font:700 clamp(30px,3vw,44px)/1 var(--display);letter-spacing:-.035em;margin:0 0 10px}
@@ -1220,26 +1221,56 @@ footer{padding:var(--pad) var(--gutter) 28px}
 
   /* ---------- hero icons: orbit the avatar's head, never over the face ---------- */
   const heroFig = $('.hero-figure'), heroRig = $('.rig');
-  const ANCH = [[-.34, .2], [1.3, .14], [-.26, .6], [1.26, .56], [1.46, .36], [-.5, .4], [1.1, -.02]]; // thinktrace, mantranaad, resqgreen, dlaas, partner, fretmetric, nirva
+  /* hero icons hang like a baby mobile: each swings on a string from the top, sways in a light breeze, and is nudged by your cursor */
+  const apps7 = $$('.hero-app', heroFig);
+  const HANG = [[-.58, .38], [.56, .22], [-.86, .62], [.84, .56], [1.04, .34], [-1.08, .3], [.7, .1]]; // [x offset in avatar widths, icon-centre height in hero heights]
+  const HANG_S = [[-1, .5], [2, .22], [-1, .72], [2, .6], [2, .38], [-1, .28], [2, .05]];              // narrow screens: hug the screen edges
+  const hang = apps7.map((a, i) => {
+    const str = document.createElement('i'); str.className = 'hero-str'; heroFig.insertBefore(str, a);
+    return { a, str, th: 0, w: (i % 2 ? 1 : -1) * 0.5, ax: 0, L: 100, sz: 60, f: 0.9 + (i % 3) * 0.17, ph: i * 1.7 };
+  });
+  const drawHang = () => hang.forEach(h => {
+    const half = h.sz / 2 + h.L, s = Math.sin(h.th), c = Math.cos(h.th);
+    h.a.style.setProperty('--x', (h.ax + half * s - h.sz / 2).toFixed(1) + 'px');
+    h.a.style.setProperty('--y', (half * c - h.sz / 2).toFixed(1) + 'px');
+    h.a.style.setProperty('--r', (-h.th * 57.3).toFixed(1) + 'deg');
+    h.str.style.cssText = `left:${(h.ax - 0.75).toFixed(1)}px;height:${h.L.toFixed(1)}px;transform:rotate(${(-h.th).toFixed(4)}rad)`;
+  });
   const placeApps = () => {
     if (!heroFig || !heroRig) return;
-    const fw = heroFig.clientWidth, fh = heroFig.clientHeight, rw = heroRig.offsetWidth, rh = heroRig.offsetHeight;
-    const rl = (fw - rw) / 2, rt = fh - rh, roomy = rl > 110;
-    $$('.hero-app', heroFig).forEach((a, i) => {
-      const sz = a.offsetWidth || 60;
-      let [ux, uy] = ANCH[i] || [0, 0];
-      if (!roomy) { // narrow screens: hug the screen edges beside the hair and shoulders
-        ux = ux < .5 ? -1 : 2; uy = [.05, .04, .63, .6, .32, .34, .86][i] ?? uy;
-      }
-      let cx = rl + rw * ux, cy = rt + rh * uy;
-      cx = Math.max(sz / 2 + 6, Math.min(fw - sz / 2 - 6, cx));
-      cy = Math.max(sz / 2 + 6, Math.min(fh - sz / 2 - 6, cy));
-      a.style.setProperty('--x', (cx - sz / 2).toFixed(1) + 'px');
-      a.style.setProperty('--y', (cy - sz / 2).toFixed(1) + 'px');
+    const fw = heroFig.clientWidth, fh = heroFig.clientHeight, rw = heroRig.offsetWidth, roomy = fw - rw > 220;
+    hang.forEach((h, i) => {
+      h.sz = h.a.offsetWidth || 60;
+      const [ux, uy] = roomy ? HANG[i] : HANG_S[i];
+      const m = h.sz / 2 + (roomy ? 8 : 34); // phones: leave room for the swing
+      h.ax = Math.max(m, Math.min(fw - m, fw / 2 + ux * rw));
+      h.L = Math.max(24, uy * fh - h.sz / 2);
     });
+    drawHang();
   };
   placeApps(); addEventListener('resize', placeApps); addEventListener('load', placeApps); fontsReady.then(placeApps);
   if (heroRig) new ResizeObserver(placeApps).observe(heroRig);
+  if (motion && heroFig) {
+    let hFrame = 0, last = 0;
+    const step = t => {
+      const dt = Math.min(0.033, (t - (last || t)) / 1000); last = t;
+      hang.forEach(h => {
+        const k = 2.4 + 280 / h.L;                                         // longer string = slower swing
+        h.w += (-k * Math.sin(h.th) - 0.55 * h.w + 0.09 * Math.sin(t / 1000 * h.f + h.ph)) * dt;
+        h.th = Math.max(-1.2, Math.min(1.2, h.th + h.w * dt));
+      });
+      drawHang(); hFrame = requestAnimationFrame(step);
+    };
+    new IntersectionObserver(([en]) => { cancelAnimationFrame(hFrame); last = 0; if (en.isIntersecting) hFrame = requestAnimationFrame(step); }).observe(heroFig);
+    $('.hero').addEventListener('pointermove', e => {                      // brush an icon and it swings away
+      const r = heroFig.getBoundingClientRect();
+      hang.forEach(h => {
+        const cx = r.left + h.ax + (h.L + h.sz / 2) * Math.sin(h.th), cy = r.top + (h.L + h.sz / 2) * Math.cos(h.th);
+        const near = 1 - Math.hypot(e.clientX - cx, e.clientY - cy) / (h.sz * 1.4 + 40);
+        if (near > 0) h.w += Math.max(-30, Math.min(30, e.movementX)) * near * 0.05 * (200 / (h.L + 100));
+      });
+    }, { passive: true });
+  }
 
   /* ---------- hero avatar: a live face (eyes follow you, blinks, glances, reacts to taps) ---------- */
   const rigEl = $('.rig');
@@ -1543,15 +1574,6 @@ footer{padding:var(--pad) var(--gutter) 28px}
   if (wide) heroOut.to('.hero-copy, .hero-side', { y: -80, autoAlpha: 0, ease: 'none' }, 0);
 
   if (fine) {
-    const apps = $$('.hero-app').map((el, i) => ({
-      x: gsap.quickTo(el, 'x', { duration: 0.9, ease: 'power3' }),
-      y: gsap.quickTo(el, 'y', { duration: 0.9, ease: 'power3' }),
-      k: [34, -26, 42, -36, 30, -22, 38][i]
-    }));
-    $('.hero').addEventListener('pointermove', e => {
-      const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
-      apps.forEach(a => { a.x(nx * a.k); a.y(ny * a.k); });
-    });
     $$('.magnet').forEach(el => {
       const qx = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3' }), qy = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3' });
       el.addEventListener('pointermove', e => {
