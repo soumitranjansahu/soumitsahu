@@ -1225,7 +1225,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   /* hero icons hang like a baby mobile: each swings on a string from the top, sways in a light breeze, and is nudged by your cursor */
   const apps7 = $$('.hero-app', heroFig);
   const HANG = [[-.58, .38], [.56, .22], [-.86, .62], [.84, .56], [1.04, .34], [-1.08, .3], [.7, .1]]; // [x offset in avatar widths, icon-centre height in hero heights]
-  const HANG_S = [[36, .56], [-36, .22], [36, .8], [-36, .66], [-36, .44], [36, .3], [-36, .88]];     // phones: [px from the left edge (negative = right edge), icon-centre height down the whole hero]
+  const HANG_S = [[42, .52], [-42, .2], [42, .36], [-42, .46], [-42, .33], [42, .22], [-42, .57]];     // phones: [px from the left edge (negative = right edge), icon-centre height down the whole hero]
   const hang = apps7.map((a, i) => {
     const str = document.createElement('i'); str.className = 'hero-str'; heroFig.insertBefore(str, a);
     return { a, str, th: 0, w: (i % 2 ? 1 : -1) * 0.5, ax: 0, ay: 0, L: 100, sz: 60, f: 0.9 + (i % 3) * 0.17, ph: i * 1.7 };
