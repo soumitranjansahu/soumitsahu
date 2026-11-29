@@ -671,7 +671,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
   .foot-big{grid-column:1 / -1}
 }
 @media (max-width:700px){
-  .hero-app{width:clamp(38px,11vw,48px)!important}
+  .hero-app{width:clamp(44px,13vw,56px)!important}
   .archive{height:clamp(520px,82vh,700px)}
   .wall-in{width:200%;margin-left:-50%}
   .wc{width:112px}
@@ -1224,27 +1224,29 @@ footer{padding:var(--pad) var(--gutter) 28px}
   /* hero icons hang like a baby mobile: each swings on a string from the top, sways in a light breeze, and is nudged by your cursor */
   const apps7 = $$('.hero-app', heroFig);
   const HANG = [[-.58, .38], [.56, .22], [-.86, .62], [.84, .56], [1.04, .34], [-1.08, .3], [.7, .1]]; // [x offset in avatar widths, icon-centre height in hero heights]
-  const HANG_S = [[-1, .5], [2, .22], [-1, .72], [2, .6], [2, .38], [-1, .28], [2, .05]];              // narrow screens: hug the screen edges
+  const HANG_S = [[36, .56], [-36, .22], [36, .8], [-36, .66], [-36, .44], [36, .3], [-36, .88]];     // phones: [px from the left edge (negative = right edge), icon-centre height down the whole hero]
   const hang = apps7.map((a, i) => {
     const str = document.createElement('i'); str.className = 'hero-str'; heroFig.insertBefore(str, a);
-    return { a, str, th: 0, w: (i % 2 ? 1 : -1) * 0.5, ax: 0, L: 100, sz: 60, f: 0.9 + (i % 3) * 0.17, ph: i * 1.7 };
+    return { a, str, th: 0, w: (i % 2 ? 1 : -1) * 0.5, ax: 0, ay: 0, L: 100, sz: 60, f: 0.9 + (i % 3) * 0.17, ph: i * 1.7 };
   });
   const drawHang = () => hang.forEach(h => {
     const half = h.sz / 2 + h.L, s = Math.sin(h.th), c = Math.cos(h.th);
     h.a.style.setProperty('--x', (h.ax + half * s - h.sz / 2).toFixed(1) + 'px');
-    h.a.style.setProperty('--y', (half * c - h.sz / 2).toFixed(1) + 'px');
+    h.a.style.setProperty('--y', (h.ay + half * c - h.sz / 2).toFixed(1) + 'px');
     h.a.style.setProperty('--r', (-h.th * 57.3).toFixed(1) + 'deg');
-    h.str.style.cssText = `left:${(h.ax - 0.75).toFixed(1)}px;height:${h.L.toFixed(1)}px;transform:rotate(${(-h.th).toFixed(4)}rad)`;
+    h.str.style.cssText = `left:${(h.ax - 0.75).toFixed(1)}px;top:${h.ay.toFixed(1)}px;height:${h.L.toFixed(1)}px;transform:rotate(${(-h.th).toFixed(4)}rad)`;
   });
   const placeApps = () => {
     if (!heroFig || !heroRig) return;
     const fw = heroFig.clientWidth, fh = heroFig.clientHeight, rw = heroRig.offsetWidth, roomy = fw - rw > 220;
+    const ay = -heroFig.offsetTop, depth = fh - ay; // strings always start at the top of the hero, even when the figure sits lower (phones)
     hang.forEach((h, i) => {
       h.sz = h.a.offsetWidth || 60;
       const [ux, uy] = roomy ? HANG[i] : HANG_S[i];
-      const m = h.sz / 2 + (roomy ? 8 : 34); // phones: leave room for the swing
-      h.ax = Math.max(m, Math.min(fw - m, fw / 2 + ux * rw));
-      h.L = Math.max(24, uy * fh - h.sz / 2);
+      const m = h.sz / 2 + (roomy ? 8 : 6);
+      h.ax = roomy ? Math.max(m, Math.min(fw - m, fw / 2 + ux * rw)) : (ux > 0 ? ux : fw + ux);
+      h.ay = ay;
+      h.L = Math.max(24, uy * depth - h.sz / 2);
     });
     drawHang();
   };
@@ -1265,7 +1267,7 @@ footer{padding:var(--pad) var(--gutter) 28px}
     $('.hero').addEventListener('pointermove', e => {                      // brush an icon and it swings away
       const r = heroFig.getBoundingClientRect();
       hang.forEach(h => {
-        const cx = r.left + h.ax + (h.L + h.sz / 2) * Math.sin(h.th), cy = r.top + (h.L + h.sz / 2) * Math.cos(h.th);
+        const cx = r.left + h.ax + (h.L + h.sz / 2) * Math.sin(h.th), cy = r.top + h.ay + (h.L + h.sz / 2) * Math.cos(h.th);
         const near = 1 - Math.hypot(e.clientX - cx, e.clientY - cy) / (h.sz * 1.4 + 40);
         if (near > 0) h.w += Math.max(-30, Math.min(30, e.movementX)) * near * 0.05 * (200 / (h.L + 100));
       });
