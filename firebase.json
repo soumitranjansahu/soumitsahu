@@ -8,6 +8,8 @@
       "functions/**",
       "README.md",
       "og.html",
+      "build.py",
+      "nanoai-site/**",
       ".avatar-src/**"
     ],
     "rewrites": [
