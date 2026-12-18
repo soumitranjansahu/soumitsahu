@@ -2,6 +2,8 @@
 
 > Freelance Flutter and mobile app developer in Bhubaneswar, India. Builds Android, iOS and web apps solo, from design to store launch. 50+ apps shipped. MVPs in 2–4 weeks, projects from $700 (₹45,000 in India).
 
+Full name Soumit Ranjan Sahu. Mobile App Developer at NexoGreen Tech since June 2025, freelancing since 2023. Full bio: https://soumitsahu.com/about/
+
 ## Services
 - New mobile apps, start to finish: Figma design, Flutter app for Android and iOS, backend, Play Store and App Store launch
 - AI features: AI chat and assistants, personalised results, document generation (Gemini, Vertex AI)
