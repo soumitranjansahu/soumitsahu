@@ -1,6 +1,6 @@
 # Soumit Sahu
 
-> Freelance Flutter and mobile app developer in Bhubaneswar, India. Builds Android, iOS and web apps solo, from design to store launch. 50+ apps shipped. MVPs in 2–4 weeks, projects from $700 (₹45,000 in India).
+> Freelance Android, iOS and web app developer in Bhubaneswar, India. Builds apps solo, from design to store launch. 50+ apps shipped. MVPs in 2–4 weeks, projects from $700 (₹45,000 in India).
 
 Full name Soumit Ranjan Sahu. Full-time freelance app developer since 2023. Full bio: https://soumitsahu.com/about/ · Hiring in Bhubaneswar: https://soumitsahu.com/app-developer-bhubaneswar/
 
@@ -22,6 +22,9 @@ Full name Soumit Ranjan Sahu. Full-time freelance app developer since 2023. Full
 ## Contact
 - Website: https://soumitsahu.com/
 - Email: hello@soumitsahu.com
+- X (Twitter): https://x.com/soumit_sahu
+- Medium: https://medium.com/@ranjansahusoumit
+- Dev.to: https://dev.to/soumit_ranjan_sahu
 - GitHub: https://github.com/soumitranjansahu
 - WhatsApp: +91 72053 36460 (https://wa.me/917205336460)
 - Discord: @soumitsahu (https://discord.com/users/1114836894207987815)
